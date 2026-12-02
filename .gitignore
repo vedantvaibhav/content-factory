@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# heavy, regenerable media (render frames, masters, archived renders)
+/archive/
+/blender/render*/
+/blender/plates-anim/
+/blender/char/
+/blender/*.mp4
+ffmpeg2pass-*.log*

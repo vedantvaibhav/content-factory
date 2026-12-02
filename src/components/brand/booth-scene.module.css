@@ -1,0 +1,97 @@
+/* All origins are in viewBox units (transform-box: view-box). */
+.anim {
+  transform-box: view-box;
+}
+
+.wave {
+  animation: wave 2.4s ease-in-out infinite;
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(-6deg); }
+  25% { transform: rotate(12deg); }
+  50% { transform: rotate(-4deg); }
+  75% { transform: rotate(10deg); }
+}
+
+.bob {
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(-2deg); }
+}
+
+.clap {
+  animation: clap 2.4s cubic-bezier(.6, 0, .2, 1) infinite;
+}
+@keyframes clap {
+  0%, 55% { transform: rotate(-22deg); }
+  62%, 100% { transform: rotate(0deg); }
+}
+
+.ring {
+  animation: ring 3.2s ease-in-out infinite;
+}
+@keyframes ring {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.025); }
+}
+
+.swing {
+  animation: swing 4s ease-in-out infinite;
+}
+@keyframes swing {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.print {
+  animation: print 3.6s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+@keyframes print {
+  0% { transform: translateY(-112px); opacity: 1; }
+  45% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(26px); opacity: 0; }
+}
+
+/* LED display cycles three messages over 7.2s */
+.led {
+  opacity: 0;
+  animation: led 7.2s steps(1) infinite;
+}
+@keyframes led {
+  0% { opacity: 1; }
+  33.33% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.btn {
+  animation: btn 1.2s ease-in-out infinite;
+}
+@keyframes btn {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.twinkle {
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.6) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(20deg); }
+}
+
+.confetti {
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  from { transform: translateY(-80px) rotate(0deg); }
+  to { transform: translateY(680px) rotate(540deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave, .bob, .clap, .ring, .swing, .print, .btn, .twinkle, .confetti { animation: none; }
+  .led { animation: none; }
+  .led:first-of-type { opacity: 1; }
+}
