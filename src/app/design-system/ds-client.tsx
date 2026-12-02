@@ -56,7 +56,7 @@ export function Swatch({ name, token, hex, use, dark = false }: { name: string; 
 
 /** Type your own line in both faces. */
 export function TypeTester() {
-  const [t, setT] = useState("Content so good you won’t be able to stop scrolling.");
+  const [t, setT] = useState("Content so good it stops the scroll.");
   return (
     <div className="rounded-3xl border border-cf-line bg-cf-night-2 p-6 sm:p-8">
       <label className="block text-sm text-cf-cream-3">

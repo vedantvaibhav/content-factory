@@ -7,7 +7,8 @@ import { ScrollHero } from "./scroll-hero";
 
 const hero = {
   lead: "Content so good",
-  rest: "you won’t be able to stop scrolling.",
+  rest: "it stops the scroll.",
+  restAccent: 3, // "stops the scroll." in lime
   videoLarge: "/hero-loop/hero-up-1440.mp4", // Topaz-upscaled, wide desktop screens
   video: "/hero-loop/hero-up-1080.mp4",
   videoSmall: "/hero-loop/hero-up-720.mp4",
@@ -61,6 +62,7 @@ export function HomeHero() {
     <ScrollHero
       lead={hero.lead}
       rest={hero.rest}
+      restAccent={hero.restAccent}
       video={hero.video}
       videoSmall={hero.videoSmall}
       videoLarge={hero.videoLarge}

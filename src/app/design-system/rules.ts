@@ -74,7 +74,7 @@ export const voice = {
   positioning:
     "Content Factory is an autonomous production studio and creative team that runs 24/7: a Content Factory for your channels and a CRO Factory for your catalog. Not an agency.",
   say: [
-    ["Content so good you won't be able to stop scrolling.", "We create engaging content solutions."],
+    ["Content so good it stops the scroll.", "We create engaging content solutions."],
     ["Two factories. One studio.", "Full-service creative agency."],
     ["Running 24/7. It keeps shipping while you sleep.", "Fast turnaround times."],
     ["That's why we do it.", "Our mission is to empower brands."],

@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 type Props = {
   lead: string;
   rest: string;
+  restAccent?: number;
   video: string;
   videoSmall: string;
   videoLarge: string;
@@ -21,7 +22,7 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 
  * (1:1, no hijacking) shrinks the video into a rounded box that drops down the page while the
  * rest of the sentence rises into place above it. Under reduced motion it shows the end state.
  */
-export function ScrollHero({ lead, rest, video, videoSmall, videoLarge, poster, label }: Props) {
+export function ScrollHero({ lead, rest, restAccent = 2, video, videoSmall, videoLarge, poster, label }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const shadeRef = useRef<HTMLDivElement>(null);
@@ -143,7 +144,7 @@ export function ScrollHero({ lead, rest, video, videoSmall, videoLarge, poster, 
                     ref={(el) => {
                       if (el) wordsRef.current[i] = el;
                     }}
-                    className={`inline-block ${i >= words.length - 2 ? "text-cf-lime" : ""}`}
+                    className={`inline-block ${i >= words.length - restAccent ? "text-cf-lime" : ""}`}
                     style={{ transform: "translate3d(0, 110%, 0)" }}
                   >
                     {w}

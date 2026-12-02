@@ -11,7 +11,7 @@ import { Reveal, RevealText } from "@/components/site/reveal";
 import { WorkGrid, type WorkItem } from "@/components/site/work-grid";
 
 export const metadata: Metadata = {
-  title: { absolute: "Content Factory — Content so good you won’t be able to stop scrolling." },
+  title: { absolute: "Content Factory — Content so good it stops the scroll." },
   description:
     "An autonomous production studio and creative team that runs 24/7: a Content Factory for your channels and a CRO Factory for your catalog. Not an agency. A shopOS studio.",
 };
