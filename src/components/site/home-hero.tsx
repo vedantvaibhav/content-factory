@@ -4,17 +4,21 @@ import { CountUpStats } from "./count-up-stats";
 import { HeaderShell } from "./header-shell";
 import { Roll } from "./hover-text";
 import { ScrollHero } from "./scroll-hero";
+import type { LiveSet } from "./live-hero";
+import liveManifest from "../../../public/hero-live/manifest.json";
 
 const hero = {
   lead: "Content so good",
   rest: "it stops the scroll.",
   restAccent: 3, // "stops the scroll." in lime
-  videoLarge: "/hero-loop/hero-up-1440.mp4", // Topaz-upscaled, wide desktop screens
-  video: "/hero-loop/hero-up-1080.mp4",
-  videoSmall: "/hero-loop/hero-up-720.mp4",
-  poster: "/hero-loop/hero-up-poster.jpg",
+  // drawn live in WebGL from public/hero-live (scripts/export_live.py); the video is the fallback
+  live: { base: "/hero-live", sets: liveManifest.sets as LiveSet[], hold: 3.6, wipe: 1.2 },
+  videoLarge: "/hero-loop/hero-sign-1440.mp4", // Blender loop, 10 sets with the line written into each
+  video: "/hero-loop/hero-sign-1080.mp4",
+  videoSmall: "/hero-loop/hero-sign-720.mp4",
+  poster: "/hero-loop/hero-sign-poster.jpg",
   label:
-    "A man relaxes in an armchair scrolling his phone while the world changes behind him: an alley, a gadget shop, a dusty room, a plant shop, a laundromat, a record store, a tree at night, a greenhouse, a café and a living room.",
+    "A man sits scrolling his phone while the world changes around him, each place with \"Content so good\" written somewhere in it: a mural in an alley, a gadget shop sign, a poster in a dusty room, a plant shop window, a laundromat neon, a record sleeve, a tree carving, a greenhouse crate, a café awning and a TV.",
 };
 
 const nav = [
@@ -63,6 +67,7 @@ export function HomeHero() {
       lead={hero.lead}
       rest={hero.rest}
       restAccent={hero.restAccent}
+      live={hero.live}
       video={hero.video}
       videoSmall={hero.videoSmall}
       videoLarge={hero.videoLarge}

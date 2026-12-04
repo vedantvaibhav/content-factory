@@ -46,4 +46,14 @@ next-env.d.ts
 /blender/plates-anim/
 /blender/char/
 /blender/*.mp4
+/blender/living/
+/blender/living-clips/
+/blender/layers/
+/blender/lookup-anim/
+/blender/mattes*/
+/blender/ref3d/anim*/
+/blender/ref3d/render/
 ffmpeg2pass-*.log*
+
+# compiled helper tools
+/scripts/tools/bin/

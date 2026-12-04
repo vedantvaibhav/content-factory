@@ -7,7 +7,7 @@ Clean hold per set = SEG - 2*WIPE.
 
 usage: python3 stitch.py <clips_dir> <out.mp4> [names...]
 """
-import os, subprocess, sys
+import json, os, subprocess, sys
 
 FF = "/opt/homebrew/bin/ffmpeg"
 FPS = 24
@@ -20,7 +20,12 @@ WIPE = 1.2                # seconds; eased out (fast start, slow settle)
 SEG = SEG_FRAMES / FPS    # clean hold = SEG - 2*WIPE = 3.6 s
 # Per-clip start frame inside its seamless 96-frame loop, chosen so no wipe lands on a
 # lighting dropout (the alley tube is dark around frames 34-62).
-OFFSET = {"01-alley": 62}
+OFFSET = json.loads(os.environ.get("OFFSETS", '{"01-alley": 62}'))  # OFFSETS={} for the Blender clips
+# Seedance clips came out flat and pale and needed this grade; the Blender living stills are
+# rendered from already-graded stills, so GRADE=0 skips it.
+GRADE = "" if os.environ.get("GRADE") == "0" else (
+    "vibrance=intensity=0.25,huesaturation=saturation=0.3:intensity=-0.06:colors=r+y:strength=2,"
+    "eq=saturation=1.1:contrast=1.04:gamma=0.95,curves=all='0/0 0.55/0.55 0.88/0.85 1/0.97',")
 
 clips_dir, out = sys.argv[1], sys.argv[2]
 names = sys.argv[3:] or sorted(f[:-4] for f in os.listdir(clips_dir) if f.endswith(".mp4"))
@@ -32,9 +37,7 @@ for i, n in enumerate(seq):
     o = OFFSET.get(n, 0)
     # normalise, drop the duplicate end frame, loop 3x, then take a 144-frame window from o
     chains.append(
-        f"[{i}:v]fps={FPS},scale={OUT_W}:{OUT_H}:flags=lanczos,setsar=1,unsharp=5:5:{UNSHARP}:3:3:0,vibrance=intensity=0.25,"
-        f"huesaturation=saturation=0.3:intensity=-0.06:colors=r+y:strength=2,"
-        f"eq=saturation=1.1:contrast=1.04:gamma=0.95,curves=all='0/0 0.55/0.55 0.88/0.85 1/0.97',format=yuv420p,"
+        f"[{i}:v]fps={FPS},scale={OUT_W}:{OUT_H}:flags=lanczos,setsar=1,unsharp=5:5:{UNSHARP}:3:3:0,{GRADE}format=yuv420p,"
         f"trim=end_frame={CLIP_FRAMES},setpts=PTS-STARTPTS,"
         f"loop=loop=2:size={CLIP_FRAMES}:start=0,setpts=N/{FPS}/TB,"
         f"trim=start_frame={o}:end_frame={o + SEG_FRAMES},setpts=PTS-STARTPTS[v{i}]"
