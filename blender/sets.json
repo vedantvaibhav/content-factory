@@ -1,12 +1,12 @@
 {
-  "01-alley": { "sign": [0.37, 0.02, 0.65, 0.11], "flicker": [70, 72, 75, 79] },
-  "02-neonshop": { "sign": [0.25, 0.1, 0.79, 0.23], "flicker": [58, 61, 64, 70] },
-  "03-dustyroom": { "sign": null, "flicker": [] },
-  "04-plantshop": { "sign": [0.92, 0.0, 1.0, 0.11], "flicker": [62, 64, 67, 72] },
-  "05-laundromat": { "sign": [0.29, 0.17, 0.71, 0.31], "flicker": [66, 68, 80, 82] },
-  "06-records": { "sign": [0.68, 0.0, 0.84, 0.26], "flicker": [60, 63, 66, 68] },
-  "07-tree": { "sign": null, "flicker": [] },
-  "09-greenhouse": { "sign": [0.36, 0.1, 0.65, 0.26], "flicker": [72, 74, 77, 80] },
-  "10-cafe": { "sign": null, "flicker": [] },
-  "11-tvroom": { "sign": null, "flicker": [] }
+  "01-alley": {"sign": [0.37, 0.02, 0.65, 0.11], "flicker": [70, 72, 75, 79]},
+  "02-neonshop": {"sign": [0.25, 0.1, 0.79, 0.23], "flicker": [58, 61, 64, 70], "decolor": [[1540, 0, 2048, 1152]], "erase": [[1760, 200, 2040, 320]], "face": {"eyes": [[987.5, 511, 12.5, 7, -0.22], [1020, 503.5, 12.5, 6.5, -0.2]], "brows": [[977, 486, 22], [1018, 473, 24]]}, "live": true},
+  "03-dustyroom": {"sign": null, "flicker": []},
+  "04-plantshop": {"sign": [0.92, 0.0, 1.0, 0.11], "flicker": [62, 64, 67, 72]},
+  "05-laundromat": {"sign": [0.29, 0.17, 0.71, 0.31], "flicker": [66, 68, 80, 82]},
+  "06-records": {"sign": [0.68, 0.0, 0.84, 0.26], "flicker": [60, 63, 66, 68]},
+  "07-tree": {"sign": null, "flicker": []},
+  "09-greenhouse": {"sign": [0.36, 0.1, 0.65, 0.26], "flicker": [72, 74, 77, 80]},
+  "10-cafe": {"sign": null, "flicker": []},
+  "11-tvroom": {"sign": null, "flicker": []}
 }

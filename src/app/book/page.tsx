@@ -19,22 +19,17 @@ export default function BookPage() {
   return (
     <div className="min-h-svh bg-cf-night text-cf-cream">
       <SiteHeader always />
-      <main className="relative z-10 bg-cf-night"><div className="mx-auto grid max-w-7xl gap-14 px-5 pb-28 pt-36 sm:px-8 sm:pt-44 lg:grid-cols-[1fr_minmax(0,560px)] lg:gap-20">
-        <div>
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-cf-cream-3">
-            <span className="size-1.5 rounded-full bg-cf-lime" aria-hidden="true" />
-            Book a call
-          </p>
-          <h1 className="font-head mt-6 text-4xl font-semibold leading-[1.04] tracking-[-0.045em] [text-wrap:balance] sm:text-6xl">
+      <main className="relative z-10 bg-cf-night"><div className="mx-auto grid max-w-7xl gap-12 px-5 pb-28 pt-32 sm:px-8 sm:pt-40 lg:grid-cols-2 lg:gap-16">
+        {/* desktop: as tall as the form beside it, the headline at the top and the three steps at the
+            bottom. Phones: headline, then the form, then the steps (the wrapper steps aside). */}
+        <div className="contents lg:flex lg:flex-col lg:justify-between lg:gap-12">
+          <h1 className="font-head order-1 text-[1.75rem] font-semibold leading-[1.05] tracking-[-0.045em] [text-wrap:balance] sm:text-5xl lg:text-[2.5rem] xl:text-5xl">
             Your first weekend away from the edit starts here.
           </h1>
-          <p className="mt-6 max-w-lg text-lg text-cf-cream-2">
-            Twenty minutes with the team that runs the factory. Bring the brand, we&apos;ll bring the plan.
-          </p>
-          <ol className="mt-12 space-y-7">
+          <ol className="order-3 space-y-7">
             {steps.map((s) => (
               <li key={s.n} className="flex gap-5">
-                <span className="font-head text-sm font-semibold text-cf-lime">{s.n}</span>
+                <span className="font-head w-6 shrink-0 text-sm font-semibold tabular-nums text-cf-lime">{s.n}</span>
                 <div>
                   <p className="font-semibold">{s.title}</p>
                   <p className="mt-1 max-w-md text-cf-cream-3">{s.body}</p>
@@ -43,7 +38,7 @@ export default function BookPage() {
             ))}
           </ol>
         </div>
-        <div className="lg:pt-4">
+        <div className="order-2 lg:order-none">
           <BookForm />
         </div>
       </div></main>

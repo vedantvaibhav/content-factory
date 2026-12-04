@@ -86,11 +86,7 @@ def main(names):
         fwd = flow_between(A, B, region, box)
         bwd = flow_between(B, A, region, box)
         np.savez(os.path.join(ROOT, "flow", f"{name}.npz"), fwd=fwd, bwd=bwd, step=STEP, box=np.array(box))
-        # the look-up card for Blender: the look-up picture over both outlines (rooms match)
-        um = Image.fromarray(union).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(1.5))
-        up = b.copy()
-        up.putalpha(um)
-        up.save(os.path.join(ROOT, "layers", name, "up.png"))
+        # (the look-up card for Blender, layers/<set>/up.png, comes from prep_sets.py)
         mag = np.linalg.norm(fwd, axis=-1)
         print(name, "box", box, "grid", fwd.shape[:2], "max move %.0fpx" % mag.max(), "mean %.1f" % mag[mag > 1].mean())
 

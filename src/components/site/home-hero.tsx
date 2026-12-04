@@ -11,14 +11,12 @@ const hero = {
   lead: "Content so good",
   rest: "it stops the scroll.",
   restAccent: 3, // "stops the scroll." in lime
-  // drawn live in WebGL from public/hero-live (scripts/export_live.py); the video is the fallback
-  live: { base: "/hero-live", sets: liveManifest.sets as LiveSet[], hold: 3.6, wipe: 1.2 },
-  videoLarge: "/hero-loop/hero-sign-1440.mp4", // Blender loop, 10 sets with the line written into each
-  video: "/hero-loop/hero-sign-1080.mp4",
-  videoSmall: "/hero-loop/hero-sign-720.mp4",
-  poster: "/hero-loop/hero-sign-poster.jpg",
+  // drawn live in WebGL from public/hero-live (scripts/export_live.py: the "live" set); the poster is
+  // the fallback without WebGL2 and under reduced motion
+  live: { base: "/hero-live", set: liveManifest.sets[0] as LiveSet },
+  poster: "/hero-live/02-neonshop/poster.jpg",
   label:
-    "A man sits scrolling his phone while the world changes around him, each place with \"Content so good\" written somewhere in it: a mural in an alley, a gadget shop sign, a poster in a dusty room, a plant shop window, a laundromat neon, a record sleeve, a tree carving, a greenhouse crate, a café awning and a TV.",
+    "A man sits on a stool outside a little gadget shop at night, scrolling his phone under a glowing \"Content so good\" sign.",
 };
 
 const nav = [
@@ -68,9 +66,6 @@ export function HomeHero() {
       rest={hero.rest}
       restAccent={hero.restAccent}
       live={hero.live}
-      video={hero.video}
-      videoSmall={hero.videoSmall}
-      videoLarge={hero.videoLarge}
       poster={hero.poster}
       label={hero.label}
     />

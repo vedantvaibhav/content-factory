@@ -8,21 +8,18 @@ type Props = {
   lead: string;
   rest: string;
   restAccent?: number;
-  /** Live (WebGL) version of the loop; the video is the fallback when WebGL is missing. */
-  live?: { base: string; sets: LiveSet[]; hold: number; wipe: number };
-  video: string;
-  videoSmall: string;
-  videoLarge: string;
+  /** The scene drawn live (WebGL2); the poster stands in without it. */
+  live?: { base: string; set: LiveSet };
   poster: string;
   label: string;
 };
 
 const noop = () => () => {};
-let detected: "live" | "video" | "none" | undefined;
+let detected: "live" | "still" | undefined;
 function detect(hasLive: boolean) {
   if (detected) return detected;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) detected = "none";
-  else detected = hasLive && document.createElement("canvas").getContext("webgl2") ? "live" : "video";
+  const motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  detected = motion && hasLive && document.createElement("canvas").getContext("webgl2") ? "live" : "still";
   return detected;
 }
 
@@ -32,24 +29,24 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 
 /**
  * Pinned landing section. First fold: the loop full screen, drawn live; every set has "Content so
  * good" written into it (a sign, a mural, a poster). Scrolling (1:1, no hijacking) raises the HTML
- * headline and shrinks the picture into a box under it, and he stops scrolling and looks up at you.
- * Under reduced motion it shows the end state over a still.
+ * headline and the whole picture goes down into a box under it, while he puts the phone down and
+ * looks up at you. Without WebGL2 (or if it fails) the still does the same, minus the look. Under
+ * reduced motion it shows the end state over the still.
  */
 export function ScrollHero(props: Props) {
-  const { lead, rest, restAccent = 2, live, video, videoSmall, videoLarge, poster, label } = props;
+  const { lead, rest, restAccent = 2, live, poster, label } = props;
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const shadeRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const wordsRef = useRef<HTMLSpanElement[]>([]);
   const cueRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const control = useRef<LiveControl>({ look: 0, speed: 0 });
-  // what this browser gets: live (WebGL2), video (no WebGL2, or the live one failed), or none
-  // (reduced motion: the still). "pending" on the server and the first paint.
+  const control = useRef<LiveControl>({ look: 0 });
+  // live (WebGL2) or the still (no WebGL2, reduced motion, or the live one failed); "pending" on
+  // the server and the first paint
   const capability = useSyncExternalStore(noop, () => detect(!!live), () => "pending" as const);
   const [failed, setFailed] = useState(false);
-  const mode = failed && capability === "live" ? "video" : capability;
+  const isLive = capability === "live" && !failed && !!live;
 
   /* ---------- scroll ---------- */
   useEffect(() => {
@@ -68,15 +65,26 @@ export function ScrollHero(props: Props) {
       const travel = Math.max(1, section.offsetHeight - vh);
       const p = reduce ? 1 : clamp(-section.getBoundingClientRect().top / travel);
       const e = ease(clamp(p / 0.8));
-      // he puts the phone down and looks up over the first ~11% of the scroll (scrubs the Blender move)
-      control.current.look = reduce ? 0 : ease(clamp((p - 0.005) / 0.11));
 
       // HTML headline sits above where the box will land
       const endY = mobile ? 96 : 112;
       const k = mobile ? 0.12 : 0.22;
       title.style.transform = `translate3d(0, ${endY}px, 0) scale(${1 - k})`;
 
-      // Video: full screen -> a box right under the headline that always fits on screen
+      // the HTML line rises word by word as you start to scroll
+      wordsRef.current.forEach((w, i) => {
+        const t = reduce ? 1 : ease(clamp((p - 0.03 - i * 0.035) / 0.22));
+        w.style.transform = `translate3d(0, ${(1 - t) * 110}%, 0)`;
+      });
+      if (cueRef.current) cueRef.current.style.opacity = String(clamp(1 - p * 8));
+
+      // he puts the phone down and looks up at you as soon as you start to scroll (back to the phone
+      // at the very top); the room stays, the whole picture goes down into the box
+      const c = control.current;
+      if (p > 0.02) c.look = 1;
+      else if (p < 0.008) c.look = 0;
+
+      // the picture: full screen -> a box right under the headline that always fits on screen
       const titleBottom = endY + title.offsetHeight * (1 - k);
       const dropTo = titleBottom + (mobile ? 28 : 40);
       const fitH = Math.max(0.3, (vh - dropTo - (mobile ? 20 : 32)) / vh);
@@ -85,33 +93,9 @@ export function ScrollHero(props: Props) {
       frame.style.transform = `translate3d(0, ${dropTo * e}px, 0) scale(${s})`;
       frame.style.borderRadius = `${(28 * e) / s}px`;
       shade.style.opacity = String(clamp(1 - e));
-      if (cueRef.current) cueRef.current.style.opacity = String(clamp(1 - p * 8));
-
-      // the HTML line rises word by word as you start to scroll
-      wordsRef.current.forEach((w, i) => {
-        const t = reduce ? 1 : ease(clamp((p - 0.03 - i * 0.035) / 0.22));
-        w.style.transform = `translate3d(0, ${(1 - t) * 110}%, 0)`;
-      });
     };
 
-    // scroll speed (px/s), smoothed, decaying to 0 once scrolling stops: it widens his eyes
-    let lastY = window.scrollY;
-    let lastT = performance.now();
-    let speedRaf = 0;
-    const decay = () => {
-      const c = control.current;
-      c.speed *= 0.9;
-      if (performance.now() - lastT > 80) c.speed *= 0.8;
-      speedRaf = c.speed > 5 ? requestAnimationFrame(decay) : 0;
-      if (!speedRaf) c.speed = 0;
-    };
     const onScroll = () => {
-      const now = performance.now();
-      const v = Math.abs(window.scrollY - lastY) / Math.max(8, now - lastT) * 1000;
-      control.current.speed = control.current.speed * 0.6 + v * 0.4;
-      lastY = window.scrollY;
-      lastT = now;
-      if (!speedRaf) speedRaf = requestAnimationFrame(decay);
       if (!raf) raf = requestAnimationFrame(update);
     };
     update();
@@ -121,7 +105,6 @@ export function ScrollHero(props: Props) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(raf);
-      cancelAnimationFrame(speedRaf);
     };
   }, []);
 
@@ -152,38 +135,12 @@ export function ScrollHero(props: Props) {
       className="relative h-[240svh] bg-cf-night text-cf-cream motion-reduce:h-[150svh]"
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        {/* Video frame: starts full-bleed, shrinks into a box and drops */}
+        {/* The picture: starts full-bleed, shrinks into a box and drops */}
         <div ref={frameRef} className="absolute inset-0 origin-top overflow-hidden will-change-transform">
-          {/* Still: first paint, reduced motion, and under the live canvas until it's ready */}
-          <Image src={poster} alt="" fill priority sizes="100vw" className="object-cover" />
-          {mode === "live" && live ? (
-            <LiveHero
-              base={live.base}
-              sets={live.sets}
-              hold={live.hold}
-              wipe={live.wipe}
-              control={control}
-              label={label}
-              onFail={() => setFailed(true)}
-            />
-          ) : null}
-          {mode === "video" ? (
-            <video
-              ref={videoRef}
-              className="absolute inset-0 h-full w-full object-cover"
-              poster={poster}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              aria-label={label}
-            >
-              {/* phones 720p · laptops 1080p · wide screens 1440p */}
-              <source media="(max-width: 767px)" src={videoSmall} type="video/mp4" />
-              <source media="(max-width: 1439px)" src={video} type="video/mp4" />
-              <source src={videoLarge} type="video/mp4" />
-            </video>
+          {/* Still: first paint, the fallback, and under the live canvas until it's ready */}
+          <Image src={poster} alt={isLive ? "" : label} fill priority sizes="100vw" className="object-cover" />
+          {isLive ? (
+            <LiveHero base={live.base} set={live.set} control={control} label={label} onFail={() => setFailed(true)} />
           ) : null}
           {/* Top shade keeps the nav legible over bright lamps; fades as it becomes a box */}
           <div
@@ -217,7 +174,7 @@ export function ScrollHero(props: Props) {
         </h1>
 
         {/* Scroll cue: tells first-time visitors to scroll; fades out as soon as they do */}
-        <div ref={cueRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex justify-center sm:bottom-9">
+        <div ref={cueRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex justify-center sm:bottom-9">
           <span className="cf-scroll-bob flex flex-col items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-cf-cream [filter:drop-shadow(0_1px_6px_rgba(0,0,0,0.6))]">
             <span className="relative flex h-8 w-5 justify-center rounded-full border-2 border-cf-cream">
               <span className="cf-scroll-dot mt-1.5 block size-1 rounded-full bg-cf-lime" />

@@ -1,17 +1,23 @@
 """Export the live hero's layers for the web.
 
-Reads blender/layers/<set>/ (from prep_sets.py) plus blender/lookup/<set>.png (him looking up at
-the viewer) and its matte, and writes public/hero-live/:
-  <set>/{bg,bg-off,char,up}-{2048,1280}.webp
-  manifest.json   sets in loop order, which have a sign-off frame, flicker frames, where his hips
-                  are (for breathing) and where his eyes are in the look-up still (for the pop)
+Reads blender/layers/<set>/ (from prep_sets.py: bg, bg-off, char, up) and the Blender look-up move
+(blender/lookup-anim/<set>/, scripts/build_lookup_anim.py), and writes public/hero-live/:
+  <set>/{bg,bg-off,char,up,anim}-{2048,1280}.webp
+  <set>/poster.jpg   the first frame (room + him), for first paint and the fallback
+  manifest.json      per set: sign-off frame, breathing pivot, thumb, face, look-up eyes, move box
 
-usage: python3 scripts/export_live.py
+Sets in blender/sets.json can carry "face": his eyes [cx, cy, rx, ry, lid slope] and brows
+[cx, cy, r] in px of the 2048 x 1152 still, for blinks, glances and brow raises.
+
+usage: python3 scripts/export_live.py [sets...]   (default: the sets marked "live" in sets.json;
+the manifest lists only the sets exported, and the site shows the first)
 """
-import json, os, subprocess
+import json, os, subprocess, sys
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
+
+from mattes import REF_H, REF_W, person
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 BL = os.path.join(ROOT, "blender")
@@ -105,54 +111,56 @@ def vision_eyes(path):
     return [l, r], max(0.012, (r[0] - l[0]) * 16 / 9 * 0.48)  # radius in picture-height units
 
 
-def main():
+def main(names):
     os.makedirs(OUT, exist_ok=True)
     manifest = {"sets": []}
-    for name, cfg in SETS.items():
+    for name in names:
+        cfg = SETS[name]
         lay = os.path.join(BL, "layers", name)
         d = os.path.join(OUT, name)
         os.makedirs(d, exist_ok=True)
         bg = Image.open(os.path.join(lay, "bg.png")).convert("RGB")
         ch = Image.open(os.path.join(lay, "char.png")).convert("RGBA")
-        has_off = os.path.exists(os.path.join(lay, "bg-off.png")) and bool(cfg.get("flicker"))
+        has_off = bool(cfg.get("sign")) and os.path.exists(os.path.join(lay, "bg-off.png"))
         for s in SIZES:
             save(bg, os.path.join(d, f"bg-{s}.webp"), s)
             save(ch, os.path.join(d, f"char-{s}.webp"), s, alpha=True)
             if has_off:
                 save(Image.open(os.path.join(lay, "bg-off.png")).convert("RGB"), os.path.join(d, f"bg-off-{s}.webp"), s)
 
-        # breathing pivot: his hips, 42% up from his feet
-        al = np.asarray(ch)[..., 3]
+        # his outline (his own matte, not the seat): rows from the top of his head to his feet
+        al = np.asarray(person("signs", name, (REF_W, REF_H)))
         rows = np.where(al.max(1) > 128)[0]
-        head, feet = rows.min() / al.shape[0], rows.max() / al.shape[0]
+        top, bottom = int(rows.min()), int(rows.max())
+        head, feet = top / REF_H, bottom / REF_H
         # his swiping hand (fingertips at the phone's right edge), measured on gridded crops of
         # every set: it sits at x 1046 px and 74 px below a quarter of the way down his outline
-        m_rest = np.asarray(Image.open(os.path.join(BL, "signs", f"{name}-mask.png")).convert("L")) > 128
-        ry = np.where(m_rest.max(1))[0]
-        y_ref = int(ry.min() + 0.25 * (ry.max() - ry.min())) // 20 * 20
-        thumb = [round(1046 / m_rest.shape[1], 4), round((y_ref + 74) / m_rest.shape[0], 4)]
+        y_ref = int(top + 0.25 * (bottom - top)) // 20 * 20
         entry = {
-            "thumb": thumb,
+            "thumb": [round(1046 / REF_W, 4), round((y_ref + 74) / REF_H, 4)],
             "name": name,
             "off": has_off,
-            "flicker": cfg.get("flicker", []),
-            "hip": round(feet - 0.42 * (feet - head), 4),
+            "hip": round(feet - 0.42 * (feet - head), 4),  # breathing pivot: 42% up from his feet
             "head": round(head, 4),
         }
+        face = cfg.get("face")
+        if face:
+            W0, H0 = REF_W, REF_H
+            entry["face"] = {
+                "eyes": [[round(cx / W0, 5), round(cy / H0, 5), round(rx / W0, 5), round(ry / H0, 5), k * W0 / H0] for cx, cy, rx, ry, k in face["eyes"]],
+                "brows": [[round(cx / W0, 5), round(cy / H0, 5), round(r / H0, 5)] for cx, cy, r in face["brows"]],
+            }
+        poster = bg.convert("RGBA")
+        poster.alpha_composite(ch.resize(poster.size))
+        poster.convert("RGB").resize((1920, 1080), Image.LANCZOS).save(os.path.join(d, "poster.jpg"), quality=86)
 
         up_src = os.path.join(BL, "lookup", f"{name}.png")
-        up_mask = os.path.join(BL, "lookup", f"{name}-mask.png")
-        if os.path.exists(up_src) and os.path.exists(up_mask):
-            up = Image.open(up_src).convert("RGB")
-            # cover both poses: the backgrounds match, so painting the look-up frame over where
-            # he sat a moment ago hides the old pose with real set pixels, no ghost
-            m_up = Image.open(up_mask).convert("L").resize(up.size)
-            m_rest = Image.open(os.path.join(BL, "signs", f"{name}-mask.png")).convert("L").resize(up.size)
-            m = Image.fromarray(np.maximum(np.asarray(m_up), np.asarray(m_rest)))
-            m = m.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(3))
-            up.putalpha(m)
+        if os.path.exists(os.path.join(lay, "up.png")):
+            # him + seat looking up, cut tight, with the set's fixes: layers/up.png from prep_sets.py,
+            # which is also the Blender move's end card, so the move hands over without a jump
+            up = Image.open(os.path.join(lay, "up.png")).convert("RGBA")
             up_char = Image.open(up_src).convert("RGB")
-            up_char.putalpha(m_up)
+            up_char.putalpha(person("lookup", name, up.size))  # eyes are found on him alone
             for s in SIZES:
                 save(up, os.path.join(d, f"up-{s}.webp"), s, alpha=True)
             e = eyes_of(up_char) or vision_eyes(up_src)
@@ -184,4 +192,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:] or [n for n, c in SETS.items() if c.get("live")] or list(SETS))
