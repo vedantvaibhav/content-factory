@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { FootSnap } from "./foot-snap";
+import { ShopOSLabel } from "./shopos-label";
 
 const links = [
   { label: "Why us", href: "/#manifesto" },
@@ -101,7 +101,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Base: the giant wordmark, half showing and fading off the bottom; shopOS sits on top of it */}
+        {/* Base: the giant wordmark, half showing and fading off the bottom */}
         <div className="relative mt-10 self-end">
           <div
             aria-hidden="true"
@@ -109,14 +109,11 @@ export function Footer() {
           >
             <Logo className="h-auto w-full" />
           </div>
-          <a
-            href="https://shopos.ai"
-            className="absolute bottom-6 right-0 z-10 flex flex-col items-end gap-2 text-sm font-medium sm:bottom-10"
-          >
-            <span>A shopOS studio</span>
-            <Image src="/brand/shopos-wordmark-ink.svg" alt="shopOS" width={1116} height={261} className="h-7 w-auto sm:h-8" />
-          </a>
         </div>
+      </div>
+      {/* shopOS label: pinned to the footer's own corner, the same gap from the right and the bottom */}
+      <div className="absolute bottom-8 right-8 z-10 sm:bottom-10 sm:right-10">
+        <ShopOSLabel />
       </div>
     </footer>
   );

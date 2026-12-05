@@ -33,7 +33,7 @@ export const rules: { title: string; body: string }[] = [
   },
   {
     title: "Motion follows the scroll",
-    body: "The hero shrinks into a box, the to-do list builds and gets crossed off, the quote lights up word by word: all tied 1:1 to scroll, no hijacking. Things rise 24-28px once. Numbers count up once when mostly in view (2.4s). Every scene has a still for reduced motion.",
+    body: "The hero is drawn live: the moment you scroll, he stops scrolling his phone and looks up at you (eyes pop), and the picture shrinks into a box. The to-do list builds and gets crossed off, the quote lights up word by word: all tied 1:1 to scroll, no hijacking. Things rise 24-28px once. Numbers count up once when mostly in view (2.4s). Every scene has a still for reduced motion.",
   },
   {
     title: "No hover on text",

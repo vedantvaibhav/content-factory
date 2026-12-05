@@ -4,17 +4,19 @@ import { CountUpStats } from "./count-up-stats";
 import { HeaderShell } from "./header-shell";
 import { Roll } from "./hover-text";
 import { ScrollHero } from "./scroll-hero";
+import type { LiveSet } from "./live-hero";
+import liveManifest from "../../../public/hero-live/manifest.json";
 
 const hero = {
   lead: "Content so good",
   rest: "it stops the scroll.",
   restAccent: 3, // "stops the scroll." in lime
-  videoLarge: "/hero-loop/hero-up-1440.mp4", // Topaz-upscaled, wide desktop screens
-  video: "/hero-loop/hero-up-1080.mp4",
-  videoSmall: "/hero-loop/hero-up-720.mp4",
-  poster: "/hero-loop/hero-up-poster.jpg",
+  // drawn live in WebGL from public/hero-live (scripts/export_live.py: the "live" set); the poster is
+  // the fallback without WebGL2 and under reduced motion
+  live: { base: "/hero-live", set: liveManifest.sets[0] as LiveSet },
+  poster: "/hero-live/02-neonshop/poster.jpg",
   label:
-    "A man relaxes in an armchair scrolling his phone while the world changes behind him: an alley, a gadget shop, a dusty room, a plant shop, a laundromat, a record store, a tree at night, a greenhouse, a café and a living room.",
+    "A man sits on a stool outside a little gadget shop at night, scrolling his phone under a glowing \"Content so good\" sign.",
 };
 
 const nav = [
@@ -63,9 +65,7 @@ export function HomeHero() {
       lead={hero.lead}
       rest={hero.rest}
       restAccent={hero.restAccent}
-      video={hero.video}
-      videoSmall={hero.videoSmall}
-      videoLarge={hero.videoLarge}
+      live={hero.live}
       poster={hero.poster}
       label={hero.label}
     />

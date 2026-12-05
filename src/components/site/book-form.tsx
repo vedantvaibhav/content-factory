@@ -43,24 +43,24 @@ export function BookForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 rounded-3xl border border-cf-line bg-cf-night p-6 sm:p-8">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="space-y-6 rounded-3xl border border-cf-line bg-cf-night p-6 sm:space-y-7 sm:p-10">
+      <div className="grid gap-6 sm:grid-cols-2 sm:gap-5">
         <label className="block">
-          <span className="mb-2 block text-sm text-cf-cream-2">Your name</span>
+          <span className="mb-2.5 block text-sm text-cf-cream-2">Your name</span>
           <input name="name" required autoComplete="name" className={field} placeholder="Alex Rivera" />
         </label>
         <label className="block">
-          <span className="mb-2 block text-sm text-cf-cream-2">Work email</span>
+          <span className="mb-2.5 block text-sm text-cf-cream-2">Work email</span>
           <input name="email" type="email" required autoComplete="email" className={field} placeholder="alex@brand.com" />
         </label>
       </div>
       <label className="block">
-        <span className="mb-2 block text-sm text-cf-cream-2">Brand or website</span>
+        <span className="mb-2.5 block text-sm text-cf-cream-2">Brand or website</span>
         <input name="brand" required autoComplete="organization" className={field} placeholder="brand.com" />
       </label>
 
       <fieldset>
-        <legend className="mb-2 block text-sm text-cf-cream-2">What do you need?</legend>
+        <legend className="mb-3 block text-sm text-cf-cream-2">What do you need?</legend>
         <div className="flex flex-wrap gap-2">
           {NEEDS.map((n) => (
             <button
@@ -79,14 +79,15 @@ export function BookForm() {
       </fieldset>
 
       <label className="block">
-        <span className="mb-2 block text-sm text-cf-cream-2">Anything we should know? (optional)</span>
+        <span className="mb-2.5 block text-sm text-cf-cream-2">Anything we should know? (optional)</span>
         <textarea name="note" rows={4} className={`${field} resize-none`} placeholder="Channels you run today, a launch coming up, the page that isn’t converting…" />
       </label>
 
-      <button type="submit" className="w-full rounded-full bg-cf-lime px-7 py-4 font-semibold text-black transition-transform active:scale-[0.99]">
-        Book my call
-      </button>
-      <p className="text-center text-xs text-cf-cream-4">20 minutes. No deck, no pressure.</p>
+      <div className="pt-2">
+        <button type="submit" className="w-full rounded-full bg-cf-lime px-7 py-4 font-semibold text-black transition-transform active:scale-[0.99]">
+          Book my call
+        </button>
+      </div>
     </form>
   );
 }
