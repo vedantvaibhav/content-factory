@@ -17,7 +17,8 @@ export function FootSnap() {
 
     const settle = () => {
       const foot = document.querySelector<HTMLElement>("[data-foot]");
-      if (!foot) return;
+      // Only while the footer is actually sticky (a site may scroll it normally on small screens).
+      if (!foot || getComputedStyle(foot).position !== "sticky") return;
       const end = document.documentElement.scrollHeight - window.innerHeight;
       const start = end - foot.offsetHeight;
       const y = window.scrollY;
