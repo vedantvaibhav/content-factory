@@ -201,3 +201,26 @@ h3 {
 .font-head {
   font-family: var(--font-head);
 }
+
+/* shopOS label (footer): a light sheen sweeps across every few seconds, and on hover */
+@keyframes cf-sheen {
+  0%,
+  72% {
+    transform: translateX(-140%) skewX(-16deg);
+  }
+  100% {
+    transform: translateX(140%) skewX(-16deg);
+  }
+}
+.cf-sheen {
+  animation: cf-sheen 6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+.group:hover .cf-sheen {
+  animation-duration: 1.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-sheen {
+    animation: none;
+    transform: translateX(-140%);
+  }
+}
