@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Wordmark } from "./logo";
+import { ASCENDER, Wordmark, XHEIGHT, wordLayout } from "./logo";
 import { BASE, nav, privacyHref } from "./paths";
 import { ShopOSCredit } from "./shopos-credit";
 
@@ -14,6 +14,9 @@ const LINE: string[][] = [
   ["Creative", "Social", "Film", "Content", "Idea"],
   ["Studio", "Crew", "Outfit", "Gang", "Herd"],
 ];
+
+/** How much of the giant footer wordmark is in view, from the top. */
+const SHOWN = 0.8;
 
 const k = (n: number) => ({ "--k": n }) as CSSProperties;
 
@@ -86,9 +89,9 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* The giant wordmark in a deeper pink, only its top showing, fading off the bottom. */}
+      {/* The giant wordmark in a deeper pink, full width, its top 80% showing, fading off the bottom. */}
       <div className="foot-big">
-        <div className="wm fr" style={k(n++)} aria-hidden="true">
+        <div className="wm fr" style={{ ...k(n++), ["--wm-ratio" as string]: `${wordLayout.width} / ${(ASCENDER + XHEIGHT) * SHOWN}` }} aria-hidden="true">
           <Wordmark title="" />
         </div>
       </div>
