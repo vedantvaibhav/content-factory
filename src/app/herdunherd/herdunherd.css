@@ -261,26 +261,29 @@ html[data-hu-look="bw"] .hu > * { filter: grayscale(1); }
 .hu .foot-links a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.4s var(--rise), color 0.2s; }
 .hu .foot-links a:hover { color: #fff; background-size: 100% 1px; }
 
-/* The giant wordmark, as on Content Factory: a deeper tone of the footer, cropped, fading off the bottom (a gradient, not a blur). */
-.hu .foot-big { position: relative; margin-top: clamp(40px, 5vw, 72px); }
-.hu .foot-big .wm { height: min(8.5vw, 130px); overflow: hidden; color: var(--foot-deep); -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 100%); mask-image: linear-gradient(to bottom, #000 25%, transparent 100%); }
+/* The giant wordmark, as on Content Factory: edge to edge in a deeper tone of the footer, cropped
+   (--wm-ratio, set from the wordmark's own size), fading off the bottom. */
+.hu .foot-big { position: relative; margin: clamp(40px, 5vw, 72px) calc(var(--gut) * -1) 0; }
+.hu .foot-big .wm { aspect-ratio: var(--wm-ratio); overflow: hidden; color: var(--foot-deep); -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%); mask-image: linear-gradient(to bottom, #000 45%, transparent 100%); }
+.hu .foot-big .lk { width: 100%; height: auto; max-width: none; }
 
 /* ShopOS Labs credit: the ShopOS logo over a pixel loading bar, under the footer links. Fills each time the footer opens. */
 .hu .foot-side { display: flex; flex-direction: column; align-items: flex-end; gap: clamp(32px, 3.4vw, 48px); }
-.hu .labs-credit { display: flex; flex-direction: column; gap: 10px; width: min(360px, 80vw); color: var(--ink); font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+/* Not selectable: a drag across it would paint ink selection blocks over the logo row. */
+.hu .labs-credit { display: flex; flex-direction: column; gap: 10px; width: min(360px, 80vw); color: var(--ink); font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; user-select: none; -webkit-user-select: none; }
 .hu .labs-credit .head { display: flex; align-items: flex-end; gap: 8px; }
 .hu .labs-credit .shopos { display: block; height: 24px; aspect-ratio: 181 / 43; background: currentColor; -webkit-mask: url(/brand/shopos-logo.svg) center / contain no-repeat; mask: url(/brand/shopos-logo.svg) center / contain no-repeat; }
 .hu .labs-credit .head b { font-weight: 400; font-size: 26px; line-height: 0.8; }
 .hu .labs-credit .pct { margin-left: auto; }
-.hu .labs-credit .state { display: grid; }
-.hu .labs-credit .state > span { grid-area: 1 / 1; }
+.hu .labs-credit .state { display: grid; font-size: 13px; }
+.hu .labs-credit .state > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 6px; }
+.hu .labs-credit .state .shopos { height: 14px; }
 .hu .labs-credit .done, .hu .labs-credit .pct { opacity: 0; }
 .hu .labs-credit .bar { display: grid; grid-template-columns: repeat(18, 1fr); gap: 3px; height: 20px; padding: 3px; box-shadow: inset 0 0 0 2px currentColor; }
 .hu .labs-credit .bar i { background: currentColor; transform: scaleY(0); }
 .hu .site-footer.is-open .labs-credit .bar i { transform: none; transition: transform 0.08s steps(1) calc(var(--i) * 70ms + 300ms); }
 .hu .site-footer.is-open .labs-credit .busy { opacity: 0; transition: opacity 0s 1.6s; }
 .hu .site-footer.is-open .labs-credit .done, .hu .site-footer.is-open .labs-credit .pct { opacity: 1; transition: opacity 0s 1.6s; }
-.hu .labs-credit:hover { color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .hu .labs-credit .bar i { transform: none; }
   .hu .labs-credit .busy { opacity: 0; }
@@ -289,7 +292,6 @@ html[data-hu-look="bw"] .hu > * { filter: grayscale(1); }
 @media (max-width: 900px) {
   .hu .foot-cols { flex-direction: column; }
   .hu .foot-links { justify-content: flex-start; }
-  .hu .foot-big .wm { height: 9vw; }
   .hu .foot-side { align-items: flex-start; }
 }
 

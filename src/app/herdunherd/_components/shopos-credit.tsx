@@ -2,7 +2,8 @@ import type { CSSProperties } from "react";
 
 /**
  * "A product of ShopOS Labs": the ShopOS logo over a pixel loading bar. The blocky segments fill
- * one by one each time the footer opens (.site-footer.is-open), then the caption signs off.
+ * one by one each time the footer opens (.site-footer.is-open), then the caption signs off with
+ * the logo.
  * All the motion is CSS.
  */
 
@@ -24,7 +25,7 @@ export function ShopOSCredit() {
       </span>
       <span className="state" aria-hidden="true">
         <span className="busy">Building at ShopOS Labs…</span>
-        <span className="done">A product of ShopOS Labs</span>
+        <span className="done">A product of <span className="shopos" /> Labs</span>
       </span>
     </a>
   );
