@@ -1,0 +1,131 @@
+'use client';
+
+import { useEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { useGLTF } from '@react-three/drei';
+import { Euler, MathUtils, Quaternion, type BufferGeometry, type Group, type Mesh } from 'three';
+import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+
+import content from '../content/glass-home.json';
+import { MARK, MARK_SHAPE } from '../lib/layout';
+import { BEAM_COLOURS, STAR_COLOURS } from '../lib/palette';
+import { glassStore } from '../lib/store';
+import { stageAt } from '../lib/timeline';
+import { makeMarkMaterial, setMarkTime, type MarkMaterial } from './mark-material';
+import { useVisible } from './useVisible';
+
+const CARDS = content.cards.length;
+export const MARK_MODEL = '/models/glass-home/shopos-mark-v1.glb';
+/**
+ * The model's origin is the star's centre, mid-depth; the whole mark (star and
+ * beam) is 1 tall and 0.3 deep. Moved so the mark's own middle is the pivot
+ * and its front face sits on the room's middle plane: there it is exactly the
+ * size the loader's drawing and the sheet's outline are drawn at.
+ */
+const MODEL_OFFSET: [number, number, number] = [0, 0.076, -0.15];
+/** The widest the mark may be on the hero: 80% of the screen's width. */
+const MARK_MAX_WIDTH = 0.8 / (MARK_SHAPE.w / MARK_SHAPE.h);
+
+const euler = new Euler();
+const scratch = {
+  hero: new Quaternion(),
+  float: new Quaternion(),
+  edge: new Quaternion(),
+  out: new Quaternion(),
+};
+
+/**
+ * The ShopOS mark in clear glass. It faces out on the hero, turns free from
+ * the first scroll, stands edge-on and set back behind the cards, comes back
+ * and shrinks away with the last card, before the white sheet rises.
+ */
+export function Mark({ reduceMotion }: { reduceMotion: boolean }) {
+  const { W, H } = useVisible();
+  // On a narrow screen the mark is as wide as the screen allows, not as tall.
+  const unit = Math.min(H, (W * MARK_MAX_WIDTH) / MARK.hero);
+  const { nodes } = useGLTF(MARK_MODEL);
+  const group = useRef<Group>(null);
+  const star = useRef<Mesh>(null);
+  const beam = useRef<Mesh>(null);
+
+  const parts = useMemo(() => {
+    const geometry = (name: string): BufferGeometry =>
+      toCreasedNormals((nodes[name] as Mesh).geometry, Math.PI / 4.5);
+    return { star: geometry('star'), beam: geometry('beam') };
+  }, [nodes]);
+  const materials = useMemo(
+    () => ({
+      // Clear glass, the colour only a faint shimmer at its edges; the beam
+      // carries the logo's own gradient, lightly.
+      star: makeMarkMaterial(STAR_COLOURS, true, { tint: 0.06, glow: 0.02, rim: 1.1 }),
+      beam: makeMarkMaterial(BEAM_COLOURS, false, { tint: 0.5, glow: 0.14, rim: 0.9 }),
+    }),
+    []
+  );
+  useEffect(
+    () => () => {
+      for (const g of Object.values(parts)) g.dispose();
+      for (const m of Object.values(materials)) m.dispose();
+    },
+    [parts, materials]
+  );
+
+  useFrame(({ clock, size }, delta) => {
+    const g = group.current;
+    if (!g) return;
+    const t = reduceMotion ? 0 : clock.elapsedTime;
+    const s = glassStore.s;
+    const st = stageAt(s, CARDS);
+
+    // Facing out, leaning a little with the pointer.
+    scratch.hero.setFromEuler(
+      euler.set(
+        -glassStore.pointerY * 0.12,
+        glassStore.pointerX * 0.2 + Math.sin(t * 0.5) * 0.05,
+        0
+      )
+    );
+    // Free: turning on every axis, pushed along by the scroll.
+    scratch.float.setFromEuler(
+      euler.set(
+        0.55 * Math.sin(t * 0.35 + s * 2.6),
+        t * 0.45 + s * 4.2,
+        0.35 * Math.sin(t * 0.27 + s * 1.7)
+      )
+    );
+    // Behind the cards: upright, spinning slowly on its axis.
+    scratch.edge.setFromEuler(euler.set(0, t * 0.5 + s * 2.2 + Math.PI / 2, 0));
+
+    scratch.out.copy(scratch.hero).slerp(scratch.float, MathUtils.smootherstep(st.float, 0, 1));
+    scratch.out.slerp(scratch.edge, MathUtils.smootherstep(st.recede, 0, 1));
+    g.quaternion.slerp(scratch.out, 1 - Math.exp(-delta * 9));
+
+    // After the last card it shrinks away with the cards; nothing comes back.
+    // On a portrait screen a card is too narrow to stand in front of it, so
+    // there it shrinks away as the cards arrive instead of peeking over them.
+    const away = Math.max(st.gone, size.width < size.height ? st.recede : 0);
+    g.visible = away < 1;
+    g.scale.setScalar(
+      MathUtils.lerp(MathUtils.lerp(MARK.hero, MARK.float, st.float), MARK.recede, st.recede) *
+        (1 - MathUtils.smootherstep(away, 0, 1)) *
+        unit
+    );
+    // Set back and a little up, so its tip shows over the centred card.
+    g.position.set(0, st.recede * H * 0.2, -st.recede * H * 0.55);
+
+    for (const mesh of [star.current, beam.current]) {
+      if (mesh) setMarkTime(mesh.material as MarkMaterial, t);
+    }
+  });
+
+  return (
+    <group ref={group}>
+      <group position={MODEL_OFFSET}>
+        <mesh ref={star} geometry={parts.star} material={materials.star} />
+        <mesh ref={beam} geometry={parts.beam} material={materials.beam} />
+      </group>
+    </group>
+  );
+}
+
+useGLTF.preload(MARK_MODEL);

@@ -1,0 +1,184 @@
+{
+  "meta": {
+    "title": "Prototype · Glass home"
+  },
+  "wordmarkAlt": "ShopOS",
+  "nav": [
+    {
+      "label": "Studios",
+      "href": "#studios"
+    },
+    {
+      "label": "Manifesto",
+      "href": "#manifesto"
+    }
+  ],
+  "cta": {
+    "label": "Get a demo",
+    "href": "https://shopos.ai/contact-sales"
+  },
+  "hero": {
+    "line": ["ShopOS acquires and supercharges"],
+    "scroll": "Scroll",
+    "rainbow": "creative agencies."
+  },
+  "cards": [
+    {
+      "id": "herdunherd",
+      "studio": "Herd Unherd",
+      "does": "A creative studio for brands that live on social. It reads what your whole category posts, then makes the one thing nobody in your feed is making, plus the occasional film.",
+      "tags": ["Creative studio", "Film"],
+      "alt": "Herd Unherd’s site: its slot machine spins over “The Feed-Fluent, Herd-Breaking Creative Studio”",
+      "video": "/images/glass-home/cards/herdunherd-v2",
+      "poster": "/images/glass-home/cards/herdunherd-poster-v2.webp",
+      "source": "site",
+      "link": "https://content-factory-liard.vercel.app/herdunherd",
+      "logo": "/images/glass-home/logos/herdunherd-logo-v1.png",
+      "logoAspect": 8.036
+    },
+    {
+      "id": "content-factory",
+      "studio": "Content Factory",
+      "does": "An autonomous production studio and a creative team on one loop: ideas, scripts, shoots, edits and posting, shipped every day, so your channels never go quiet.",
+      "tags": ["Production studio", "Always on"],
+      "alt": "Content Factory’s site: the clay character at his night kiosk under the CONTENT SO GOOD sign",
+      "video": "/images/glass-home/cards/content-factory-v1",
+      "poster": "/images/glass-home/cards/content-factory-poster-v1.webp",
+      "source": "site",
+      "link": "https://content-factory-liard.vercel.app/",
+      "logo": "/images/glass-home/logos/content-factory-logo-v1.png",
+      "logoAspect": 1.844
+    },
+    {
+      "id": "crafeed",
+      "studio": "Crafeed",
+      "does": "A performance marketing studio: paid ads across Meta, Google, Amazon and more, the creative that runs in them, and the Shopify store they land on, under one roof.",
+      "tags": ["Paid ads", "Creative", "Shopify"],
+      "alt": "Crafeed in a bento: performance marketing studio, paid ads, creative, Shopify, one team",
+      "video": "/images/glass-home/cards/crafeed-v2",
+      "poster": "/images/glass-home/cards/crafeed-poster-v2.webp",
+      "source": "film",
+      "link": "https://content-factory-liard.vercel.app/crafeed",
+      "logo": "/images/glass-home/logos/crafeed-logo-v1.png",
+      "logoAspect": 5.732
+    },
+    {
+      "id": "4lunches",
+      "studio": "4Lunches",
+      "does": "Voice agents for brands: AI that answers every call in your brand’s voice, helps the customer, and gets the next step done.",
+      "tags": ["Voice agents"],
+      "alt": "A 4Lunches voice agent on a live call: waveform, transcript and the steps it took",
+      "video": "/images/glass-home/cards/4lunches-v2",
+      "poster": "/images/glass-home/cards/4lunches-poster-v2.webp",
+      "source": "film",
+      "link": ""
+    },
+    {
+      "id": "ktlg",
+      "studio": "KTLG",
+      "does": "Catalog CRO. Your catalog is the control: we make variations of your product pictures and pages, test them, and ship only the one that beats it.",
+      "tags": ["Catalog CRO"],
+      "alt": "KTLG’s site: a 3D garment turns on the red studio sweep",
+      "video": "/images/glass-home/cards/ktlg-v1",
+      "poster": "/images/glass-home/cards/ktlg-poster-v1.webp",
+      "source": "site",
+      "link": "https://katalog-virid.vercel.app/",
+      "logo": "/images/glass-home/logos/ktlg-logo-v1.png",
+      "logoAspect": 2.872
+    },
+    {
+      "id": "jammie",
+      "studio": "Jammie",
+      "does": "An ideas feed for your store. It reads your brand and serves ideas ready to make, one card at a time: keep what fits, or jam on it with the team.",
+      "tags": ["Ideas feed"],
+      "alt": "Jammie’s app, its feed of ideas floating beside the waving mascot",
+      "video": "/images/glass-home/cards/jammie-v3",
+      "poster": "/images/glass-home/cards/jammie-poster-v3.webp",
+      "source": "site",
+      "link": "https://shop-os-feed.vercel.app/app.html",
+      "logo": "/images/glass-home/logos/jammie-logo-v1.png",
+      "logoAspect": 3.217
+    },
+    {
+      "id": "sloosh",
+      "studio": "Sloosh",
+      "does": "The AI studio our agencies make their work in: every image and video model in one place, for films, ads and catalog pictures.",
+      "tags": ["AI studio"],
+      "alt": "A Sloosh film: one sneaker turning from chrome to knit to candy red as the backdrop shifts",
+      "video": "/images/glass-home/cards/sloosh-v3",
+      "poster": "/images/glass-home/cards/sloosh-poster-v3.webp",
+      "source": "site",
+      "link": "https://sloosh.ai",
+      "logo": "/images/glass-home/logos/sloosh-logo-v1.png",
+      "logoAspect": 2.25
+    }
+  ],
+  "manifesto": {
+    "kicker": "Manifesto",
+    "drafts": "AI makes a thousand drafts.",
+    "human": "Taste stays human.",
+    "power": {
+      "title": "We power the humans.",
+      "layers": [
+        {
+          "title": "The Warehouse",
+          "body": "Every agency gets a memory of every brief, asset and decision, so nothing a client has taught them is lost."
+        },
+        {
+          "title": "Every model",
+          "body": "Every image, video, voice and language model in one place: the best one for each job, as new ones arrive."
+        },
+        {
+          "title": "A harness",
+          "body": "It wires the models to how each agency works, so their taste runs through everything the machines make."
+        }
+      ]
+    },
+    "humanSub": "Machines make every option. Only people with years of taste know which one is right."
+  },
+  "cursor": {
+    "visit": "Visit",
+    "soon": "Soon"
+  },
+  "footer": {
+    "title": ["Everyone has the machines now.", "Not everyone has the taste."],
+    "ask": "Tell us what you’re building",
+    "links": [
+      {
+        "label": "I run a brand",
+        "href": "https://shopos.ai/contact-sales"
+      },
+      {
+        "label": "I run an agency",
+        "href": "https://shopos.ai/contact-sales"
+      }
+    ],
+    "studiosLabel": "Studios",
+    "followLabel": "Follow",
+    "social": [
+      {
+        "label": "X",
+        "href": "https://x.com"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://instagram.com"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://linkedin.com"
+      }
+    ],
+    "legal": [
+      {
+        "label": "Terms",
+        "href": "https://shopos.ai/terms-and-conditions"
+      },
+      {
+        "label": "Privacy",
+        "href": "https://shopos.ai/privacy-policy"
+      }
+    ],
+    "copyright": "© 2026 ShopOS"
+  }
+}
