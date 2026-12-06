@@ -8,8 +8,8 @@ import { MARK_VIEW_BOX } from '../lib/layout';
 import { glassStore } from '../lib/store';
 
 /** The guides and the outline draw at once, then the lens opens (once the scene is in). */
-const DRAW_MS = 2300;
-const LENS_MS = 1150;
+const DRAW_MS = 4400;
+const LENS_MS = 1400;
 /** If the scene never reports in (no WebGL), open anyway rather than sit on black. */
 const GIVE_UP_MS = 8000;
 

@@ -1,7 +1,4 @@
-/**
- * The glass mark's colours. The star is clear glass with only a trace of the
- * orb's five (blue, violet, pink, orange, yellow); the beam keeps the logo's
- * own gradient, foot to tip. The bar's logo draws its mark in BEAM_COLOURS.
- */
+/** The orb's five (blue, violet, pink, orange, yellow): the story's coloured dots. */
 export const STAR_COLOURS = ['#0a84ff', '#bf5af2', '#ff375f', '#ff9f0a', '#ffd60a'] as const;
-export const BEAM_COLOURS = ['#5735fc', '#fe49fe', '#f9c391'] as const;
+/** The 3D mark's sheen: a full spectrum, seen only at its edges (clear glass, no body colour). */
+export const MARK_SPECTRUM = ['#4f7cff', '#9a5cff', '#ff5cc8', '#ffa84f', '#7dffb0'] as const;

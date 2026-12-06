@@ -51,9 +51,9 @@ const fragmentShader = /* glsl */ `
   }
 
   // The field of dots, flat on the screen: a square dot every PITCH CSS px,
-  // faint grey (at most about 17% white on screen) with the odd one in colour.
+  // soft grey (at most about 28% white on screen) with the odd one in colour.
   // A slow wave of brightness moves
-  // through it, and now and then a single dot fades out and back.
+  // through it; single dots blink out and back, and others twinkle up.
   const float PITCH = 28.0;
   vec3 dots(vec2 frag) {
     vec2 at = frag / uPixelRatio;
@@ -62,15 +62,20 @@ const fragmentShader = /* glsl */ `
     float t = uTime;
 
     float wave = smoothstep(0.3, 0.9, noise(cell * 0.07 + vec2(t * 0.03, -t * 0.02)));
-    // Linear light: 0.01 to 0.024 is about 10% to 17% white as you see it.
-    float level = mix(0.01, 0.024, wave);
-    // A rare, soft blink: each dot dims for a while at its own slow times.
+    // Linear light: 0.03 to 0.065 is about 19% to 28% white as you see it.
+    float level = mix(0.03, 0.065, wave);
+    // A soft blink: now and then a dot dims for a while at its own slow times.
     float phase = t * 0.12 + hash(cell) * 40.0;
-    float rest = step(0.04, hash(cell + floor(phase) * 0.37));
+    float rest = step(0.08, hash(cell + floor(phase) * 0.37));
     level *= mix(1.0, rest, smoothstep(0.0, 0.25, fract(phase)) * smoothstep(1.0, 0.75, fract(phase)));
+    // And the twinkle: all the time, a few dots here and there flare up to
+    // about four times as bright and fade back, each at its own moment.
+    float tp = t * 0.4 + hash(cell + 5.0) * 60.0;
+    float flare = step(0.95, hash(cell + floor(tp) * 1.31)) * sin(fract(tp) * 3.14159);
+    level *= 1.0 + 3.0 * flare * flare;
 
-    // A small dot, about a pixel and a half across.
-    float dot1 = step(abs(inCell.x), 0.75) * step(abs(inCell.y), 0.75);
+    // A small dot, about two pixels across.
+    float dot1 = step(abs(inCell.x), 1.0) * step(abs(inCell.y), 1.0);
 
     // A few dots in the mark's colours (one in fourteen), a touch brighter.
     float pick = hash(cell + 11.0);

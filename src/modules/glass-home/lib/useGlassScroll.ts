@@ -4,18 +4,23 @@ import { useEffect, useState, type RefObject } from 'react';
 import { useLenis } from 'lenis/react';
 
 import { glassStore } from './store';
-import { snapTarget, stageAt } from './timeline';
+import { snapTarget, stageAt, stops } from './timeline';
 
-/** How long the scroll must be still before it is eased to its resting place. */
-const SETTLE_MS = 170;
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+/** How long the scroll must be still before it drifts onto the nearest resting place. */
+const SETTLE_MS = 160;
+/** Starts moving at once and slows into place, like a magnet taking hold. */
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
 
 /**
  * Drives the glass home from the page scroll: writes the scroll (in screens) to
  * the store for the canvas and to CSS variables on the track for the layers
- * over it, eases a stopped scroll onto the nearest card or the end of the
- * sheet, and returns the two things React has to know: which card is centred,
- * and whether the white sheet is up.
+ * over it, and returns the two things React has to know: which card is
+ * centred, and whether the white sheet is up.
+ *
+ * The scroll is free. Only once it comes to rest between two resting places
+ * (the hero, a card, the white sheet) is it drawn onto the nearer one, gently,
+ * so the card you stop on settles in the middle. Past the white it is left
+ * alone: the story and contact scroll like any page.
  */
 export function useGlassScroll(
   track: RefObject<HTMLElement | null>,
@@ -29,22 +34,20 @@ export function useGlassScroll(
   useEffect(() => {
     const el = track.current;
     if (!el) return;
+    const { whiteTo } = stops(cards);
     let timer = 0;
-    let prev = 0;
-    let dir = 0;
 
     const read = () => (window.scrollY - el.offsetTop) / window.innerHeight;
 
     const settle = () => {
       const s = read();
-      const target = snapTarget(s, cards, dir);
-      if (target === null || Math.abs(target - s) < 0.004) return;
+      if (s > whiteTo + 0.002) return;
+      const target = snapTarget(s, cards);
+      if (Math.abs(target - s) < 0.003) return;
       const top = el.offsetTop + target * window.innerHeight;
       if (lenis && !reduceMotion) {
-        lenis.scrollTo(top, {
-          duration: 0.6 + 0.5 * Math.min(1, Math.abs(target - s)),
-          easing: ease,
-        });
+        // Not locked: a new scroll takes over at once.
+        lenis.scrollTo(top, { duration: 0.7 + 0.5 * Math.min(1, Math.abs(target - s)), easing: easeOut });
       } else {
         window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
       }
@@ -52,8 +55,6 @@ export function useGlassScroll(
 
     const update = () => {
       const s = read();
-      if (Math.abs(s - prev) > 0.0005) dir = Math.sign(s - prev);
-      prev = s;
       glassStore.s = s;
       const st = stageAt(s, cards);
       const set = (name: string, value: number) => el.style.setProperty(name, value.toFixed(4));
