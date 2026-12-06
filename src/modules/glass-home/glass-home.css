@@ -9,8 +9,11 @@
   --gh-paper-ink: #0b0b0c;
   --gh-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --gh-pad: clamp(20px, 3.1vw, 48px);
-  /* The field of small crosses on the white, one every 120px. */
-  --gh-crosses: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 25.5v9M25.5 30h9' stroke='%23a3abb2'/%3E%3C/svg%3E");
+  /* The white's field of dots, the room's in grey: a 2px dot every 28px, the
+     odd one in the mark's colours (a 14×14-dot tile). */
+  --gh-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='392' height='392'%3E%3Cdefs%3E%3Cpattern id='d' width='28' height='28' patternUnits='userSpaceOnUse'%3E%3Crect x='13' y='13' width='2' height='2' fill='%23b0b6bc'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='392' height='392' fill='url(%23d)'/%3E%3Crect x='69' y='41' width='2' height='2' fill='%235b4cff'/%3E%3Crect x='265' y='97' width='2' height='2' fill='%23e04fe6'/%3E%3Crect x='153' y='181' width='2' height='2' fill='%23f0974c'/%3E%3Crect x='349' y='209' width='2' height='2' fill='%235b4cff'/%3E%3Crect x='41' y='265' width='2' height='2' fill='%23e04fe6'/%3E%3Crect x='209' y='321' width='2' height='2' fill='%23f0974c'/%3E%3Crect x='321' y='349' width='2' height='2' fill='%235b4cff'/%3E%3Crect x='125' y='377' width='2' height='2' fill='%23e04fe6'/%3E%3Crect x='377' y='69' width='2' height='2' fill='%23f0974c'/%3E%3Crect x='181' y='125' width='2' height='2' fill='%235b4cff'/%3E%3Crect x='293' y='265' width='2' height='2' fill='%23e04fe6'/%3E%3Crect x='97' y='125' width='2' height='2' fill='%23f0974c'/%3E%3C/svg%3E");
+  /* The same field on black, for the contact. */
+  --gh-dots-night: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='392' height='392'%3E%3Cdefs%3E%3Cpattern id='d' width='28' height='28' patternUnits='userSpaceOnUse'%3E%3Crect x='13' y='13' width='2' height='2' fill='%232c3036'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='392' height='392' fill='url(%23d)'/%3E%3Crect x='69' y='41' width='2' height='2' fill='%235b4cff'/%3E%3Crect x='265' y='97' width='2' height='2' fill='%23e04fe6'/%3E%3Crect x='153' y='181' width='2' height='2' fill='%23f0974c'/%3E%3Crect x='349' y='209' width='2' height='2' fill='%235b4cff'/%3E%3Crect x='41' y='265' width='2' height='2' fill='%23e04fe6'/%3E%3Crect x='209' y='321' width='2' height='2' fill='%23f0974c'/%3E%3Crect x='321' y='349' width='2' height='2' fill='%235b4cff'/%3E%3Crect x='125' y='377' width='2' height='2' fill='%23e04fe6'/%3E%3Crect x='377' y='69' width='2' height='2' fill='%23f0974c'/%3E%3Crect x='181' y='125' width='2' height='2' fill='%235b4cff'/%3E%3Crect x='293' y='265' width='2' height='2' fill='%23e04fe6'/%3E%3Crect x='97' y='125' width='2' height='2' fill='%23f0974c'/%3E%3C/svg%3E");
   /* The display face, Plus Jakarta Sans. */
   --gh-display: var(--font-gh-display), system-ui, sans-serif;
   --gh-display-scale: 0.94;
@@ -92,9 +95,11 @@
   background-clip: text;
   color: transparent;
   text-shadow: none;
+  /* background-clip: text only paints inside the box: room for the g's tail. */
+  padding-bottom: 0.14em;
 }
 
-.gh-line span {
+.gh-line-row {
   display: block;
 }
 
@@ -194,6 +199,14 @@
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.5;
   opacity: 0.88;
+  /* Every studio's line runs exactly three lines, so the captions match. */
+  height: 4.5em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  text-wrap: pretty;
 }
 
 /* What the studio covers: soft frosted pills, no outline. */
@@ -224,244 +237,15 @@
   display: grid;
   place-items: center;
   color: var(--gh-paper-ink);
+  /* The dots are fixed to the window, so the sheet and the story after it are
+     one paper with no seam. */
   background:
-    var(--gh-crosses) center / 120px 120px,
+    var(--gh-dots) 50% 0 / 392px 392px fixed,
     var(--gh-paper);
   /* A dome rising from below the screen, a little left of the middle: its
      edge stays curved to the end, and the top corners are the last to go.
      At --gh-white 0 the dome has no height, so nothing of the sheet shows. */
   clip-path: ellipse(95% calc(var(--gh-white) * 136%) at 42% 100%);
-}
-
-/* ── Manifesto: a scroll story, pinned on the white ─────────────────────── */
-.gh-mf {
-  position: relative;
-  z-index: 1;
-  color: var(--gh-paper-ink);
-  background:
-    var(--gh-crosses) center top / 120px 120px,
-    var(--gh-paper);
-}
-
-.gh-mf-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-}
-
-/* A draft: one paper cut, laid down with a soft shadow. */
-.gh-paper {
-  position: absolute;
-  left: 0;
-  top: 0;
-  border-radius: 3px;
-  background: #fff center / cover no-repeat;
-  box-shadow:
-    0 1px 2px rgb(11 11 12 / 0.08),
-    0 12px 26px -14px rgb(11 11 12 / 0.35);
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.gh-mf-hand {
-  position: absolute;
-  z-index: 3;
-  width: auto;
-  max-width: none;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.gh-mf-line[class][class] {
-  position: absolute;
-  left: var(--gh-pad);
-  top: 14svh;
-  z-index: 4;
-  max-width: 14ch;
-  font-size: calc(clamp(40px, 5.6vw, 92px) * var(--gh-display-scale));
-  line-height: 0.98;
-  opacity: 0;
-}
-
-/* "Taste stays human." and, under it as the hand comes, why ShopOS acquires. */
-.gh-mf-human {
-  position: absolute;
-  left: var(--gh-pad);
-  top: 14svh;
-  z-index: 4;
-  max-width: calc(100vw - 2 * var(--gh-pad));
-}
-
-.gh-mf-human-line[class][class] {
-  font-size: calc(clamp(34px, 4.6vw, 76px) * var(--gh-display-scale));
-  line-height: 0.98;
-  opacity: 0;
-}
-
-.gh-mf-human-sub {
-  max-width: 34ch;
-  margin: 0.9em 0 0;
-  font-size: clamp(18px, 1.6vw, 26px);
-  line-height: 1.4;
-  color: #8a9096;
-  opacity: 0;
-}
-
-.gh-mf-power {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(24px, 4vw, 64px);
-  padding: 14svh var(--gh-pad) 20svh;
-  opacity: 0;
-}
-
-.gh-mf-power-title[class][class] {
-  font-size: calc(clamp(38px, 4.6vw, 76px) * var(--gh-display-scale));
-  line-height: 1;
-}
-
-/* The layers: each new one slides up over the last, like sheets laid down. */
-.gh-mf-layers {
-  position: relative;
-  margin-top: clamp(28px, 5svh, 56px);
-  height: 38svh;
-}
-
-/* Opaque, so a new layer covers the last; the earlier ones step back above
-   it, a little smaller, like a stack of cards. */
-.gh-mf-layer {
-  position: absolute;
-  inset: 0 0 auto 0;
-  max-width: 34rem;
-  padding: 26px 28px 28px;
-  border: 1px solid rgb(11 11 12 / 0.07);
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 10px 30px -18px rgb(11 11 12 / 0.25);
-  transform-origin: 50% 0;
-  opacity: 0;
-}
-
-.gh-mf-layer > * {
-  opacity: calc(1 - var(--gh-behind, 0));
-}
-
-.gh-mf-layer-no {
-  margin: 0 0 10px;
-  color: #8a9095;
-}
-
-.gh-mf-layer .gh-h[class][class] {
-  font-size: calc(clamp(24px, 2.2vw, 34px) * var(--gh-display-scale));
-  line-height: 1.05;
-}
-
-.gh-mf-layer p:last-child {
-  margin: 10px 0 0;
-  font-size: clamp(15px, 1.15vw, 18px);
-  line-height: 1.5;
-  color: #4a5056;
-}
-
-.gh-mf-dots {
-  width: 100%;
-  height: 100%;
-}
-
-/* ── Footer ──────────────────────────────────────────────────────────────── */
-.gh-footer {
-  position: relative;
-  /* Over the floating nav: the pill slides under the black as the footer comes up. */
-  z-index: 10;
-  padding: clamp(80px, 14svh, 160px) var(--gh-pad) clamp(24px, 4svh, 40px);
-  background: #000;
-  color: #fff;
-}
-
-.gh-footer-title[class][class] {
-  font-size: calc(clamp(40px, 6.2vw, 104px) * var(--gh-display-scale));
-  line-height: 0.98;
-}
-
-.gh-footer-title span {
-  display: block;
-}
-
-.gh-footer-title span:last-child {
-  color: rgb(255 255 255 / 0.45);
-}
-
-.gh-footer-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 32px;
-  margin-top: clamp(56px, 10svh, 120px);
-  padding-top: 28px;
-  border-top: 1px solid rgb(255 255 255 / 0.12);
-}
-
-.gh-footer-label {
-  margin: 0 0 18px;
-  color: rgb(255 255 255 / 0.5);
-}
-
-.gh-footer-asks,
-.gh-footer-list {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gh-footer-asks a {
-  font-family: var(--gh-display);
-  font-size: clamp(22px, 2.2vw, 34px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-
-.gh-footer-list {
-  font-size: 15px;
-  color: rgb(255 255 255 / 0.75);
-}
-
-.gh-footer a {
-  color: inherit;
-  text-decoration: none;
-  transition: opacity 200ms;
-}
-
-.gh-footer a:hover {
-  opacity: 0.6;
-}
-
-.gh-footer a:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
-}
-
-.gh-footer-wordmark {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: clamp(64px, 12svh, 140px);
-}
-
-.gh-footer-legal {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 24px;
-  color: rgb(255 255 255 / 0.5);
-}
-
-.gh-footer-legal-links {
-  display: flex;
-  gap: 24px;
 }
 
 /* ── Nav (from the white sheet on) ───────────────────────────────────────── */
@@ -477,7 +261,10 @@
   transform: translateY(-14px);
   transition:
     opacity 500ms,
-    transform 700ms var(--gh-ease);
+    transform 700ms var(--gh-ease),
+    background 300ms,
+    border-color 300ms,
+    color 300ms;
   pointer-events: none;
 }
 
@@ -549,6 +336,28 @@
   transform: translate(-50%, 0);
 }
 
+/* Over the black contact: dark glass, white type, a white ask. */
+.gh-navbar[data-night='true'] {
+  color: #fff;
+  border-color: transparent;
+  background: rgb(20 21 24 / 0.55);
+  box-shadow: none;
+}
+
+.gh-navbar[data-night='true'] .gh-navbar-cta {
+  color: #000;
+  background: #fff;
+}
+
+.gh-navbar-logo .gh-navbar-white,
+.gh-navbar[data-night='true'] .gh-navbar-ink {
+  display: none;
+}
+
+.gh-navbar[data-night='true'] .gh-navbar-white {
+  display: block;
+}
+
 .gh-navbar .gh-navbar-logo {
   width: clamp(88px, 7vw, 108px);
 }
@@ -593,7 +402,7 @@
   stroke-width: 1px;
   transform-box: view-box;
   transform-origin: 831.53px 113.1px;
-  animation: gh-guide 1200ms 150ms cubic-bezier(0.25, 0.6, 0.2, 1) both;
+  animation: gh-guide 2400ms 250ms cubic-bezier(0.25, 0.6, 0.2, 1) both;
 }
 
 .gh-guide-h {
@@ -622,11 +431,11 @@
   stroke-width: 0.7;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: gh-draw 1400ms 600ms cubic-bezier(0.5, 0, 0.2, 1) forwards;
+  animation: gh-draw 2600ms 1100ms cubic-bezier(0.5, 0, 0.2, 1) forwards;
 }
 
 .gh-outline-late {
-  animation-delay: 800ms;
+  animation-delay: 1500ms;
 }
 
 @keyframes gh-draw {
@@ -649,8 +458,464 @@
   transform: translate(-50%, -50%);
 }
 
+.gh-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── The story ───────────────────────────────────────────────────────────── */
+/* It lies over the last two screens of the track (from the sheet starting to
+   rise), see-through there, so its first paragraph can come up in the middle
+   of the sheet as it rises rather than scroll in from below. Its own paper
+   starts where the track ends. Nothing in it takes the pointer. */
+.gh-story {
+  position: relative;
+  z-index: 4;
+  margin-top: -200svh;
+  color: var(--gh-paper-ink);
+  pointer-events: none;
+}
+
+.gh-story::before {
+  content: '';
+  position: absolute;
+  inset: 200svh 0 0;
+  z-index: -1;
+  background:
+    var(--gh-dots) 50% 0 / 392px 392px fixed,
+    var(--gh-paper);
+}
+
+.gh-story-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.gh-story-dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The paragraphs, one over the other; Story.tsx slides the column so the one
+   being read sits in the middle. */
+.gh-story-col {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 15;
+  width: min(15.5em, 86vw);
+  font-family: var(--gh-display);
+  font-size: calc(clamp(24px, 2.6vw, 44px) * var(--gh-display-scale));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-wrap: balance;
+  will-change: transform;
+}
+
+.gh-story-p {
+  /* Well apart, so the art round the one being read has room. */
+  margin: 0 0 3.2em;
+  opacity: 0.1;
+}
+
+.gh-story-key {
+  --gh-mark: #5b4cff;
+  position: relative;
+}
+
+/* A highlighter stroke laid along the words, line by line. */
+.gh-story-key[data-mark='underline'] {
+  background: linear-gradient(transparent 60%, rgb(91 76 255 / 0.32) 60% 94%, transparent 94%) no-repeat
+    0 0 / calc(var(--k, 0) * 100%) 100%;
+}
+
+/* The whole line marked, a highlighter swept along it line after line. */
+.gh-story-key[data-mark='full'] {
+  padding: 0 0.08em;
+  border-radius: 0.14em;
+  background: linear-gradient(rgb(91 76 255 / 0.22), rgb(91 76 255 / 0.22)) no-repeat
+    0 0 / calc(var(--k, 0) * 100%) 100%;
+}
+
+/* A loop drawn round the words by hand. */
+.gh-story-key[data-mark='circle'] {
+  white-space: nowrap;
+}
+
+.gh-story-key svg {
+  position: absolute;
+  inset: -0.26em -0.4em -0.2em;
+  width: calc(100% + 0.8em);
+  height: calc(100% + 0.46em);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gh-story-key path {
+  fill: none;
+  stroke: var(--gh-mark);
+  stroke-width: 2.6px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--k, 0));
+}
+
+/* What pops up round the paragraph. */
+.gh-story-props,
+.gh-story-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gh-story-scene {
+  visibility: hidden;
+}
+
+.gh-story-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.gh-story-item img {
+  display: block;
+  height: calc(var(--h) * 100svh);
+  width: auto;
+  aspect-ratio: var(--a);
+}
+
+/* On the grid: sized by Story.tsx to fit the dots, and over the dim lines
+   either side of the one being read (they never cover that one). */
+.gh-story-item[data-grid] {
+  z-index: 16;
+}
+
+.gh-story-item[data-grid] img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.04),
+    0 6px 14px -10px rgb(28 28 60 / 0.16);
+}
+
+/* A model: its mark on a white tile, its name under it. Every tile is laid
+   out the same: the mark in the same place, the name starting on the same
+   line under it, one line or two. All of it scales off the tile's size,
+   --s, which Story.tsx sets. */
+.gh-story-item[data-tile] {
+  --s: 84px;
+  --label: max(9px, calc(var(--s) * 0.084));
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 1fr calc(2.5 * var(--label));
+  place-items: center;
+  gap: calc(var(--s) * 0.05);
+  padding: calc(var(--s) * 0.12) calc(var(--s) * 0.06) calc(var(--s) * 0.09);
+  border-radius: calc(var(--s) * 0.2);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.04),
+    0 4px 12px -8px rgb(28 28 60 / 0.12);
+}
+
+.gh-story-item[data-tile] img {
+  width: auto;
+  height: calc(var(--s) * 0.32);
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.gh-story-item[data-tile] figcaption {
+  align-self: start;
+  width: 100%;
+  color: #5d626b;
+  font-size: var(--label);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* A model with no mark: its initial. */
+.gh-story-mono {
+  display: grid;
+  place-items: center;
+  height: calc(var(--s) * 0.32);
+  aspect-ratio: 1;
+  border-radius: 30%;
+  background: var(--gh-paper-ink);
+  color: #fff;
+  font-family: var(--gh-display);
+  font-size: calc(var(--s) * 0.17);
+  font-weight: 700;
+}
+
+/* The good draft: it turns up over the slop in its cell, ringed in ink, a
+   tick on its corner. The ring is the picture's own shadow, so its corners
+   follow the picture's exactly. */
+.gh-story-item[data-reveal] {
+  z-index: 17;
+}
+
+.gh-story-item[data-grid][data-reveal] .gh-story-good {
+  position: absolute;
+  inset: 0;
+  opacity: var(--k, 0);
+  box-shadow:
+    0 0 0 3px var(--gh-paper),
+    0 0 0 5px var(--gh-paper-ink);
+}
+
+.gh-story-item[data-reveal]::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 100% no-repeat,
+    var(--gh-paper-ink);
+  box-shadow: 0 0 0 2px var(--gh-paper);
+  transform: scale(var(--k, 0));
+}
+
+/* A studio's logo as a die-cut sticker (made in Sloosh, cut out by scripts/glass-home/cut_stickers.py),
+   lying on the paper: a soft shadow under it. */
+.gh-story-item[data-sticker] img {
+  filter: drop-shadow(0 1px 1.5px rgb(28 28 60 / 0.16)) drop-shadow(0 3px 6px rgb(28 28 60 / 0.06));
+}
+
+.gh-story-foot {
+  position: absolute;
+  left: var(--gh-pad);
+  right: var(--gh-pad);
+  bottom: var(--gh-pad);
+  display: flex;
+  justify-content: space-between;
+  color: #6b7079;
+}
+
+/* ── Contact ─────────────────────────────────────────────────────────────── */
+/* A black sheet that rises over the white with rounded shoulders, like the
+   white rose over the room: a new place, the room's dots on it. */
+.gh-contact {
+  position: relative;
+  z-index: 5;
+  margin-top: -40px;
+  border-radius: 40px 40px 0 0;
+  color: #fff;
+  background:
+    var(--gh-dots-night) 50% 0 / 392px 392px fixed,
+    #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* 40px over a screen, so its shoulders are off the top once it's all up. */
+  min-height: calc(100svh + 40px);
+  padding: 136px var(--gh-pad) 80px;
+  text-align: center;
+}
+
+.gh-h.gh-contact-title[class] {
+  margin-top: clamp(28px, 5vh, 48px);
+  font-size: calc(clamp(30px, 3.2vw, 52px) * var(--gh-display-scale));
+  line-height: 1.05;
+}
+
+.gh-contact-mail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: clamp(17px, 1.4vw, 21px);
+}
+
+.gh-contact-mail a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gh-copy {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #8a9099;
+  background: transparent;
+  cursor: pointer;
+  transition: background 200ms, color 200ms;
+}
+
+.gh-copy:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.gh-copy svg,
+.gh-socials svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gh-copy-note {
+  position: absolute;
+  left: calc(100% + 6px);
+  color: #8a9099;
+  font-size: 11px;
+}
+
+.gh-socials {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gh-socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  background: #141518;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  transition: transform 380ms var(--gh-ease), background 200ms, color 200ms;
+}
+
+.gh-socials a:hover {
+  color: #000;
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+.gh-contact-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  color: #000;
+  background: #fff;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+/* ── Contact mark: the wordmark as drawn, whole at any width ─────────────── */
+.gh-contact-mark {
+  display: block;
+  width: min(460px, 100%);
+  height: auto;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 900ms var(--gh-ease),
+    transform 1100ms var(--gh-ease);
+}
+
+.gh-contact[data-in='true'] .gh-contact-mark {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-contact-mark {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Hover on every CTA: the words roll ──────────────────────────────────── */
+.gh-roll {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.gh-roll-letters {
+  display: inline-flex;
+  overflow: hidden;
+  /* Room for descenders inside the clip. */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.gh-roll-ch {
+  position: relative;
+  display: inline-block;
+  transition: transform 520ms var(--gh-ease) calc(var(--i) * 22ms);
+}
+
+/* The copy waiting under each letter. */
+.gh-roll-ch::after {
+  content: attr(data-ch);
+  position: absolute;
+  left: 0;
+  top: 110%;
+}
+
+:is(a, button):is(:hover, :focus-visible) .gh-roll-ch {
+  transform: translateY(-110%);
+}
+
+.gh-cta-arrow {
+  display: inline-block;
+  transition: transform 420ms var(--gh-ease);
+}
+
+:is(a, button):is(:hover, :focus-visible) .gh-cta-arrow {
+  transform: translateX(4px) rotate(-45deg);
+}
+
 /* ── Small screens ───────────────────────────────────────────────────────── */
 @media (max-width: 767px) {
+  /* On a phone the line is narrower: four lines each, still all the same. */
+  .gh-does {
+    height: 6em;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+
   .gh-hero {
     flex-direction: column;
     align-items: flex-start;
@@ -660,28 +925,10 @@
     display: none;
   }
 
-  .gh-mf-power {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-    padding-top: 12svh;
+  .gh-story-col {
+    font-size: 23px;
   }
 
-  .gh-mf-dots {
-    grid-row: 2;
-    min-height: 30svh;
-  }
-
-  .gh-mf-layers {
-    height: 30svh;
-  }
-
-  .gh-footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .gh-footer-grid > div:first-child {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -697,7 +944,9 @@
 
   .gh-caption,
   .gh-navbar,
-  .gh-cursor span {
+  .gh-cursor span,
+  .gh-roll-ch,
+  .gh-cta-arrow {
     transition: none;
   }
 }

@@ -11,8 +11,6 @@
 export const CARD0 = 1.6;
 const WHITE_AFTER_LAST = 0.35;
 const WHITE_SPAN = 1;
-/** How far a scroll must move off a resting place before it carries on in that direction. */
-const NUDGE = 0.06;
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 /** 0 at `a`, 1 at `b`, straight between. */
@@ -23,7 +21,7 @@ export interface Stops {
   last: number;
   whiteFrom: number;
   whiteTo: number;
-  /** The whole track: it ends as the sheet covers the screen, and the manifesto takes over. */
+  /** The whole track: it ends as the sheet covers the screen. */
   end: number;
 }
 
@@ -65,22 +63,24 @@ export function stageAt(s: number, cards: number): Stage {
 }
 
 /**
- * Where a scroll that has stopped at `s` should come to rest, or null where it
- * is free: on the nearest card through the cards, and between the last card
- * and the white either on that card or with the sheet all the way up (never
- * in the dark between, never half way up). `dir` is the way the scroll was
- * last going (1 down, -1 up, 0 unknown): a small move off either end carries
- * on to the other.
+ * The places the scroll rests, in order: the hero, each card, the white sheet
+ * all the way up. A scroll that stops between two is drawn onto the nearer.
  */
-export function snapTarget(s: number, cards: number, dir = 0): number | null {
-  const { last, whiteTo } = stops(cards);
-  if (s >= CARD0 - 0.4 && s <= last) {
-    return CARD0 + Math.min(cards - 1, Math.max(0, Math.round(s - CARD0)));
-  }
-  if (s > last && s < whiteTo) {
-    if (dir > 0) return s > last + NUDGE ? whiteTo : last;
-    if (dir < 0) return s < whiteTo - NUDGE ? last : whiteTo;
-    return s < (last + whiteTo) / 2 ? last : whiteTo;
-  }
-  return null;
+function restStops(cards: number): number[] {
+  const { whiteTo } = stops(cards);
+  return [0, ...Array.from({ length: cards }, (_, i) => CARD0 + i), whiteTo];
+}
+
+/**
+ * Where a scroll that has stopped at `s` should come to rest: the nearer of
+ * the resting places either side, never between.
+ */
+export function snapTarget(s: number, cards: number): number {
+  const all = restStops(cards);
+  if (s <= all[0]) return all[0];
+  if (s >= all[all.length - 1]) return all[all.length - 1];
+  const b = all.findIndex((x) => x >= s);
+  const lo = all[b - 1];
+  const hi = all[b];
+  return s - lo < hi - s ? lo : hi;
 }

@@ -9,12 +9,12 @@ import { ghFontVariables } from '../lib/fonts';
 import { CARD0, stops } from '../lib/timeline';
 import { useGlassScroll } from '../lib/useGlassScroll';
 import { Loader } from './Loader';
-import { Footer } from './Footer';
-import { Manifesto } from './Manifesto';
 import { Nav } from './Nav';
 import { Cursor } from './Cursor';
 import { Captions, HeroLine } from './Overlay';
 import { Sheet } from './Sheet';
+import { Story } from './Story';
+import { Contact } from './Contact';
 import '../glass-home.css';
 
 // WebGL only in the browser, and out of the first-load script.
@@ -26,11 +26,11 @@ const CARDS = content.cards.length;
 const T = stops(CARDS);
 
 /**
- * The glass home prototype: one screen pinned over a long scroll, then the
- * manifesto. The loader's lens opens on a dark room of dots with the glass
- * mark; the scroll turns the mark loose and brings the studios' cards through
- * one a screen; the mark pops back and a white sheet rises; the manifesto
- * follows on the white, with the nav.
+ * The glass home prototype: one screen pinned over a long scroll. The
+ * loader's lens opens on a dark room of dots with the glass mark; each scroll
+ * moves one step: off the hero, then one studio card at a time; after the
+ * last, a white sheet rises with the nav. From the white the page scrolls
+ * freely: the story of what ShopOS does, then the contact on its black sheet.
  */
 export function GlassHome() {
   const reduceMotion = useReducedMotion();
@@ -39,7 +39,8 @@ export function GlassHome() {
 
   return (
     <div className={`gh-root ${ghFontVariables}`}>
-      <div ref={track} className="gh-track" style={{ height: `${T.end * 100}svh` }}>
+      {/* One screen more than the scroll's end, so the pinned stage can reach it. */}
+      <div ref={track} className="gh-track" style={{ height: `${(T.end + 1) * 100}svh` }}>
         {/* Where the nav's links land: the first card. */}
         <span id="studios" className="gh-anchor" style={{ top: `${CARD0 * 100}svh` }} />
         <div className="gh-stage">
@@ -50,8 +51,8 @@ export function GlassHome() {
           <Loader reduceMotion={reduceMotion} />
         </div>
       </div>
-      <Manifesto reduceMotion={reduceMotion} />
-      <Footer />
+      <Story reduceMotion={reduceMotion} />
+      <Contact />
       <Nav shown={sheetUp} />
       <Cursor />
     </div>

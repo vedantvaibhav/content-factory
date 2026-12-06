@@ -5,8 +5,10 @@ export function HeroLine() {
   return (
     <div className="gh-hero">
       <h1 className="gh-h gh-line">
-        <span>{content.hero.line[0]}</span>
-        <span className="gh-rainbow">{content.hero.rainbow}</span>
+        <span className="gh-line-row">{content.hero.line[0]}</span>
+        <span className="gh-line-row">
+          {content.hero.line[1]} <span className="gh-rainbow">{content.hero.rainbow}</span>
+        </span>
       </h1>
       <p className="gh-mono gh-scroll">{content.hero.scroll}</p>
     </div>

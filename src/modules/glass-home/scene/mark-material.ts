@@ -3,17 +3,30 @@ import { Color, MeshPhysicalMaterial } from 'three';
 type Uniforms = { uTime: { value: number } };
 export type MarkMaterial = MeshPhysicalMaterial & { userData: { uniforms: Uniforms } };
 
+export interface MarkGlass {
+  /** How bright the light caught at the edges is. */
+  rim: number;
+  /** How much of the colour run the edge light carries (0 is white light). */
+  rimChroma: number;
+  /** The thin-film rainbow over the surface, 0..1. */
+  iridescence: number;
+  roughness: number;
+  /** How strongly it reflects the lights round it. */
+  shine: number;
+  /** How far the glass splits light into its colours. */
+  dispersion: number;
+  /** The thin film's thickness range in nm: wider and thicker, more vivid bands. */
+  filmRange: [number, number];
+}
+
 /**
- * Glass for the mark: clear, glossy and refracting, tinted by a run of
- * colours by `tint` (0 is clear glass) and lit from inside by `glow`.
- *
- * `around` turns the colours round the middle of the piece and slowly on (the
- * star); otherwise they run foot to tip (the beam, as the logo draws it).
+ * Glass for the mark: clear, glossy and refracting, with no colour of its
+ * own. The run of colours shows only in the light caught at its edges, split
+ * into bands and turning slowly.
  */
 export function makeMarkMaterial(
   colours: readonly string[],
-  around: boolean,
-  { tint = 0.82, glow = 0.42, rim = 0.9 }: { tint?: number; glow?: number; rim?: number } = {}
+  { rim, rimChroma, iridescence, roughness, shine, dispersion, filmRange }: MarkGlass
 ): MarkMaterial {
   const uniforms: Uniforms = { uTime: { value: 0 } };
   const material = new MeshPhysicalMaterial({
@@ -21,26 +34,25 @@ export function makeMarkMaterial(
     transmission: 1,
     thickness: 0.6,
     ior: 1.5,
-    dispersion: 5,
-    roughness: 0.08,
+    dispersion,
+    roughness,
     metalness: 0,
     clearcoat: 1,
     clearcoatRoughness: 0.08,
-    iridescence: 0.6,
+    iridescence,
     iridescenceIOR: 1.35,
-    iridescenceThicknessRange: [120, 520],
-    envMapIntensity: 2.4,
+    iridescenceThicknessRange: filmRange,
+    envMapIntensity: shine,
   }) as MarkMaterial;
   material.userData.uniforms = uniforms;
 
   const stops = colours.map((hex) => new Color(hex)); // linear
   const vec = (c: Color) => `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`;
   const n = stops.length;
-  // `around` closes the loop back to the first colour; a run stops at the last.
-  const spans = around ? n : n - 1;
-  const ramp = Array.from({ length: spans }, (_, i) => {
+  // The run closes back onto its first colour, so the bands have no seam.
+  const ramp = Array.from({ length: n }, (_, i) => {
     const mix = `mix(${vec(stops[i])}, ${vec(stops[(i + 1) % n])}, t - ${i}.0)`;
-    return i < spans - 1 ? `if (t < ${i + 1}.0) return ${mix};` : `return ${mix};`;
+    return i < n - 1 ? `if (t < ${i + 1}.0) return ${mix};` : `return ${mix};`;
   }).join('\n      ');
 
   material.onBeforeCompile = (shader) => {
@@ -56,30 +68,20 @@ export function makeMarkMaterial(
         varying vec3 vMarkAt;
         vec3 ghRamp(float t) {
           ${ramp}
-        }
-        vec3 ghColour() {
-          ${
-            around
-              ? `float t = fract(atan(vMarkAt.y, vMarkAt.x) / 6.28318 + 0.35 * length(vMarkAt.xy) + uTime * 0.04) * ${spans}.0;`
-              : // The beam hangs from -0.14 to -0.58 below the star's centre.
-                `float t = clamp((vMarkAt.y + 0.58) / 0.44 + vMarkAt.x * 0.6, 0.0, 0.999) * ${spans}.0;`
-          }
-          return ghRamp(t);
         }`
-      )
-      .replace(
-        '#include <color_fragment>',
-        `#include <color_fragment>
-        vec3 ghTint = ghColour();
-        diffuseColor.rgb = mix(vec3(1.0), ghTint, ${tint.toFixed(3)});`
       )
       .replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
-        totalEmissiveRadiance += ghTint * ${glow.toFixed(3)};
         // Light caught at the edges, as glass shows against the dark.
         float ghFacing = abs(dot(normalize(vNormal), normalize(vViewPosition)));
-        totalEmissiveRadiance += mix(vec3(1.0), ghTint, 0.35) * pow(1.0 - ghFacing, 3.0) * ${rim.toFixed(3)};`
+        // The edge light splits into bands across each tube (by how it faces
+        // you and which way it points), as light does through a glass rod:
+        // never one gradient round the whole piece.
+        vec3 ghN = normalize(vNormal);
+        float ghBand = fract(ghFacing * 0.9 + dot(ghN, vec3(0.55, 0.8, 0.2)) * 0.8 + dot(vMarkAt, vec3(1.3, 0.9, 0.0)) + uTime * 0.025);
+        vec3 ghSplit = ghRamp(ghBand * ${n}.0);
+        totalEmissiveRadiance += mix(vec3(1.0), ghSplit, ${rimChroma.toFixed(3)}) * pow(1.0 - ghFacing, 1.6) * ${rim.toFixed(3)};`
       );
   };
   return material;

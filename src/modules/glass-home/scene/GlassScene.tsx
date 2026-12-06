@@ -52,8 +52,22 @@ export function GlassScene({ reduceMotion }: { reduceMotion: boolean }) {
           {/* What the glass reflects: a few long lights, like the bands on the walls. */}
           <Environment resolution={256} frames={1}>
             <Lightformer form="rect" intensity={5} position={[0, 4, 3]} scale={[9, 1.2, 1]} />
-            {/* A big soft panel behind the viewer: the sheen across the glass's face. */}
-            <Lightformer form="rect" intensity={1.4} position={[0, 0, 8]} scale={[10, 6, 1]} />
+            {/* Two narrow strips behind the viewer, on the slant: the glossy
+                streaks across the glass's face (the rest of it stays dark). */}
+            <Lightformer
+              form="rect"
+              intensity={2.4}
+              position={[-0.3, 0.4, 8]}
+              rotation-z={-0.62}
+              scale={[16, 0.3, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={2.2}
+              position={[0.9, -0.6, 8]}
+              rotation-z={-0.62}
+              scale={[16, 0.14, 1]}
+            />
             <Lightformer
               form="rect"
               intensity={3}
@@ -69,6 +83,44 @@ export function GlassScene({ reduceMotion }: { reduceMotion: boolean }) {
               scale={[7, 0.8, 1]}
             />
             <Lightformer form="rect" intensity={1.5} position={[0, -4, 1]} scale={[8, 0.6, 1]} />
+            {/* Coloured strips round it, as a lit studio has: the glass's
+                tubes catch them as streaks of orange, blue and violet, the
+                way an inflated glass bolt splits its light. Reflection only:
+                the glass itself stays clear. */}
+            <Lightformer
+              form="rect"
+              intensity={7}
+              color="#ff8a3d"
+              position={[-4, -1.5, 3]}
+              rotation-y={Math.PI / 3}
+              rotation-z={0.5}
+              scale={[6, 0.35, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={7}
+              color="#3d7bff"
+              position={[4, 1.8, 3]}
+              rotation-y={-Math.PI / 3}
+              rotation-z={0.5}
+              scale={[6, 0.35, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={6}
+              color="#b44bff"
+              position={[1.5, -3, 4]}
+              rotation-x={-Math.PI / 4}
+              scale={[7, 0.3, 1]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={5}
+              color="#3dffd0"
+              position={[-2.5, 3, 4]}
+              rotation-x={Math.PI / 4}
+              scale={[5, 0.25, 1]}
+            />
             <Lightformer
               form="ring"
               intensity={2}

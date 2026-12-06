@@ -1,29 +1,61 @@
+'use client';
+
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 
 import content from '../content/glass-home.json';
+import { RollText } from './RollText';
 
 /**
  * The nav, from the white sheet on (the room has none): one floating pill of
  * clear frosted glass, centred, with the official ShopOS wordmark (its
- * gradient only on the beam), the links and the ask.
+ * gradient only on the beam), the links and the ask. Over the black contact
+ * it turns to dark glass with the white wordmark.
  */
 export function Nav({ shown }: { shown: boolean }) {
+  const [night, setNight] = useState(false);
+
+  useEffect(() => {
+    const contact = document.getElementById('contact');
+    if (!contact) return;
+    // The contact is under the nav once its top is in the top 90 px or so.
+    const io = new IntersectionObserver(([entry]) => setNight(entry.isIntersecting), {
+      rootMargin: '0px 0px -88% 0px',
+    });
+    io.observe(contact);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <header className="gh-navbar" data-shown={shown} inert={!shown}>
+    <header className="gh-navbar" data-shown={shown} data-night={night} inert={!shown}>
       <Link href="/" className="gh-navbar-logo" aria-label={content.wordmarkAlt}>
         {/* eslint-disable-next-line @next/next/no-img-element -- the brand SVG as drawn */}
-        <img src="/images/glass-home/brand/shopos-wordmark-ink.svg" alt="" width={1116} height={261} />
+        <img
+          className="gh-navbar-ink"
+          src="/images/glass-home/brand/shopos-wordmark-ink.svg"
+          alt=""
+          width={1116}
+          height={261}
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element -- the brand SVG as drawn */}
+        <img
+          className="gh-navbar-white"
+          src="/images/glass-home/brand/shopos-wordmark-white.svg"
+          alt=""
+          width={1116}
+          height={261}
+        />
       </Link>
       <nav className="gh-navbar-links" aria-label="Prototype">
         {content.nav.map((item) => (
           <a key={item.href} href={item.href}>
-            {item.label}
+            <RollText text={item.label} />
           </a>
         ))}
       </nav>
       <Link href={content.cta.href} className="gh-navbar-cta">
-        {content.cta.label}
-        <span aria-hidden="true">→</span>
+        <RollText text={content.cta.label} />
+        <span className="gh-cta-arrow" aria-hidden="true">→</span>
       </Link>
     </header>
   );

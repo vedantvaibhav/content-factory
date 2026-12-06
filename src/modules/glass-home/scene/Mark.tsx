@@ -4,27 +4,42 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import { Euler, MathUtils, Quaternion, type BufferGeometry, type Group, type Mesh } from 'three';
-import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 import content from '../content/glass-home.json';
 import { MARK, MARK_SHAPE } from '../lib/layout';
-import { BEAM_COLOURS, STAR_COLOURS } from '../lib/palette';
+import { MARK_SPECTRUM } from '../lib/palette';
 import { glassStore } from '../lib/store';
 import { stageAt } from '../lib/timeline';
-import { makeMarkMaterial, setMarkTime, type MarkMaterial } from './mark-material';
+import { makeMarkMaterial, setMarkTime, type MarkGlass, type MarkMaterial } from './mark-material';
 import { useVisible } from './useVisible';
 
 const CARDS = content.cards.length;
-export const MARK_MODEL = '/models/glass-home/shopos-mark-v1.glb';
+export const MARK_MODEL = '/models/glass-home/shopos-mark-v3.glb';
 /**
  * The model's origin is the star's centre, mid-depth; the whole mark (star and
- * beam) is 1 tall and 0.3 deep. Moved so the mark's own middle is the pivot
+ * beam) is 1 tall and 0.136 deep, blown up like glass: every edge a round
+ * tube, every point a rounded tip (scripts/glass-home/inflate_mark.py). Moved so the mark's own middle is the pivot
  * and its front face sits on the room's middle plane: there it is exactly the
  * size the loader's drawing and the sheet's outline are drawn at.
  */
-const MODEL_OFFSET: [number, number, number] = [0, 0.076, -0.15];
+const MODEL_OFFSET: [number, number, number] = [0, 0.076, -0.068];
 /** The widest the mark may be on the hero: 80% of the screen's width. */
 const MARK_MAX_WIDTH = 0.8 / (MARK_SHAPE.w / MARK_SHAPE.h);
+
+/**
+ * The mark's glass, after an inflated glass bolt: clear and dark where it
+ * shows the room, the light split into a full spectrum along its tubes and
+ * edges (dispersion and a thin-film sheen), never a colour of its own.
+ */
+const GLOSS: MarkGlass = {
+  rim: 2.4,
+  rimChroma: 1,
+  iridescence: 1,
+  roughness: 0.02,
+  shine: 3.6,
+  dispersion: 14,
+  filmRange: [260, 980],
+};
 
 const euler = new Euler();
 const scratch = {
@@ -49,16 +64,20 @@ export function Mark({ reduceMotion }: { reduceMotion: boolean }) {
   const beam = useRef<Mesh>(null);
 
   const parts = useMemo(() => {
-    const geometry = (name: string): BufferGeometry =>
-      toCreasedNormals((nodes[name] as Mesh).geometry, Math.PI / 4.5);
+    // Smooth all over: the blown glass has no hard edges for normals to crease at.
+    const geometry = (name: string): BufferGeometry => {
+      const g = (nodes[name] as Mesh).geometry.clone();
+      g.computeVertexNormals();
+      return g;
+    };
     return { star: geometry('star'), beam: geometry('beam') };
   }, [nodes]);
   const materials = useMemo(
     () => ({
-      // Clear glass, the colour only a faint shimmer at its edges; the beam
-      // carries the logo's own gradient, lightly.
-      star: makeMarkMaterial(STAR_COLOURS, true, { tint: 0.06, glow: 0.02, rim: 1.1 }),
-      beam: makeMarkMaterial(BEAM_COLOURS, false, { tint: 0.5, glow: 0.14, rim: 0.9 }),
+      // Clear, glossy glass, no colour of its own: a thin-film rainbow over
+      // its face and a spectrum caught at its edges, turning slowly.
+      star: makeMarkMaterial(MARK_SPECTRUM, GLOSS),
+      beam: makeMarkMaterial(MARK_SPECTRUM, GLOSS),
     }),
     []
   );

@@ -9,8 +9,12 @@
       "href": "#studios"
     },
     {
-      "label": "Manifesto",
-      "href": "#manifesto"
+      "label": "What we do",
+      "href": "#story"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
     }
   ],
   "cta": {
@@ -18,7 +22,7 @@
     "href": "https://shopos.ai/contact-sales"
   },
   "hero": {
-    "line": ["ShopOS acquires and supercharges"],
+    "line": ["ShopOS acquires and", "supercharges"],
     "scroll": "Scroll",
     "rainbow": "creative agencies."
   },
@@ -26,7 +30,7 @@
     {
       "id": "herdunherd",
       "studio": "Herd Unherd",
-      "does": "A creative studio for brands that live on social. It reads what your whole category posts, then makes the one thing nobody in your feed is making, plus the occasional film.",
+      "does": "A creative studio for brands that live on social. It reads what your whole category posts, then makes the one thing nobody in your feed is making.",
       "tags": ["Creative studio", "Film"],
       "alt": "Herd Unherd’s site: its slot machine spins over “The Feed-Fluent, Herd-Breaking Creative Studio”",
       "video": "/images/glass-home/cards/herdunherd-v2",
@@ -65,7 +69,7 @@
     {
       "id": "4lunches",
       "studio": "4Lunches",
-      "does": "Voice agents for brands: AI that answers every call in your brand’s voice, helps the customer, and gets the next step done.",
+      "does": "Voice agents for brands: AI that answers every call in your brand’s voice, day or night, helps the customer with what they need, and gets the next step done.",
       "tags": ["Voice agents"],
       "alt": "A 4Lunches voice agent on a live call: waveform, transcript and the steps it took",
       "video": "/images/glass-home/cards/4lunches-v2",
@@ -102,7 +106,7 @@
     {
       "id": "sloosh",
       "studio": "Sloosh",
-      "does": "The AI studio our agencies make their work in: every image and video model in one place, for films, ads and catalog pictures.",
+      "does": "The AI studio our agencies make their work in: every image and video model in one place, for films, ads, product shots and catalog pictures, idea to final cut.",
       "tags": ["AI studio"],
       "alt": "A Sloosh film: one sneaker turning from chrome to knit to candy red as the backdrop shifts",
       "video": "/images/glass-home/cards/sloosh-v3",
@@ -113,72 +117,80 @@
       "logoAspect": 2.25
     }
   ],
-  "manifesto": {
-    "kicker": "Manifesto",
-    "drafts": "AI makes a thousand drafts.",
-    "human": "Taste stays human.",
-    "power": {
-      "title": "We power the humans.",
-      "layers": [
-        {
-          "title": "The Warehouse",
-          "body": "Every agency gets a memory of every brief, asset and decision, so nothing a client has taught them is lost."
-        },
-        {
-          "title": "Every model",
-          "body": "Every image, video, voice and language model in one place: the best one for each job, as new ones arrive."
-        },
-        {
-          "title": "A harness",
-          "body": "It wires the models to how each agency works, so their taste runs through everything the machines make."
-        }
-      ]
-    },
-    "humanSub": "Machines make every option. Only people with years of taste know which one is right."
-  },
   "cursor": {
     "visit": "Visit",
     "soon": "Soon"
   },
-  "footer": {
-    "title": ["Everyone has the machines now.", "Not everyone has the taste."],
-    "ask": "Tell us what you’re building",
-    "links": [
+  "story": {
+    "label": "What ShopOS does",
+    "parts": [
       {
-        "label": "I run a brand",
-        "href": "https://shopos.ai/contact-sales"
+        "id": "drafts",
+        "before": "AI can make a thousand drafts. Knowing which one is right is ",
+        "key": "taste",
+        "after": ".",
+        "mark": "circle"
       },
       {
-        "label": "I run an agency",
-        "href": "https://shopos.ai/contact-sales"
+        "id": "acquire",
+        "before": "That’s why ShopOS ",
+        "key": "acquires creative agencies",
+        "after": ", the ones with taste, and supercharges them.",
+        "mark": "full"
+      },
+      {
+        "id": "memory",
+        "before": "Every agency gets ",
+        "key": "a memory",
+        "after": ": every brief, asset and decision, kept in the Warehouse, so nothing a client has taught them is lost.",
+        "mark": "circle"
+      },
+      {
+        "id": "models",
+        "before": "",
+        "key": "Every model",
+        "after": " in one place, for image, video, voice and language: the best one for each job, as new ones arrive.",
+        "mark": "underline"
+      },
+      {
+        "id": "harness",
+        "before": "And ",
+        "key": "a harness",
+        "after": " that wires the models to how each agency works, so their taste runs through everything the machines make.",
+        "mark": "circle"
+      },
+      {
+        "id": "human",
+        "before": "",
+        "key": "The machines do the making. Taste stays human.",
+        "after": "",
+        "mark": "full"
       }
-    ],
-    "studiosLabel": "Studios",
-    "followLabel": "Follow",
-    "social": [
+    ]
+  },
+  "contact": {
+    "title": "Tell us what you’re building.",
+    "mail": "hi@shopos.ai",
+    "demo": {
+      "label": "Get a demo",
+      "href": "https://shopos.ai/contact-sales#contact-form"
+    },
+    "socials": [
       {
-        "label": "X",
-        "href": "https://x.com"
-      },
-      {
-        "label": "Instagram",
-        "href": "https://instagram.com"
-      },
-      {
+        "id": "linkedin",
         "label": "LinkedIn",
-        "href": "https://linkedin.com"
-      }
-    ],
-    "legal": [
-      {
-        "label": "Terms",
-        "href": "https://shopos.ai/terms-and-conditions"
+        "href": "https://www.linkedin.com/company/shopos-ai/"
       },
       {
-        "label": "Privacy",
-        "href": "https://shopos.ai/privacy-policy"
+        "id": "instagram",
+        "label": "Instagram",
+        "href": "https://www.instagram.com/shop.os.ai/"
+      },
+      {
+        "id": "x",
+        "label": "X",
+        "href": "https://x.com/shoposai"
       }
-    ],
-    "copyright": "© 2026 ShopOS"
+    ]
   }
 }
