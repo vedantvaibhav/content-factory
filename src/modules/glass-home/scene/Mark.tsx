@@ -69,6 +69,9 @@ export function Mark({ reduceMotion }: { reduceMotion: boolean }) {
   const beam = useRef<Mesh>(null);
   // The size and place it is easing toward; null until its first frame.
   const eased = useRef<{ scale: number; y: number; z: number } | null>(null);
+  // The pointer as the mark follows it, softly behind (relative to the mark's
+  // middle, in screen heights), and how far over the mark it is (0..1).
+  const look = useRef({ x: 0, y: 0, over: 0 });
 
   const parts = useMemo(() => {
     // Smooth all over: the blown glass has no hard edges for normals to crease at.
@@ -102,12 +105,25 @@ export function Mark({ reduceMotion }: { reduceMotion: boolean }) {
     const s = glassStore.s;
     const st = stageAt(s, CARDS);
 
-    // Facing out, leaning a little with the pointer.
+    // Facing out, turning toward the pointer: where it is relative to the
+    // mark, followed softly, so it reads as weight rather than a snap. Over
+    // the mark it turns further and swells a little.
+    const at = eased.current;
+    const aspect = size.width / size.height;
+    const relX = MathUtils.clamp((glassStore.pointerX * aspect) / 1.4, -1, 1);
+    const relY = MathUtils.clamp(glassStore.pointerY + (at ? (2 * at.y) / H : 0), -1, 1);
+    const reach = at ? Math.max(0.12, (0.9 * at.scale) / H) : 0.3;
+    const over = 1 - MathUtils.smoothstep(Math.hypot(glassStore.pointerX * aspect, relY), reach * 0.6, reach * 1.8);
+    const l = look.current;
+    const follow = (from: number, to: number, rate: number) => (reduceMotion ? to : MathUtils.damp(from, to, rate, delta));
+    l.x = follow(l.x, relX, 3.5);
+    l.y = follow(l.y, relY, 3.5);
+    l.over = follow(l.over, over, 5);
     scratch.hero.setFromEuler(
       euler.set(
-        -glassStore.pointerY * 0.12,
-        glassStore.pointerX * 0.2 + Math.sin(t * 0.5) * 0.05,
-        0
+        -l.y * (0.2 + 0.18 * l.over),
+        l.x * (0.34 + 0.24 * l.over) + Math.sin(t * 0.5) * 0.05,
+        -l.x * 0.06
       )
     );
     // Free: turning on every axis, pushed along by the scroll.
@@ -149,8 +165,10 @@ export function Mark({ reduceMotion }: { reduceMotion: boolean }) {
     e.scale = ease(e.scale, scale);
     e.y = ease(e.y, y);
     e.z = ease(e.z, z);
-    g.scale.setScalar(e.scale);
-    g.position.set(0, e.y, e.z);
+    // Until it turns free: drawn a little toward the pointer, and up a touch under it.
+    const held = 1 - MathUtils.smootherstep(st.float, 0, 1);
+    g.scale.setScalar(e.scale * (1 + 0.05 * l.over * held));
+    g.position.set(l.x * H * 0.025 * held, e.y - l.y * H * 0.018 * held, e.z);
 
     for (const mesh of [star.current, beam.current]) {
       if (mesh) setMarkTime(mesh.material as MarkMaterial, t);
