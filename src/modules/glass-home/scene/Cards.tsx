@@ -23,8 +23,10 @@ import { useVisible } from './useVisible';
 const CARDS = content.cards.length;
 /** Cards farther than this many places from the middle are off screen. */
 const REACH = 1.8;
-/** Cards this near the middle play their loop; the rest show their poster. */
+/** A card with a loop plays it this near the middle; otherwise it shows its poster. */
 const PLAY_WITHIN = 1.3;
+/** The loop's files (stem of .webm and .mp4) for the cards that have one. */
+const LOOPS = content.cards.map((card) => ('video' in card ? (card.video as string) : null));
 /** Only a card this near the middle answers the pointer. */
 const HOVER_WITHIN = 0.35;
 
@@ -51,9 +53,9 @@ function bentPlane(width: number, height: number): PlaneGeometry {
 
 /**
  * The studios' cards in a flat row, all the same size; the scroll moves the
- * row one card a screen. Each card plays its loop (the studio's own site,
- * logo and all, or a Sloosh film) while it is at or next to the middle, and
- * shows its poster otherwise.
+ * row one card a screen. Each card is one picture of what the studio does,
+ * its logo on top (scripts/glass-home/compose_cards.py); a card with a
+ * `video` plays that loop instead while it is at or next to the middle.
  */
 export function Cards({ reduceMotion }: { reduceMotion: boolean }) {
   const { W, H } = useVisible();
@@ -89,10 +91,11 @@ export function Cards({ reduceMotion }: { reduceMotion: boolean }) {
       const near = g.visible && Math.abs(d) < REACH;
       card.visible = near;
 
-      // Play the loops by the middle; let the rest rest on their posters.
+      // A card with a loop plays it by the middle and pauses elsewhere.
       const material = card.material as MeshBasicMaterial;
-      if (!reduceMotion && g.visible && Math.abs(d) < PLAY_WITHIN) {
-        const video = (videos.current[i] ??= makeCardVideo(content.cards[i].video));
+      const loop = LOOPS[i];
+      if (loop && !reduceMotion && g.visible && Math.abs(d) < PLAY_WITHIN) {
+        const video = (videos.current[i] ??= makeCardVideo(loop));
         video.play();
         if (video.ready() && material.map !== video.texture) {
           material.map = video.texture;

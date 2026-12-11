@@ -5,9 +5,12 @@ inflated glass lightning bolt).
     blender -b --factory-startup -P scripts/glass-home/inflate_mark.py -- IN.glb OUT.glb [PREVIEW_DIR]
 
 Each part (star, beam) is made thinner front to back and turned into a
-signed-distance grid. It is grown and shrunk by FILLET (a "closing": the
-inside corners fill to a soft curve), then shrunk and grown by RADIUS (an
-"opening": every outside edge comes back as a quarter-round of that radius),
+signed-distance grid. It is shrunk and grown by RADIUS (an "opening": every
+outside edge comes back as a quarter-round of that radius), then grown and
+shrunk by FILLET (a "closing": every inside corner, in the outline and where
+the rounded arms run into each other, fills to a soft curve). In that order:
+growing last would leave the inside corners sharp again, and FILLET < RADIUS
+keeps the outside edges round through the closing.
 meshed, lightly relaxed and decimated to a web-friendly size. Names and
 placement are kept; the mark stays centred in depth, DEPTH deep.
 """
@@ -21,18 +24,22 @@ SRC, OUT = argv[0], argv[1]
 PREVIEW = argv[2] if len(argv) > 2 else None
 
 DEPTH_SCALE = 0.45  # 0.3 deep → about 0.135: the arms come out nearly round tubes
-VOXEL = 0.0032
-RADIUS = 0.03
+# soften_outline.py rounds the loader's outline with RADIUS and FILLET too: change them together.
+VOXEL = 0.0024
+# Nearly half the depth: the edges come out as soft, pillowy tubes with no flat
+# land at the rim for a metal reflection to snap across.
+RADIUS = 0.046
 # The inside corners (where arms meet) filled to a soft curve of this radius first.
-FILLET = 0.012
-FACES = 8000
+FILLET = 0.03
+FACES = 12000
+RELAX = 12
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=SRC)
 parts = [o for o in bpy.context.scene.objects if o.type == "MESH"]
 
 
-def opening_tree() -> bpy.types.NodeTree:
+def puff_tree() -> bpy.types.NodeTree:
     tree = bpy.data.node_groups.new("puff", "GeometryNodeTree")
     tree.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
     tree.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
@@ -55,16 +62,16 @@ def opening_tree() -> bpy.types.NodeTree:
     grow.inputs["Distance"].default_value = RADIUS
     link = tree.links.new
     link(gi.outputs[0], sdf.inputs["Mesh"])
-    link(sdf.outputs[0], fill.inputs[0])
-    link(fill.outputs[0], unfill.inputs[0])
-    link(unfill.outputs[0], shrink.inputs[0])
+    link(sdf.outputs[0], shrink.inputs[0])
     link(shrink.outputs[0], grow.inputs[0])
-    link(grow.outputs[0], mesh.inputs[0])
+    link(grow.outputs[0], fill.inputs[0])
+    link(fill.outputs[0], unfill.inputs[0])
+    link(unfill.outputs[0], mesh.inputs[0])
     link(mesh.outputs[0], go.inputs[0])
     return tree
 
 
-tree = opening_tree()
+tree = puff_tree()
 for o in parts:
     bpy.context.view_layer.objects.active = o
     o.select_set(True)
@@ -85,7 +92,7 @@ for o in parts:
     bpy.ops.object.modifier_apply(modifier=gn.name)
     # Even out the voxel steps.
     sm = o.modifiers.new("relax", "LAPLACIANSMOOTH")
-    sm.iterations = 6
+    sm.iterations = RELAX
     sm.lambda_factor = 0.6
     sm.use_volume_preserve = True
     bpy.ops.object.modifier_apply(modifier=sm.name)

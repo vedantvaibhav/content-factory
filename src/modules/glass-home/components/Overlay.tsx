@@ -1,16 +1,34 @@
 import content from '../content/glass-home.json';
 
-/** The hero's line, and the nudge to scroll. Both go as the scroll starts. */
+/**
+ * The hero's line, in at the first scroll under the mark, and the nudge to
+ * scroll. The line's verbs are written *between stars* in the content and set
+ * in the serif.
+ */
 export function HeroLine() {
   return (
     <div className="gh-hero">
       <h1 className="gh-h gh-line">
-        <span className="gh-line-row">{content.hero.line[0]}</span>
-        <span className="gh-line-row">
-          {content.hero.line[1]} <span className="gh-rainbow">{content.hero.rainbow}</span>
-        </span>
+        {content.hero.line.map((row) => (
+          <span key={row} className="gh-line-row">
+            {row.split('*').map((part, i) =>
+              i % 2 ? (
+                <em key={i} className="gh-accent">
+                  {part}
+                </em>
+              ) : (
+                part
+              ),
+            )}
+          </span>
+        ))}
       </h1>
-      <p className="gh-mono gh-scroll">{content.hero.scroll}</p>
+      <p className="gh-scroll">
+        <span className="gh-scroll-mouse" aria-hidden="true">
+          <span />
+        </span>
+        <span className="gh-mono gh-scroll-label">{content.hero.scroll}</span>
+      </p>
     </div>
   );
 }
@@ -42,7 +60,7 @@ export function Captions({ active }: { active: number }) {
                 style={{ height: logoHeight(card.logoAspect ?? 4), width: 'auto' }}
               />
             ) : (
-              card.studio
+              <span className="gh-silver">{card.studio}</span>
             )}
           </h2>
           <p className="gh-does">{card.does}</p>

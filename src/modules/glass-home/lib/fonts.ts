@@ -1,4 +1,4 @@
-import { Geist_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { Geist_Mono, Instrument_Serif, Plus_Jakarta_Sans } from 'next/font/google';
 import localFont from 'next/font/local';
 
 /**
@@ -9,6 +9,18 @@ import localFont from 'next/font/local';
 export const ghDisplay = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-gh-display',
+  display: 'swap',
+});
+
+/**
+ * The hero's verbs alone, in Instrument Serif italic, set into a line of
+ * Instrument Sans at a regular weight (the way Bending Spoons sets its hero).
+ */
+export const ghHeroSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: 'italic',
+  variable: '--font-gh-hero-serif',
   display: 'swap',
 });
 
@@ -26,4 +38,4 @@ export const ghMono = Geist_Mono({
 });
 
 /** Every face's CSS variable, for the page's root. */
-export const ghFontVariables = [ghDisplay, ghSans, ghMono].map((f) => f.variable).join(' ');
+export const ghFontVariables = [ghDisplay, ghHeroSerif, ghSans, ghMono].map((f) => f.variable).join(' ');

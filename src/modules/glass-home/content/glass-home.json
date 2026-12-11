@@ -22,9 +22,8 @@
     "href": "https://shopos.ai/contact-sales"
   },
   "hero": {
-    "line": ["ShopOS acquires and", "supercharges"],
-    "scroll": "Scroll",
-    "rainbow": "creative agencies."
+    "line": ["ShopOS *acquires* and", "*supercharges* creative agencies."],
+    "scroll": "Scroll to explore"
   },
   "cards": [
     {
@@ -33,8 +32,7 @@
       "does": "A creative studio for brands that live on social. It reads what your whole category posts, then makes the one thing nobody in your feed is making.",
       "tags": ["Creative studio", "Film"],
       "alt": "Herd Unherd’s site: its slot machine spins over “The Feed-Fluent, Herd-Breaking Creative Studio”",
-      "video": "/images/glass-home/cards/herdunherd-v2",
-      "poster": "/images/glass-home/cards/herdunherd-poster-v2.webp",
+      "poster": "/images/glass-home/cards/herdunherd-card-v2.webp",
       "source": "site",
       "link": "https://content-factory-liard.vercel.app/herdunherd",
       "logo": "/images/glass-home/logos/herdunherd-logo-v1.png",
@@ -46,8 +44,7 @@
       "does": "An autonomous production studio and a creative team on one loop: ideas, scripts, shoots, edits and posting, shipped every day, so your channels never go quiet.",
       "tags": ["Production studio", "Always on"],
       "alt": "Content Factory’s site: the clay character at his night kiosk under the CONTENT SO GOOD sign",
-      "video": "/images/glass-home/cards/content-factory-v1",
-      "poster": "/images/glass-home/cards/content-factory-poster-v1.webp",
+      "poster": "/images/glass-home/cards/content-factory-card-v2.webp",
       "source": "site",
       "link": "https://content-factory-liard.vercel.app/",
       "logo": "/images/glass-home/logos/content-factory-logo-v1.png",
@@ -59,8 +56,7 @@
       "does": "A performance marketing studio: paid ads across Meta, Google, Amazon and more, the creative that runs in them, and the Shopify store they land on, under one roof.",
       "tags": ["Paid ads", "Creative", "Shopify"],
       "alt": "Crafeed in a bento: performance marketing studio, paid ads, creative, Shopify, one team",
-      "video": "/images/glass-home/cards/crafeed-v2",
-      "poster": "/images/glass-home/cards/crafeed-poster-v2.webp",
+      "poster": "/images/glass-home/cards/crafeed-card-v2.webp",
       "source": "film",
       "link": "https://content-factory-liard.vercel.app/crafeed",
       "logo": "/images/glass-home/logos/crafeed-logo-v1.png",
@@ -72,8 +68,7 @@
       "does": "Voice agents for brands: AI that answers every call in your brand’s voice, day or night, helps the customer with what they need, and gets the next step done.",
       "tags": ["Voice agents"],
       "alt": "A 4Lunches voice agent on a live call: waveform, transcript and the steps it took",
-      "video": "/images/glass-home/cards/4lunches-v2",
-      "poster": "/images/glass-home/cards/4lunches-poster-v2.webp",
+      "poster": "/images/glass-home/cards/4lunches-card-v2.webp",
       "source": "film",
       "link": ""
     },
@@ -83,8 +78,7 @@
       "does": "Catalog CRO. Your catalog is the control: we make variations of your product pictures and pages, test them, and ship only the one that beats it.",
       "tags": ["Catalog CRO"],
       "alt": "KTLG’s site: a 3D garment turns on the red studio sweep",
-      "video": "/images/glass-home/cards/ktlg-v1",
-      "poster": "/images/glass-home/cards/ktlg-poster-v1.webp",
+      "poster": "/images/glass-home/cards/ktlg-card-v2.webp",
       "source": "site",
       "link": "https://katalog-virid.vercel.app/",
       "logo": "/images/glass-home/logos/ktlg-logo-v1.png",
@@ -96,8 +90,7 @@
       "does": "An ideas feed for your store. It reads your brand and serves ideas ready to make, one card at a time: keep what fits, or jam on it with the team.",
       "tags": ["Ideas feed"],
       "alt": "Jammie’s app, its feed of ideas floating beside the waving mascot",
-      "video": "/images/glass-home/cards/jammie-v3",
-      "poster": "/images/glass-home/cards/jammie-poster-v3.webp",
+      "poster": "/images/glass-home/cards/jammie-card-v2.webp",
       "source": "site",
       "link": "https://shop-os-feed.vercel.app/app.html",
       "logo": "/images/glass-home/logos/jammie-logo-v1.png",
@@ -108,9 +101,9 @@
       "studio": "Sloosh",
       "does": "The AI studio our agencies make their work in: every image and video model in one place, for films, ads, product shots and catalog pictures, idea to final cut.",
       "tags": ["AI studio"],
-      "alt": "A Sloosh film: one sneaker turning from chrome to knit to candy red as the backdrop shifts",
-      "video": "/images/glass-home/cards/sloosh-v3",
-      "poster": "/images/glass-home/cards/sloosh-poster-v3.webp",
+      "alt": "A Sloosh Shadow Clone film: a woman in a long black coat and her clones on a concrete plaza, three times side by side",
+      "poster": "/images/glass-home/cards/sloosh-card-v2.webp",
+      "video": "/images/glass-home/cards/sloosh-loop",
       "source": "site",
       "link": "https://sloosh.ai",
       "logo": "/images/glass-home/logos/sloosh-logo-v1.png",
@@ -133,30 +126,30 @@
       },
       {
         "id": "acquire",
-        "before": "That’s why ShopOS ",
+        "before": "So ShopOS ",
         "key": "acquires creative agencies",
-        "after": ", the ones with taste, and supercharges them.",
+        "after": " with taste, and supercharges them.",
         "mark": "full"
       },
       {
         "id": "memory",
         "before": "Every agency gets ",
         "key": "a memory",
-        "after": ": every brief, asset and decision, kept in the Warehouse, so nothing a client has taught them is lost.",
+        "after": ", so nothing a client has taught them is lost.",
         "mark": "circle"
       },
       {
         "id": "models",
         "before": "",
         "key": "Every model",
-        "after": " in one place, for image, video, voice and language: the best one for each job, as new ones arrive.",
+        "after": " in one place, the best one for each job.",
         "mark": "underline"
       },
       {
         "id": "harness",
         "before": "And ",
         "key": "a harness",
-        "after": " that wires the models to how each agency works, so their taste runs through everything the machines make.",
+        "after": " that puts their taste into everything the models make.",
         "mark": "circle"
       },
       {
@@ -191,6 +184,18 @@
         "label": "X",
         "href": "https://x.com/shoposai"
       }
-    ]
+    ],
+    "about": "ShopOS acquires creative agencies with taste, and gives them every model in one place and a harness that runs on how they work.",
+    "links": [
+      {
+        "label": "Studios",
+        "href": "#studios"
+      },
+      {
+        "label": "What we do",
+        "href": "#story"
+      }
+    ],
+    "legal": "© 2026 ShopOS"
   }
 }

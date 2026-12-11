@@ -7,8 +7,13 @@
  * landing 1.6 screens down; after the last card the mark goes with the
  * cards (still set back behind them) as the white sheet rises straight on,
  * one scroll from the last card to the white.
+ *
+ * Before all that, the opening: the mark alone, big, then one scroll down
+ * (to TITLE, where the scroll rests) it is smaller and higher with the line
+ * beneath it, and the scroll after that sets everything above going.
  */
-export const CARD0 = 1.6;
+export const TITLE = 0.7;
+export const CARD0 = TITLE + 1.6;
 const WHITE_AFTER_LAST = 0.35;
 const WHITE_SPAN = 1;
 
@@ -33,8 +38,12 @@ export function stops(cards: number): Stops {
 }
 
 export interface Stage {
-  /** The hero's line and scroll cue: 1 at rest, 0 once the scroll starts. */
+  /** The opening: 0 the mark alone and big, 1 the mark smaller and up, the line under it. */
+  title: number;
+  /** The hero's line: in as the mark makes room for it, out as the scroll goes on from there. */
   hero: number;
+  /** The nudge to scroll: there until the scroll goes on from the title. */
+  cue: number;
   /** The mark turning free, from the very first scroll. */
   float: number;
   /** The mark turned edge-on and set back, behind the cards. */
@@ -51,11 +60,14 @@ export interface Stage {
 
 export function stageAt(s: number, cards: number): Stage {
   const { last, whiteFrom, whiteTo } = stops(cards);
+  const leave = 1 - ramp(s, TITLE + 0.04, TITLE + 0.15);
   return {
-    hero: 1 - ramp(s, 0.04, 0.15),
-    float: ramp(s, 0, 0.2),
-    recede: ramp(s, 0.7, 1.2),
-    cards: Math.min(ramp(s, 0.3, 0.9), 1 - ramp(s, last + 0.3, last + 0.7)),
+    title: ramp(s, 0, TITLE * 0.9),
+    hero: Math.min(ramp(s, TITLE * 0.4, TITLE * 0.9), leave),
+    cue: leave,
+    float: ramp(s, TITLE, TITLE + 0.2),
+    recede: ramp(s, TITLE + 0.7, TITLE + 1.2),
+    cards: Math.min(ramp(s, TITLE + 0.3, TITLE + 0.9), 1 - ramp(s, last + 0.3, last + 0.7)),
     index: s - CARD0,
     gone: ramp(s, last + 0.3, last + 0.7),
     white: ramp(s, whiteFrom, whiteTo),
@@ -63,24 +75,32 @@ export function stageAt(s: number, cards: number): Stage {
 }
 
 /**
- * The places the scroll rests, in order: the hero, each card, the white sheet
- * all the way up. A scroll that stops between two is drawn onto the nearer.
+ * The places the scroll rests, in order: the mark alone, the title, each
+ * card, the white sheet all the way up. A scroll that stops between two is drawn onto the nearer.
  */
 function restStops(cards: number): number[] {
   const { whiteTo } = stops(cards);
-  return [0, ...Array.from({ length: cards }, (_, i) => CARD0 + i), whiteTo];
+  return [0, TITLE, ...Array.from({ length: cards }, (_, i) => CARD0 + i), whiteTo];
 }
 
+/** How far from where it last rested a scroll must go to be carried on to the next resting place. */
+const ONWARD = 0.06;
+
 /**
- * Where a scroll that has stopped at `s` should come to rest: the nearer of
- * the resting places either side, never between.
+ * Where a scroll that has stopped at `s` should come to rest, never between
+ * two resting places. A scroll that has gone a little way from `from` (where
+ * it last rested) is carried on the way it was going, so it never pulls back
+ * to where it began; a nudge too small to count settles back.
  */
-export function snapTarget(s: number, cards: number): number {
+export function snapTarget(s: number, from: number, cards: number): number {
   const all = restStops(cards);
   if (s <= all[0]) return all[0];
   if (s >= all[all.length - 1]) return all[all.length - 1];
   const b = all.findIndex((x) => x >= s);
   const lo = all[b - 1];
   const hi = all[b];
+  if (hi === s) return hi;
+  if (s - from > ONWARD) return hi;
+  if (from - s > ONWARD) return lo;
   return s - lo < hi - s ? lo : hi;
 }
