@@ -15,7 +15,13 @@ export const MARK_SHAPE = { cx: 831.53, cy: 124.475, w: 216.34, h: 239.47 } as c
 export const MARK_VIEW_BOX = `${MARK_SHAPE.cx - 300} ${MARK_SHAPE.cy - 217.5} 600 435`;
 
 /** The mark is 1 unit tall in its file; these are its heights on screen. */
-export const MARK = { hero: 0.54, float: 0.46, recede: 0.42 } as const;
+export const MARK = { hero: 0.54, title: 0.32, recede: 0.42 } as const;
+/**
+ * At the title the mark's bottom edge stands this far down the screen, and
+ * the line starts a little below it (the stylesheet's .gh-hero padding-top),
+ * so the two never overlap whatever the mark's size.
+ */
+export const TITLE_MARK_BOTTOM = 0.56;
 
 /**
  * Cards: 16:10 loops in a flat row, all the same size on screen, one step

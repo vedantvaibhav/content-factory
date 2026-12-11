@@ -37,7 +37,7 @@ function Ready() {
   return null;
 }
 
-/** The room, the glass mark, the type and the cards, behind the page's own layers. */
+/** The room, the hero's line behind the glass mark, the mark and the cards, behind the page's own layers. */
 export function GlassScene({ reduceMotion }: { reduceMotion: boolean }) {
   return (
     <div className="gh-canvas" aria-hidden="true">
@@ -49,11 +49,11 @@ export function GlassScene({ reduceMotion }: { reduceMotion: boolean }) {
         <color attach="background" args={['#000000']} />
         <Rig reduceMotion={reduceMotion} />
         <Suspense fallback={null}>
-          {/* What the glass reflects: a few long lights, like the bands on the walls. */}
+          {/* What the metal reflects: a few long lights, like the bands on the walls. */}
           <Environment resolution={256} frames={1}>
             <Lightformer form="rect" intensity={5} position={[0, 4, 3]} scale={[9, 1.2, 1]} />
             {/* Two narrow strips behind the viewer, on the slant: the glossy
-                streaks across the glass's face (the rest of it stays dark). */}
+                streaks across the metal's face (the rest of it stays dark). */}
             <Lightformer
               form="rect"
               intensity={2.4}
@@ -83,14 +83,12 @@ export function GlassScene({ reduceMotion }: { reduceMotion: boolean }) {
               scale={[7, 0.8, 1]}
             />
             <Lightformer form="rect" intensity={1.5} position={[0, -4, 1]} scale={[8, 0.6, 1]} />
-            {/* Coloured strips round it, as a lit studio has: the glass's
-                tubes catch them as streaks of orange, blue and violet, the
-                way an inflated glass bolt splits its light. Reflection only:
-                the glass itself stays clear. */}
+            {/* Neutral strips round it on the slant, as a lit studio has: the
+                metal's tubes catch them as soft grey gradients and bright
+                streaks. White light only, so the metal stays grey. */}
             <Lightformer
               form="rect"
-              intensity={7}
-              color="#ff8a3d"
+              intensity={4}
               position={[-4, -1.5, 3]}
               rotation-y={Math.PI / 3}
               rotation-z={0.5}
@@ -98,8 +96,8 @@ export function GlassScene({ reduceMotion }: { reduceMotion: boolean }) {
             />
             <Lightformer
               form="rect"
-              intensity={7}
-              color="#3d7bff"
+              intensity={3}
+              color="#d6d9de"
               position={[4, 1.8, 3]}
               rotation-y={-Math.PI / 3}
               rotation-z={0.5}
@@ -107,27 +105,20 @@ export function GlassScene({ reduceMotion }: { reduceMotion: boolean }) {
             />
             <Lightformer
               form="rect"
-              intensity={6}
-              color="#b44bff"
+              intensity={2.5}
+              color="#9ea2a8"
               position={[1.5, -3, 4]}
               rotation-x={-Math.PI / 4}
               scale={[7, 0.3, 1]}
             />
             <Lightformer
               form="rect"
-              intensity={5}
-              color="#3dffd0"
+              intensity={2.5}
               position={[-2.5, 3, 4]}
               rotation-x={Math.PI / 4}
               scale={[5, 0.25, 1]}
             />
-            <Lightformer
-              form="ring"
-              intensity={2}
-              color="#b7a6ff"
-              position={[2, 2, -5]}
-              scale={3}
-            />
+            <Lightformer form="ring" intensity={1.2} color="#c4c7cc" position={[2, 2, -5]} scale={3} />
           </Environment>
           <Room />
           <Mark reduceMotion={reduceMotion} />

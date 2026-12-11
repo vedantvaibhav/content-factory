@@ -1,14 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
-import { MARK_BEAM_PATH, MARK_STAR_PATH } from '../lib/brand-logo';
-
-import { MARK_VIEW_BOX } from '../lib/layout';
+import { MARK_SHAPE, MARK_VIEW_BOX } from '../lib/layout';
+import { SOFT_BEAM_PATH, SOFT_STAR_PATH } from '../lib/soft-mark';
 import { glassStore } from '../lib/store';
 
-/** The guides and the outline draw at once, then the lens opens (once the scene is in). */
-const DRAW_MS = 4400;
+/** The guides rule in a pair at a time, the outline draws slowly over them, then the lens opens (once the scene is in). */
+const DRAW_MS = 3500;
 const LENS_MS = 1400;
 /** If the scene never reports in (no WebGL), open anyway rather than sit on black. */
 const GIVE_UP_MS = 8000;
@@ -25,22 +24,39 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t 
 const easeIn = (t: number) => t * t * t;
 
 /**
- * The construction of the mark, in the brand SVG's units, measured from its
- * outline: the star's box, the centre lines and edges of its upright and level
- * arms (40 units wide), the beam's foot, and the 45° diagonals its other arms
- * lie on. The star's centre is where its level arms run (113.1), lower than
- * the middle of its box: it has no arm at the bottom.
+ * The mark's own construction, in the brand SVG's units, measured from its
+ * outline: the edges of its level and upright arms (a square grid about the
+ * centre), the circle all eight arm tips touch, the circle all eight inside
+ * corners lie on, and the two lines the beam's sides run along (a 2:1 slope),
+ * which meet at its apex just under the star's centre.
  */
-const STAR = { cx: 831.53, cy: 113.1, left: 723.36, right: 939.7, top: 4.74, bottom: 207.59 };
-const ARM = 19.9;
-const BEAM_FOOT = 244.21;
-const H_LINES = [STAR.top, STAR.cy - ARM, STAR.cy, STAR.cy + ARM, STAR.bottom, BEAM_FOOT];
-const V_LINES = [STAR.left, STAR.cx - ARM, STAR.cx, STAR.cx + ARM, STAR.right];
+const STAR = { cx: MARK_SHAPE.cx, cy: 112.87, tips: 108.19, corners: 51.84 };
+const ARM = { top: 93.02, bottom: 132.71, left: 811.69, right: 851.38 };
+const APEX = { x: MARK_SHAPE.cx, y: 129.05 };
 const FAR = 1400;
 
+/** beat: which of the guides' beats it comes in on (guides on the same beat come in together). */
+type Rule = { kind: 'h' | 'v'; beat: number; at: number };
+type Ray = { beat: number; dx: number; dy: number };
+
+/** The arms' edges, ruled out from the centre: the level pair, then the upright pair. */
+const RULES: Rule[] = [
+  { kind: 'h', beat: 0, at: ARM.top },
+  { kind: 'h', beat: 0, at: ARM.bottom },
+  { kind: 'v', beat: 1, at: ARM.left },
+  { kind: 'v', beat: 1, at: ARM.right },
+];
+/** Then both circles, drawn round from the top; then the beam's lines, drawn down from the apex. */
+const CIRCLE_BEAT = 2;
+const RAYS: Ray[] = [
+  { beat: 3, dx: -1, dy: 2 },
+  { beat: 3, dx: 1, dy: 2 },
+];
+const beat = (n: number) => ({ '--gh-beat': n }) as CSSProperties;
+
 /**
- * The opening: on black, thin construction lines find the mark and its whole
- * outline draws in; then a lens opens from its middle onto the room, where the
+ * The opening: on black, thin construction lines rule in a pair at a time to find
+ * the mark, and its whole outline, as soft as the glass, draws in over them; then a lens opens from its middle onto the room, where the
  * glass mark already stands exactly under the drawing, and the drawing fades.
  */
 export function Loader({ reduceMotion }: { reduceMotion: boolean }) {
@@ -74,7 +90,8 @@ export function Loader({ reduceMotion }: { reduceMotion: boolean }) {
         if (drawing.current) drawing.current.style.opacity = String(1 - easeInOut(p));
         if (ring.current) {
           ring.current.style.width = ring.current.style.height = `${radius * 2}vmax`;
-          ring.current.style.opacity = String(1 - p);
+          // Fades in over its first 2vmax, so it never shows as a dot.
+          ring.current.style.opacity = String(Math.min(1, radius / 2) * (1 - p));
         }
         if (p >= 1) {
           setGone(true);
@@ -98,40 +115,45 @@ export function Loader({ reduceMotion }: { reduceMotion: boolean }) {
         fill="none"
         aria-hidden="true"
       >
-        <g className="gh-guides">
-          {H_LINES.map((y) => (
+        <g className="gh-guides" style={{ ['--gh-pivot' as string]: `${STAR.cx}px ${STAR.cy}px` }}>
+          {RULES.map(({ kind, beat: n, at }) => (
             <line
-              key={`h${y}`}
-              className="gh-guide-h"
-              x1={STAR.cx - FAR}
-              x2={STAR.cx + FAR}
-              y1={y}
-              y2={y}
+              key={`${kind}${at}`}
+              className={`gh-guide-${kind}`}
+              style={beat(n)}
+              x1={kind === 'h' ? STAR.cx - FAR : at}
+              x2={kind === 'h' ? STAR.cx + FAR : at}
+              y1={kind === 'h' ? at : STAR.cy - FAR}
+              y2={kind === 'h' ? at : STAR.cy + FAR}
             />
           ))}
-          {V_LINES.map((x) => (
-            <line
-              key={`v${x}`}
-              className="gh-guide-v"
-              y1={STAR.cy - FAR}
-              y2={STAR.cy + FAR}
-              x1={x}
-              x2={x}
+          {[STAR.tips, STAR.corners].map((r) => (
+            <circle
+              key={r}
+              className="gh-guide-draw"
+              style={beat(CIRCLE_BEAT)}
+              cx={STAR.cx}
+              cy={STAR.cy}
+              r={r}
+              pathLength={1}
+              transform={`rotate(-90 ${STAR.cx} ${STAR.cy})`}
             />
           ))}
-          {[1, -1].map((k) => (
+          {RAYS.map(({ beat: n, dx, dy }) => (
             <line
-              key={`d${k}`}
-              className="gh-guide-d"
-              x1={STAR.cx - FAR}
-              y1={STAR.cy - k * FAR}
-              x2={STAR.cx + FAR}
-              y2={STAR.cy + k * FAR}
+              key={dx}
+              className="gh-guide-draw"
+              style={beat(n)}
+              x1={APEX.x}
+              y1={APEX.y}
+              x2={APEX.x + (dx * FAR) / 4}
+              y2={APEX.y + (dy * FAR) / 4}
+              pathLength={1}
             />
           ))}
         </g>
-        <path className="gh-outline" d={MARK_STAR_PATH} pathLength={1} />
-        <path className="gh-outline gh-outline-late" d={MARK_BEAM_PATH} pathLength={1} />
+        <path className="gh-outline" d={SOFT_STAR_PATH} pathLength={1} />
+        <path className="gh-outline gh-outline-late" d={SOFT_BEAM_PATH} pathLength={1} />
       </svg>
       <div ref={ring} className="gh-lens" aria-hidden="true" />
     </>

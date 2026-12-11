@@ -1,4 +1,4 @@
-import { STAR_COLOURS } from './palette';
+import { STORY_INKS } from './palette';
 
 /**
  * The story's dot art, on one canvas over the stage. Every dot starts as one
@@ -6,9 +6,9 @@ import { STAR_COLOURS } from './palette';
  * flies from there into the drawing, so the drawing is made of the
  * background:
  *   memory:  the Warehouse: folders drawn in dots down each side of the
- *            text, each named, the files dropping into them in colour.
+ *            text, each named, the files dropping into them in grey.
  *   harness: the models as six clusters of dots, three out each side,
- *            each wired in to it, pulses running in along every wire.
+ *            each wired in to it by a dotted line, sharp dots running in along it.
  * `v` is how far the scene is in (0..1); `box` is half the size of the text
  * being read, in CSS px, so nothing is drawn over it.
  */
@@ -97,7 +97,7 @@ function fly(
 }
 
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-const STARS = STAR_COLOURS.map(hex);
+const STARS = STORY_INKS.map(hex);
 
 /**
  * A folder in dots, at half the paper's pitch so its outline reads as a line:
@@ -179,8 +179,8 @@ function memory(ctx: CanvasRenderingContext2D, w: number, h: number, v: number, 
         fly(ctx, w, n, spot.x + col * g, spot.y + row * g, clamp01(vk * 2 - hash(n + 5) * 0.5), r);
       }
     });
-    // The files: a line each, as long as its name, in one of the mark's
-    // colours, written in from the left once the folder is drawn.
+    // The files: a line each, as long as its name, in one of the story's
+    // greys, written in from the left once the folder is drawn.
     FILE_ROWS.forEach((row, f) => {
       const id = k * 31 + f;
       const len = 4 + Math.floor(hash(id + 2) * 7);
@@ -203,7 +203,8 @@ function memory(ctx: CanvasRenderingContext2D, w: number, h: number, v: number, 
   });
 }
 
-const WIRE = rgb(INK, 0.3);
+const WIRE = rgb(INK, 0.38);
+const PULSE = rgb(INK);
 
 function harness(ctx: CanvasRenderingContext2D, w: number, h: number, v: number, t: number, box: Box) {
   const cx = w / 2;
@@ -241,16 +242,17 @@ function harness(ctx: CanvasRenderingContext2D, w: number, h: number, v: number,
 
     // The wire: a line of dots, laid from the cluster in to the text.
     const len = Math.hypot(ex - ax, ey - ay);
-    const steps = Math.max(6, Math.round(len / 18));
-    ctx.fillStyle = WIRE;
+    const steps = Math.max(6, Math.round(len / (PITCH / 2)));
+    ctx.beginPath();
     for (let s = 2; s < steps; s++) {
       const u = s / steps;
       if (u > wire) break;
       const [x, y] = at(u);
-      ctx.beginPath();
+      ctx.moveTo(x + r * 0.6, y);
       ctx.arc(x, y, r * 0.6, 0, Math.PI * 2);
-      ctx.fill();
     }
+    ctx.fillStyle = WIRE;
+    ctx.fill();
 
     // The cluster: a sunflower of dots, each from the paper.
     for (let i = 0; i < DOTS; i++, n++) {
@@ -260,19 +262,23 @@ function harness(ctx: CanvasRenderingContext2D, w: number, h: number, v: number,
       fly(ctx, w, n + 500, ax + Math.cos(ang) * rr, ay + Math.sin(ang) * rr, p, r, i % 5 === 0 ? colour : INK);
     }
 
-    // Pulses running in along the wire.
+    // Pulses running in along the wire: a short run of sharp dots, the
+    // lead one largest, no glow.
     if (wire >= 1) {
+      ctx.beginPath();
       for (let p = 0; p < 2; p++) {
-        const u = (t * 0.35 + k / kinds + p * 0.5) % 1;
-        const [x, y] = at(u);
-        const g = ctx.createRadialGradient(x, y, 0, x, y, r * 4.5);
-        g.addColorStop(0, rgb(colour));
-        g.addColorStop(1, rgb(colour, 0));
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(x, y, r * 4.5, 0, Math.PI * 2);
-        ctx.fill();
+        const u0 = (t * 0.35 + k / kinds + p * 0.5) % 1;
+        for (let d = 0; d < 3; d++) {
+          const u = u0 - d * (PITCH / 2 / len);
+          if (u < 0.08) break;
+          const [x, y] = at(u);
+          const rd = r * (1.25 - d * 0.25);
+          ctx.moveTo(x + rd, y);
+          ctx.arc(x, y, rd, 0, Math.PI * 2);
+        }
       }
+      ctx.fillStyle = PULSE;
+      ctx.fill();
     }
   }
 }

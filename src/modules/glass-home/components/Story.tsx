@@ -399,7 +399,6 @@ export function Story({ reduceMotion }: { reduceMotion: boolean }) {
         </div>
 
         <div className="gh-story-foot gh-mono" aria-hidden="true">
-          <span>{content.story.label}</span>
           <span ref={counter}>01 / {pad2(N)}</span>
         </div>
       </div>

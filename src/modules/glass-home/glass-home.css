@@ -1,7 +1,8 @@
 /*
  * Glass home prototype: one pinned screen (the stage) over a long track. The
  * canvas is the room; everything here is the layers over it. --gh-hero,
- * --gh-cards and --gh-white (0..1) are written on the track by useGlassScroll.
+ * --gh-cue, --gh-cards and --gh-white (0..1) are written on the track by
+ * useGlassScroll.
  */
 .gh-root {
   --gh-ink: #ffffff;
@@ -25,7 +26,8 @@
 }
 
 .gh-track {
-  --gh-hero: 1;
+  --gh-hero: 0;
+  --gh-cue: 1;
   --gh-cards: 0;
   --gh-white: 0;
   position: relative;
@@ -68,67 +70,118 @@
 }
 
 /* ── Hero line ───────────────────────────────────────────────────────────── */
+/* The page opens on the mark alone. At the first scroll the mark grows
+   smaller and rises (Mark.tsx) and the line comes in centred under it,
+   starting just below the mark's bottom edge (TITLE_MARK_BOTTOM, layout.ts),
+   so the two never overlap. The nudge to scroll stays bottom centre. */
 .gh-hero {
   position: absolute;
-  inset: auto var(--gh-pad) clamp(24px, 4.4vw, 56px) var(--gh-pad);
+  inset: 0;
   z-index: 2;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  opacity: var(--gh-hero);
-  transform: translateY(calc((1 - var(--gh-hero)) * 16px));
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60svh var(--gh-pad) 0;
+  text-align: center;
   pointer-events: none;
 }
 
+/* Set the way Bending Spoons sets its hero: Instrument Sans at a regular
+   weight, large and close (-0.06em), with the verbs in Instrument Serif
+   italic. The sans is plain white; the verbs alone are brushed silver,
+   light to steel and back. */
 .gh-line[class][class] {
-  font-size: calc(clamp(34px, 4vw, 66px) * var(--gh-display-scale));
-  line-height: 1.04;
-  text-shadow: 0 1px 18px rgb(0 0 0 / 0.6);
-}
-
-/* "creative agencies." in the six colours of the old Apple rainbow. */
-.gh-rainbow {
-  font-style: normal;
-  background: linear-gradient(90deg, #61bb46, #fdb827, #f5821f, #e03a3e, #963d97, #009ddc);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: none;
-  /* background-clip: text only paints inside the box: room for the g's tail. */
-  padding-bottom: 0.14em;
+  font-family: var(--font-gh-sans), var(--gh-display);
+  font-weight: 400;
+  font-size: clamp(40px, 5.8vw, 100px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  /* The close tracking eats the spaces too: give the words back a little. */
+  word-spacing: 0.06em;
+  opacity: var(--gh-hero);
+  transform: translateY(calc((1 - var(--gh-hero)) * 24px));
 }
 
 .gh-line-row {
   display: block;
+  color: #fff;
+}
+
+.gh-accent {
+  font-family: var(--font-gh-hero-serif), serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  padding-right: 0.06em;
+  background: linear-gradient(90deg, #ffffff, #aeb3ba 40%, #f3f4f6 68%, #a2a7ae);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The same quiet silver for the page's other big words on black. */
+.gh-silver {
+  background: linear-gradient(180deg, #ffffff 25%, #b9bdc3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
 }
 
 .gh-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 3.6vw, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   margin: 0;
-  opacity: 0.7;
+  opacity: calc(0.85 * var(--gh-cue));
+  transform: translateX(-50%);
 }
 
-.gh-scroll::after {
-  content: '';
-  display: inline-block;
-  width: 1px;
+/* A slim mouse whose wheel-dot glides down and fades, over and over; the
+   words under it quiet and widely spaced. */
+.gh-scroll-mouse {
+  position: relative;
+  width: 18px;
   height: 28px;
-  margin-left: 12px;
-  vertical-align: middle;
-  background: currentColor;
-  transform-origin: top;
-  animation: gh-drop 1.8s var(--gh-ease) infinite;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 999px;
 }
 
-@keyframes gh-drop {
+.gh-scroll-mouse span {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 2px;
+  height: 5px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: #fff;
+  animation: gh-wheel 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes gh-wheel {
   0% {
-    transform: scaleY(0);
-  }
-  60%,
-  100% {
-    transform: scaleY(1);
+    transform: translateY(0);
     opacity: 0;
   }
+  15% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+}
+
+.gh-scroll-label[class] {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  opacity: 0.75;
 }
 
 /* ── Card captions ───────────────────────────────────────────────────────── */
@@ -395,14 +448,23 @@
   overflow: visible;
 }
 
-/* The guides rule in from the mark's centre, all together, from the first frame. */
+/* The mark's construction comes in on four beats (--gh-beat): the arms'
+   level edges, their upright edges, the two circles, the beam's lines. All
+   in before the outline starts. */
 .gh-guides * {
-  vector-effect: non-scaling-stroke;
   stroke: rgb(255 255 255 / 0.3);
+  animation-delay: calc(150ms + var(--gh-beat, 0) * 300ms);
+}
+
+/* Straight rules grow out from the centre. */
+.gh-guide-h,
+.gh-guide-v {
+  vector-effect: non-scaling-stroke;
   stroke-width: 1px;
   transform-box: view-box;
-  transform-origin: 831.53px 113.1px;
-  animation: gh-guide 2400ms 250ms cubic-bezier(0.25, 0.6, 0.2, 1) both;
+  /* The star's centre (Loader.tsx, STAR). */
+  transform-origin: var(--gh-pivot);
+  animation: gh-guide 900ms cubic-bezier(0.25, 0.6, 0.2, 1) both;
 }
 
 .gh-guide-h {
@@ -413,15 +475,21 @@
   --gh-from: scaleY(0);
 }
 
-.gh-guide-d {
-  --gh-from: scale(0);
-}
-
 @keyframes gh-guide {
   from {
     transform: var(--gh-from);
     opacity: 0;
   }
+}
+
+/* The circles and the beam's lines draw on along their length; their stroke
+   is in the drawing's units (about 1 px), as a fixed-pixel stroke breaks the
+   dash that draws them. */
+.gh-guide-draw {
+  stroke-width: 0.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: gh-draw 1100ms cubic-bezier(0.45, 0, 0.25, 1) forwards;
 }
 
 /* The stroke is in the drawing's units (about 1.5 px on a 900 px screen): a
@@ -431,11 +499,12 @@
   stroke-width: 0.7;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: gh-draw 2600ms 1100ms cubic-bezier(0.5, 0, 0.2, 1) forwards;
+  /* Starts as the last grid lines land, and is moving from its first frame. */
+  animation: gh-draw 2100ms 1050ms cubic-bezier(0.3, 0.1, 0.25, 1) forwards;
 }
 
 .gh-outline-late {
-  animation-delay: 1500ms;
+  animation-delay: 1350ms;
 }
 
 @keyframes gh-draw {
@@ -444,7 +513,8 @@
   }
 }
 
-/* The lens's rim as it opens. */
+/* The lens's rim as it opens. Unseen until it has opened (Loader.tsx): at
+   no size its border would be a dot in the middle of the drawing. */
 .gh-lens {
   left: 50%;
   top: 50%;
@@ -453,9 +523,10 @@
   border-radius: 50%;
   border: 2px solid rgb(255 255 255 / 0.85);
   box-shadow:
-    0 0 40px 6px rgb(160 150 255 / 0.55),
+    0 0 40px 6px rgb(220 223 228 / 0.4),
     inset 0 0 60px 10px rgb(255 255 255 / 0.25);
   transform: translate(-50%, -50%);
+  opacity: 0;
 }
 
 .gh-sr {
@@ -620,6 +691,12 @@
     0 6px 14px -10px rgb(28 28 60 / 0.16);
 }
 
+/* The slop, toned right down: near grey, a little flat, so the page stays
+   quiet and the good draft is the one thing in full colour when it turns up. */
+.gh-story-item[data-grid]:not([data-tile]) img:not(.gh-story-good) {
+  filter: saturate(0.2) contrast(0.9) brightness(1.04);
+}
+
 /* A model: its mark on a white tile, its name under it. Every tile is laid
    out the same: the mark in the same place, the name starting on the same
    line under it, one line or two. All of it scales off the tile's size,
@@ -719,13 +796,16 @@
   right: var(--gh-pad);
   bottom: var(--gh-pad);
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   color: #6b7079;
 }
 
-/* ── Contact ─────────────────────────────────────────────────────────────── */
+/* ── Contact: the footer ──────────────────────────────────────────────── */
 /* A black sheet that rises over the white with rounded shoulders, like the
-   white rose over the room: a new place, the room's dots on it. */
+   white rose over the room: a new place, the room's dots on it. Laid out as
+   Content Factory's and Herd Unherd's footers are: the ask and the pages at
+   the top, a dotted rule, and the wordmark full width at the foot, its top
+   showing, fading off the bottom. */
 .gh-contact {
   position: relative;
   z-index: 5;
@@ -737,18 +817,43 @@
     #000;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   /* 40px over a screen, so its shoulders are off the top once it's all up. */
   min-height: calc(100svh + 40px);
-  padding: 136px var(--gh-pad) 80px;
-  text-align: center;
+  padding: 152px var(--gh-pad) 0;
+  overflow: hidden;
+}
+
+.gh-foot-top,
+.gh-foot-base {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.gh-foot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.gh-foot-main {
+  max-width: 600px;
 }
 
 .gh-h.gh-contact-title[class] {
-  margin-top: clamp(28px, 5vh, 48px);
-  font-size: calc(clamp(30px, 3.2vw, 52px) * var(--gh-display-scale));
-  line-height: 1.05;
+  margin: 0;
+  font-size: calc(clamp(36px, 4.4vw, 68px) * var(--gh-display-scale));
+  line-height: 1.02;
+  text-align: left;
+}
+
+.gh-foot-about {
+  max-width: 460px;
+  margin: 22px 0 0;
+  color: #8f949c;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.5;
 }
 
 .gh-contact-mail {
@@ -756,8 +861,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 18px;
-  font-size: clamp(17px, 1.4vw, 21px);
+  margin-top: 30px;
+  font-size: clamp(18px, 1.5vw, 22px);
 }
 
 .gh-contact-mail a {
@@ -802,10 +907,18 @@
   font-size: 11px;
 }
 
+.gh-foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+}
+
 .gh-socials {
   display: flex;
   gap: 10px;
-  margin: 22px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -832,7 +945,6 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 26px;
   padding: 13px 22px;
   border-radius: 999px;
   color: #000;
@@ -841,25 +953,90 @@
   text-decoration: none;
 }
 
-/* ── Contact mark: the wordmark as drawn, whole at any width ─────────────── */
-.gh-contact-mark {
-  display: block;
-  width: min(460px, 100%);
-  height: auto;
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 900ms var(--gh-ease),
-    transform 1100ms var(--gh-ease);
+/* The pages, large, on the right. */
+.gh-foot-links ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: right;
 }
 
-.gh-contact[data-in='true'] .gh-contact-mark {
+.gh-foot-links a {
+  display: inline-block;
+  color: #fff;
+  font-family: var(--font-gh-sans), var(--gh-display);
+  font-size: clamp(28px, 2.9vw, 46px);
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+  transition: color 200ms;
+}
+
+.gh-foot-links a:hover {
+  color: #aeb3ba;
+}
+
+/* A dotted rule, then the small print. */
+.gh-foot-base {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 18px 0 0;
+  border-top: 1px dotted rgb(255 255 255 / 0.28);
+  color: #6b7079;
+  font-size: 11px;
+}
+
+/* The wordmark, full width: a tone just off the black, as the references'
+   are a deeper shade of their own ground, its top showing, fading off the
+   bottom (the brand SVG as its mask, so its colours don't show). */
+.gh-foot-big {
+  width: calc(100% + 2 * var(--gh-pad) - 32px);
+  margin: 20px calc(16px - var(--gh-pad)) 0;
+  aspect-ratio: 1116 / 200;
+  background: linear-gradient(180deg, #2c2e33 0%, #17181b 50%, rgb(0 0 0 / 0) 94%);
+  -webkit-mask: url('/images/glass-home/brand/shopos-wordmark-white.svg') 50% 0 / 100% auto no-repeat;
+  mask: url('/images/glass-home/brand/shopos-wordmark-white.svg') 50% 0 / 100% auto no-repeat;
+  transform: translateY(14%);
+  opacity: 0;
+  transition:
+    opacity 1000ms var(--gh-ease),
+    transform 1300ms var(--gh-ease);
+}
+
+.gh-foot-rise {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 800ms var(--gh-ease),
+    transform 1000ms var(--gh-ease);
+}
+
+.gh-foot-links .gh-foot-rise:nth-child(2) { transition-delay: 60ms; }
+
+.gh-contact[data-in='true'] :is(.gh-foot-rise, .gh-foot-big) {
   opacity: 1;
   transform: none;
 }
 
+@media (max-width: 767px) {
+  .gh-contact {
+    padding-top: 120px;
+  }
+
+  .gh-foot-top {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .gh-foot-links ul {
+    text-align: left;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .gh-contact-mark {
+  .gh-foot-rise,
+  .gh-foot-big {
     opacity: 1;
     transform: none;
     transition: none;
@@ -916,11 +1093,6 @@
     line-clamp: 4;
   }
 
-  .gh-hero {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
   .gh-navbar-links {
     display: none;
   }
@@ -934,11 +1106,12 @@
 @media (prefers-reduced-motion: reduce) {
   .gh-guides *,
   .gh-outline,
-  .gh-scroll::after {
+  .gh-scroll-mouse span {
     animation: none;
   }
 
-  .gh-outline {
+  .gh-outline,
+  .gh-guide-draw {
     stroke-dashoffset: 0;
   }
 
