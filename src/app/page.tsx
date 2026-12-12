@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { AmbientVideo } from "@/components/site/ambient-video";
 import { Footer } from "@/components/site/footer";
 import { HomeHero, SiteHeader, StatsStrip } from "@/components/site/home-hero";
 import { Roll } from "@/components/site/hover-text";
@@ -13,13 +14,13 @@ import { WorkGrid, type WorkItem } from "@/components/site/work-grid";
 export const metadata: Metadata = {
   title: { absolute: "Content Factory — Content so good it stops the scroll." },
   description:
-    "An autonomous production studio and creative team that runs 24/7: a Content Factory for your channels and a CRO Factory for your catalog. Not an agency. A shopOS studio.",
+    "An autonomous production studio and creative team that runs 24/7: a Content Factory for your channels and ctrl for your product pages. Not an agency. A shopOS studio.",
 };
 
 /* Draft copy. Numbers, quotes and logos are placeholders until we have real ones. */
 
 const todo = [
-  "Find this week’s trending audio",
+  "Hunt for this week’s trending audio",
   "Film the hook again (take 14)",
   "Edit 22 videos for 3 platforms",
   "Caption everything by 2am",
@@ -33,24 +34,24 @@ const todo = [
 const factories = [
   {
     title: "Content Factory",
-    body: "Channels that never go quiet. Ideas, scripts, shoots, edits and posting, faceless, creator-led or founder-led, shipped every single day.",
+    body: "Channels that never go quiet. Ideas, scripts, shoots, edits and posting. Faceless, creator-led or founder-led, out every day.",
     image: "/factory/content-factory.png",
     wide: true,
   },
   {
-    title: "CRO Factory",
-    body: "A catalog that sells. Product shots, listings and page copy, tested and improved until the numbers move.",
+    title: "ctrl",
+    body: "Product pages that sell more. We test your photos, listings and copy against what you run today. Only the winner ships.",
     image: "/factory/cro-factory.png",
     lift: true,
   },
   {
     title: "Runs 24/7",
-    body: "An autonomous production studio and a creative team on one loop. It keeps shipping while you sleep.",
+    body: "Machines and people on one loop. It keeps shipping while you sleep.",
     image: "/factory/always-on.png",
   },
   {
     title: "Not an agency",
-    body: "No retainers for meetings, no six-week timelines. A production line with output you can count, every week.",
+    body: "You don’t pay for meetings. You get work you can count, every week.",
     image: "/factory/not-an-agency.png",
     wide: true,
   },
@@ -68,7 +69,7 @@ const work: WorkItem[] = [
   { factory: "Content Factory", format: "Faceless · Hands-only recipe", hook: "3 ingredients. No yeast. 10 minutes.", poster: "/work/fl-dough.jpg", overlay: { kind: "countdown", n: 3 } },
   { factory: "Content Factory", format: "Faceless · History doc", hook: "The trade route behind every spice rack.", poster: "/work/fl-map.jpg" },
   { factory: "Content Factory", format: "Character · POV", hook: "POV: your laundry has a better routine than you.", poster: "/work/05-laundromat.jpg", video: "/work/05-laundromat.mp4" },
-  { factory: "CRO Factory", format: "Catalog · Shoot, write, list", hook: "40 SKUs shot, written and live in 48 hours.", poster: "/work/cro-catalog.jpg", metric: "48h" },
+  { factory: "CRO Factory", format: "Product pages · Shoot, write, list", hook: "40 SKUs shot, written and live in 48 hours.", poster: "/work/cro-catalog.jpg", metric: "48h" },
   { factory: "Content Factory", format: "Character · Motion-design ad", hook: "Cold brew, but make it cinematic.", poster: "/work/ad-coldbrew.jpg" },
   { factory: "Content Factory", format: "Character · Lore short", hook: "Why dragons sleep on gold.", poster: "/work/lore-dragon.jpg" },
   { factory: "Content Factory", format: "Character · Founder-led", hook: "Rating every record I own. Part 12.", poster: "/work/06-records.jpg", video: "/work/06-records.mp4" },
@@ -76,11 +77,9 @@ const work: WorkItem[] = [
 ];
 
 const testimonial = {
-  quote:
-    "We stopped thinking about content. Videos show up every Monday, our product pages finally convert, and none of it needed a single meeting.",
-  accent: ["Monday", "convert", "meeting"],
-  who: "Name Surname",
-  role: "Head of Growth, Brand",
+  quote: "Client quote coming soon. We only post real words from real brands.",
+  who: "Your name, soon",
+  role: "Maybe you",
 };
 
 
@@ -99,7 +98,7 @@ function Manifesto() {
   return (
     <>
       <div id="manifesto" className="bg-cf-night pt-10 text-cf-cream sm:pt-16">
-        <TodoScroll label="Why we exist" title="This week’s to-do" items={todo} payoff="That’s why we do it." />
+        <TodoScroll label="Why we built this" title="Your week, before us" items={todo} payoff="That’s why we do it." />
       </div>
 
       <section id="factories" aria-label="Two factories. One studio." className="bg-cf-night px-5 pb-24 pt-24 text-cf-cream sm:px-8 sm:pb-32 sm:pt-40">
@@ -134,6 +133,8 @@ function Manifesto() {
                     <h3 className="font-head text-xl font-semibold tracking-[-0.03em] sm:text-2xl">{b.title}</h3>
                     <p className="mt-2 max-w-md text-cf-cream-2">{b.body}</p>
                   </div>
+                  {/* Hairline edge, on top so it reads over the picture and the dark foot alike */}
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/[0.08] transition-[box-shadow] duration-500 group-hover:ring-white/[0.14]" />
                 </article>
               </Reveal>
             ))}
@@ -153,11 +154,11 @@ function Work() {
             <RevealText
               as="h2"
               className="font-head text-3xl font-semibold leading-[1.06] tracking-[-0.04em] sm:text-5xl"
-              text="Made on the line."
+              text="Straight off the line."
             />
           </div>
           <p className="max-w-sm text-cf-cream-3">
-            Faceless channels, character channels and pages for your catalog, all from the same studio.
+            Faceless channels, character channels and product pages, all from one studio.
           </p>
         </div>
         <div className="mt-10">
@@ -179,6 +180,8 @@ function Bookend() {
           sizes="100vw"
           className="object-cover object-[50%_70%]"
         />
+        {/* The grass moves in the breeze and he breathes (Seedance, from the still above) */}
+        <AmbientVideo src="/closer/field-loop.mp4" className="object-cover object-[50%_70%]" />
         <div className="relative mx-auto flex max-w-4xl flex-col items-center px-5 pt-24 text-center sm:pt-32">
           <h2
             id="book-heading"
@@ -200,16 +203,17 @@ function Bookend() {
 
 function Testimonial() {
   return (
-    <section id="testimonial" className="scroll-mt-24 border-t border-cf-line bg-cf-night px-5 py-24 text-cf-cream sm:px-8 sm:py-36">
+    <section id="proof" className="relative scroll-mt-24 border-t border-cf-line bg-cf-night px-5 py-24 text-cf-cream sm:px-8 sm:py-36">
+      {/* The section was #testimonial: old links still land here, with the same scroll margin */}
+      <span id="testimonial" aria-hidden="true" className="absolute inset-x-0 top-0 scroll-mt-24" />
       <div className="mx-auto max-w-5xl">
-        <Eyebrow as="h2">Results</Eyebrow>
+        <Eyebrow as="h2">Proof</Eyebrow>
         <figure className="mt-10">
           <span aria-hidden="true" className="font-head block text-7xl leading-none text-cf-lime sm:text-8xl">
             &ldquo;
           </span>
           <ScrollQuote
             text={testimonial.quote}
-            accent={testimonial.accent}
             className="font-head -mt-4 text-3xl font-semibold leading-[1.12] tracking-[-0.035em] [text-wrap:pretty] sm:-mt-6 sm:text-[3.4rem]"
           />
           <figcaption className="mt-10 flex items-center gap-3">

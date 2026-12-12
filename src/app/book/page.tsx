@@ -6,11 +6,11 @@ import { SiteHeader } from "@/components/site/home-hero";
 export const metadata: Metadata = {
   title: { absolute: "Book a call — Content Factory" },
   description:
-    "A 20-minute call. We map your channels and your catalog, pick the formats and show you a week of output before you sign anything.",
+    "A 20-minute call. We map your channels and your product pages, pick the formats and show you a week of output before you sign anything.",
 };
 
 const steps = [
-  { n: "01", title: "We look at what you have", body: "Your channels, your catalog, the pages that should be selling more." },
+  { n: "01", title: "We look at what you have", body: "Your channels, your product pages, the ones that should be selling more." },
   { n: "02", title: "We pick the formats", body: "Faceless, creator-led, founder-led, product pages, listings. Whatever moves your numbers." },
   { n: "03", title: "You see a week of output", body: "Before you sign anything. If it isn’t good, you walk away." },
 ];

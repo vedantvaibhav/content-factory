@@ -4,17 +4,19 @@ import { CountUpStats } from "./count-up-stats";
 import { HeaderShell } from "./header-shell";
 import { Roll } from "./hover-text";
 import { ScrollHero } from "./scroll-hero";
-import type { LiveSet } from "./live-hero";
-import liveManifest from "../../../public/hero-live/manifest.json";
+import type { VideoSet } from "./video-hero";
 
 const hero = {
   lead: "Content so good",
   rest: "it stops the scroll.",
   restAccent: 3, // "stops the scroll." in lime
-  // drawn live in WebGL from public/hero-live (scripts/export_live.py: the "live" set); the poster is
-  // the fallback without WebGL2 and under reduced motion
-  live: { base: "/hero-live", set: liveManifest.sets[0] as LiveSet },
-  poster: "/hero-live/02-neonshop/poster.jpg",
+  // he scrolls his phone on a loop and looks up at you as you scroll (Seedance, from the hero still);
+  // the sign blinks over it. The poster shows first, and alone under reduced motion.
+  video: {
+    wide: { loop: "/hero-video/loop.mp4", look: "/hero-video/look.mp4", signOff: "/hero-video/sign-off.webp" },
+    tall: { loop: "/hero-video/loop-tall.mp4", look: "/hero-video/look-tall.mp4", signOff: "/hero-video/sign-off-tall.webp" },
+  } satisfies Record<"wide" | "tall", VideoSet>,
+  poster: { wide: "/hero-video/poster.jpg", tall: "/hero-video/poster-tall.jpg" },
   label:
     "A man sits on a stool outside a little gadget shop at night, scrolling his phone under a glowing \"Content so good\" sign.",
 };
@@ -22,7 +24,7 @@ const hero = {
 const nav = [
   { href: "/#manifesto", label: "Why us" },
   { href: "/#work", label: "Work" },
-  { href: "/#testimonial", label: "Results" },
+  { href: "/#proof", label: "Proof" },
 ];
 
 /** Full-width bar that stays on screen as you scroll. */
@@ -65,7 +67,7 @@ export function HomeHero() {
       lead={hero.lead}
       rest={hero.rest}
       restAccent={hero.restAccent}
-      live={hero.live}
+      video={hero.video}
       poster={hero.poster}
       label={hero.label}
     />
@@ -77,10 +79,10 @@ export function StatsStrip() {
     <section aria-label="Content Factory in numbers" className="bg-cf-night text-cf-cream">
       <CountUpStats
         stats={[
-          { value: 1200, suffix: "+", label: "Videos shipped" },
-          { value: 480, suffix: "M", label: "Views generated" },
-          { value: 40, suffix: "+", label: "Channels running" },
-          { value: 6000, suffix: "+", label: "Founder hours saved" },
+          { value: 1200, suffix: "+", label: "Videos out the door" },
+          { value: 480, suffix: "M", label: "Views so far" },
+          { value: 40, suffix: "+", label: "Channels live" },
+          { value: 6000, suffix: "+", label: "Founder hours given back" },
         ]}
       />
     </section>

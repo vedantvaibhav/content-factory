@@ -6,7 +6,7 @@ import { ShopOSLabel } from "./shopos-label";
 const links = [
   { label: "Why us", href: "/#manifesto" },
   { label: "Work", href: "/#work" },
-  { label: "Results", href: "/#testimonial" },
+  { label: "Proof", href: "/#proof" },
   { label: "Book a call", href: "/book" },
 ];
 const legal = [
@@ -76,7 +76,7 @@ export function Footer() {
 
           <div className="max-w-sm">
             <p className="text-lg font-medium leading-snug">
-              An autonomous production studio and creative team, running 24/7.
+              Content and product pages, made round the clock.
             </p>
             <a href="mailto:hello@contentfactory.example" className="mt-3 inline-block font-semibold underline decoration-2 underline-offset-4">
               hello@contentfactory.example
