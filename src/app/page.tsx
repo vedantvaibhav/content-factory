@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { AmbientVideo } from "@/components/site/ambient-video";
 import { Footer } from "@/components/site/footer";
 import { HomeHero, SiteHeader, StatsStrip } from "@/components/site/home-hero";
 import { Roll } from "@/components/site/hover-text";
@@ -180,6 +181,8 @@ function Bookend() {
           sizes="100vw"
           className="object-cover object-[50%_70%]"
         />
+        {/* The grass moves in the breeze and he breathes (Seedance, from the still above) */}
+        <AmbientVideo src="/closer/field-loop.mp4" className="object-cover object-[50%_70%]" />
         <div className="relative mx-auto flex max-w-4xl flex-col items-center px-5 pt-24 text-center sm:pt-32">
           <h2
             id="book-heading"
