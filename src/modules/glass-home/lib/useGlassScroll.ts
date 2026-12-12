@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useLenis } from 'lenis/react';
 
 import { glassStore } from './store';
@@ -41,6 +41,7 @@ export function useGlassScroll(
   const lenis = useLenis();
   const [active, setActive] = useState(0);
   const [sheetUp, setSheetUp] = useState(false);
+  const arrived = useRef(false);
 
   useEffect(() => {
     const el = track.current;
@@ -49,6 +50,17 @@ export function useGlassScroll(
     let timer = 0;
 
     const read = () => (window.scrollY - el.offsetTop) / window.innerHeight;
+
+    // Opened on an anchor (a link from the contact page): straight there. Left
+    // to the page's smooth scroll it would glide down from the mark, and the
+    // first scroll's zip would catch it at the title on the way.
+    const anchor = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+    if (anchor && !arrived.current) {
+      const top = anchor.getBoundingClientRect().top + window.scrollY;
+      if (lenis) lenis.scrollTo(top, { immediate: true, force: true });
+      else window.scrollTo({ top, behavior: 'instant' });
+    }
+    arrived.current = true;
     // Where the scroll last rested; the next settle goes on from here.
     let from = snapTarget(read(), read(), cards);
     let zipping = false;

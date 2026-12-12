@@ -3,23 +3,20 @@
     "title": "Prototype · Glass home"
   },
   "wordmarkAlt": "ShopOS",
+  "home": "/shopos-website",
   "nav": [
     {
       "label": "Studios",
-      "href": "#studios"
+      "href": "/shopos-website#studios"
     },
     {
       "label": "What we do",
-      "href": "#story"
-    },
-    {
-      "label": "Contact",
-      "href": "#contact"
+      "href": "/shopos-website#story"
     }
   ],
   "cta": {
-    "label": "Get a demo",
-    "href": "https://shopos.ai/contact-sales"
+    "label": "Get in touch",
+    "href": "/shopos-website/contact"
   },
   "hero": {
     "line": ["ShopOS *acquires* and", "*supercharges* creative agencies."],
@@ -121,52 +118,46 @@
         "id": "drafts",
         "before": "AI can make a thousand drafts. Knowing which one is right is ",
         "key": "taste",
-        "after": ".",
-        "mark": "circle"
+        "after": "."
       },
       {
         "id": "acquire",
         "before": "So ShopOS ",
         "key": "acquires creative agencies",
-        "after": " with taste, and supercharges them.",
-        "mark": "full"
+        "after": " with taste, and supercharges them."
       },
       {
         "id": "memory",
         "before": "Every agency gets ",
         "key": "a memory",
-        "after": ", so nothing a client has taught them is lost.",
-        "mark": "circle"
+        "after": ", so nothing a client has taught them is lost."
       },
       {
         "id": "models",
         "before": "",
         "key": "Every model",
-        "after": " in one place, the best one for each job.",
-        "mark": "underline"
+        "after": " in one place, the best one for each job."
       },
       {
         "id": "harness",
         "before": "And ",
         "key": "a harness",
-        "after": " that puts their taste into everything the models make.",
-        "mark": "circle"
+        "after": " that puts their taste into everything the models make."
       },
       {
         "id": "human",
         "before": "",
         "key": "The machines do the making. Taste stays human.",
-        "after": "",
-        "mark": "full"
+        "after": ""
       }
     ]
   },
   "contact": {
     "title": "Tell us what you’re building.",
     "mail": "hi@shopos.ai",
-    "demo": {
-      "label": "Get a demo",
-      "href": "https://shopos.ai/contact-sales#contact-form"
+    "cta": {
+      "label": "Get in touch",
+      "href": "/shopos-website/contact"
     },
     "socials": [
       {
@@ -189,13 +180,46 @@
     "links": [
       {
         "label": "Studios",
-        "href": "#studios"
+        "href": "/shopos-website#studios"
       },
       {
         "label": "What we do",
-        "href": "#story"
+        "href": "/shopos-website#story"
+      },
+      {
+        "label": "Contact us",
+        "href": "/shopos-website/contact"
       }
     ],
     "legal": "© 2026 ShopOS"
+  },
+  "contactPage": {
+    "meta": {
+      "title": "Contact us · ShopOS"
+    },
+    "label": "Contact",
+    "title": "Contact us",
+    "intro": "Whether you run an agency with taste or you’re a brand looking for one of our studios, tell us a little and we’ll write back.",
+    "topics": ["I run an agency", "I’m a brand", "Something else"],
+    "fields": {
+      "name": "Your name",
+      "email": "Work email",
+      "company": "Company or website",
+      "topic": "What’s this about?",
+      "note": "Tell us more (optional)"
+    },
+    "placeholders": {
+      "name": "Alex Rivera",
+      "email": "alex@studio.com",
+      "company": "studio.com",
+      "note": "What you make, who you make it for, what you’d like from ShopOS…"
+    },
+    "submit": "Send message",
+    "sent": {
+      "title": "Your email is ready to send.",
+      "body": "We’ve opened it in your mail app with everything filled in. Hit send and it goes straight to the team.",
+      "edit": "Edit details"
+    },
+    "direct": "Or write to us directly"
   }
 }

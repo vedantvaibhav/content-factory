@@ -10,16 +10,18 @@ import { RollText } from './RollText';
  * The nav, from the white sheet on (the room has none): one floating pill of
  * clear frosted glass, centred, with the official ShopOS wordmark (its
  * gradient only on the beam), the links and the ask. Over the black contact
- * it turns to dark glass with the white wordmark.
+ * it turns to dark glass with the white wordmark; on a page that's black
+ * throughout (`night`), it is dark glass from the start.
  */
-export function Nav({ shown }: { shown: boolean }) {
-  const [night, setNight] = useState(false);
+export function Nav({ shown, night: alwaysNight = false }: { shown: boolean; night?: boolean }) {
+  const [overContact, setOverContact] = useState(false);
+  const night = alwaysNight || overContact;
 
   useEffect(() => {
     const contact = document.getElementById('contact');
     if (!contact) return;
     // The contact is under the nav once its top is in the top 90 px or so.
-    const io = new IntersectionObserver(([entry]) => setNight(entry.isIntersecting), {
+    const io = new IntersectionObserver(([entry]) => setOverContact(entry.isIntersecting), {
       rootMargin: '0px 0px -88% 0px',
     });
     io.observe(contact);
@@ -28,7 +30,7 @@ export function Nav({ shown }: { shown: boolean }) {
 
   return (
     <header className="gh-navbar" data-shown={shown} data-night={night} inert={!shown}>
-      <Link href="/" className="gh-navbar-logo" aria-label={content.wordmarkAlt}>
+      <Link href={content.home} className="gh-navbar-logo" aria-label={content.wordmarkAlt}>
         {/* eslint-disable-next-line @next/next/no-img-element -- the brand SVG as drawn */}
         <img
           className="gh-navbar-ink"
@@ -48,9 +50,9 @@ export function Nav({ shown }: { shown: boolean }) {
       </Link>
       <nav className="gh-navbar-links" aria-label="Prototype">
         {content.nav.map((item) => (
-          <a key={item.href} href={item.href}>
+          <Link key={item.href} href={item.href}>
             <RollText text={item.label} />
-          </a>
+          </Link>
         ))}
       </nav>
       <Link href={content.cta.href} className="gh-navbar-cta">
