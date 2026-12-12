@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { clamp } from "@/lib/motion";
 
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 // solid colour mix, never opacity on text: cream #f3eee6 -> cream-5 #55534f
 const mix = (t: number) => {

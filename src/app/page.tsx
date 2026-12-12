@@ -78,7 +78,6 @@ const work: WorkItem[] = [
 
 const testimonial = {
   quote: "Client quote coming soon. We only post real words from real brands.",
-  accent: [] as string[],
   who: "Your name, soon",
   role: "Maybe you",
 };
@@ -215,7 +214,6 @@ function Testimonial() {
           </span>
           <ScrollQuote
             text={testimonial.quote}
-            accent={testimonial.accent}
             className="font-head -mt-4 text-3xl font-semibold leading-[1.12] tracking-[-0.035em] [text-wrap:pretty] sm:-mt-6 sm:text-[3.4rem]"
           />
           <figcaption className="mt-10 flex items-center gap-3">

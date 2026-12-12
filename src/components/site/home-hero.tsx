@@ -16,7 +16,6 @@ const hero = {
     loop: "/hero-video/loop.mp4",
     look: "/hero-video/look.mp4",
     signOff: "/hero-video/sign-off.webp",
-    sign: [0.1899, 0, 0.6499, 0.2648],
   } satisfies VideoSet,
   poster: "/hero-video/poster.jpg",
   label:

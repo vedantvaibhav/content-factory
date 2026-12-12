@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { AmbientVideo } from "./ambient-video";
 import { Reveal } from "./reveal";
 
 type Overlay =
@@ -62,36 +63,6 @@ function OverlayLayer({ o }: { o: Overlay }) {
 const FILTERS = ["All", "Content Factory", "CRO Factory"] as const;
 type Filter = (typeof FILTERS)[number];
 
-/** Plays only while on screen (and never under reduced motion). */
-function TileVideo({ src }: { src: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const v = ref.current;
-    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) v.play().catch(() => {});
-        else v.pause();
-      },
-      { threshold: 0.4 },
-    );
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <video
-      ref={ref}
-      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-      src={src}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      aria-hidden="true"
-    />
-  );
-}
-
 function Tile({ item }: { item: WorkItem }) {
   const cro = item.factory === "CRO Factory";
   return (
@@ -104,7 +75,7 @@ function Tile({ item }: { item: WorkItem }) {
         sizes="(min-width: 768px) 25vw, 50vw"
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
-      {item.video ? <TileVideo src={item.video} /> : null}
+      {item.video ? <AmbientVideo src={item.video} className="object-cover group-hover:scale-[1.03]" /> : null}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-cf-night via-cf-night/70 to-transparent" />
       {item.overlay ? <OverlayLayer o={item.overlay} /> : null}
 

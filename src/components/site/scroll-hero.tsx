@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { clamp, useMotionOk } from "@/lib/motion";
 import { VideoScene, type VideoControl, type VideoSet } from "./video-hero";
 
 type Props = {
@@ -14,16 +15,6 @@ type Props = {
   label: string;
 };
 
-const noop = () => () => {};
-let detected: "live" | "still" | undefined;
-function detect(hasVideo: boolean) {
-  if (detected) return detected;
-  const motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  detected = motion && hasVideo ? "live" : "still";
-  return detected;
-}
-
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /**
@@ -42,12 +33,11 @@ export function ScrollHero(props: Props) {
   const wordsRef = useRef<HTMLSpanElement[]>([]);
   const cueRef = useRef<HTMLDivElement>(null);
   const control = useRef<VideoControl>({ look: 0 });
-  // the video, or the still (reduced motion, or the video failed); "pending" on the server and the
-  // first paint
-  const capability = useSyncExternalStore(noop, () => detect(!!video), () => "pending" as const);
+  // the video, unless motion is reduced or it failed; the still alone on the server and first paint
+  const motionOk = useMotionOk();
   const [failed, setFailed] = useState(false);
   const onFail = useCallback(() => setFailed(true), []);
-  const isLive = capability === "live" && !failed && !!video;
+  const showVideo = motionOk && !failed && !!video;
 
   /* ---------- scroll ---------- */
   useEffect(() => {
@@ -57,20 +47,34 @@ export function ScrollHero(props: Props) {
     const title = titleRef.current!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
+    let pWas = -1;
+    // layout that only changes with the viewport: the headline's resting place and the box it frames
+    let vh = 0, mobile = false, endY = 0, k = 0, dropTo = 0, boxScale = 1, lift = 0;
+    const measure = () => {
+      vh = window.innerHeight;
+      const vw = section.clientWidth;
+      mobile = vw < 768;
+      endY = mobile ? 96 : 112;
+      k = mobile ? 0.12 : 0.22;
+      title.style.transform = `translate3d(0, ${endY}px, 0) scale(${1 - k})`;
+      const titleBottom = endY + title.offsetHeight * (1 - k);
+      dropTo = titleBottom + (mobile ? 28 : 40);
+      const fitH = Math.max(0.3, (vh - dropTo - (mobile ? 20 : 32)) / vh);
+      boxScale = Math.min((mobile ? 0.9 : 0.78) * Math.min(1, 1120 / (vw * 0.78)), fitH);
+      // on a tall screen the picture is a band in the middle of the frame (see the box below): land
+      // the band, not the frame's top, under the headline
+      const bandH = Math.min(vh, (Math.min(Math.max(vw, (vh * 16) / 9), vw * 1.85) * 9) / 16);
+      lift = ((vh - bandH) / 2) * boxScale;
+      pWas = -1;
+    };
 
     const update = () => {
       raf = 0;
-      const vh = window.innerHeight;
-      const vw = section.clientWidth;
-      const mobile = vw < 768;
       const travel = Math.max(1, section.offsetHeight - vh);
       const p = reduce ? 1 : clamp(-section.getBoundingClientRect().top / travel);
+      if (p === pWas) return; // past the hero (or not moved): nothing to redraw
+      pWas = p;
       const e = ease(clamp(p / 0.8));
-
-      // HTML headline sits above where the box will land
-      const endY = mobile ? 96 : 112;
-      const k = mobile ? 0.12 : 0.22;
-      title.style.transform = `translate3d(0, ${endY}px, 0) scale(${1 - k})`;
 
       // the HTML line rises word by word as you start to scroll
       wordsRef.current.forEach((w, i) => {
@@ -84,12 +88,8 @@ export function ScrollHero(props: Props) {
       control.current.look = ease(clamp(p / 0.5));
 
       // the picture: full screen -> a box right under the headline that always fits on screen
-      const titleBottom = endY + title.offsetHeight * (1 - k);
-      const dropTo = titleBottom + (mobile ? 28 : 40);
-      const fitH = Math.max(0.3, (vh - dropTo - (mobile ? 20 : 32)) / vh);
-      const boxScale = Math.min((mobile ? 0.9 : 0.78) * Math.min(1, 1120 / (vw * 0.78)), fitH);
       const s = 1 - (1 - boxScale) * e;
-      frame.style.transform = `translate3d(0, ${dropTo * e}px, 0) scale(${s})`;
+      frame.style.transform = `translate3d(0, ${(dropTo - lift) * e}px, 0) scale(${s})`;
       frame.style.borderRadius = `${(28 * e) / s}px`;
       shade.style.opacity = String(clamp(1 - e));
     };
@@ -97,12 +97,17 @@ export function ScrollHero(props: Props) {
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+    measure();
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
       cancelAnimationFrame(raf);
     };
   }, []);
@@ -136,14 +141,14 @@ export function ScrollHero(props: Props) {
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* The picture: starts full-bleed, shrinks into a box and drops */}
         <div ref={frameRef} className="absolute inset-0 origin-top overflow-hidden will-change-transform [container-type:size]">
-          {/* Still: first paint, the fallback, and under the video until it plays */}
-          <Image src={poster} alt={label} fill priority sizes="100vw" className="object-cover" />
-          {/* Picture space: a 16:9 box that covers the frame the way the still does */}
-          {isLive ? (
-            <div className="absolute left-1/2 top-1/2 aspect-video w-[max(100cqw,calc(100cqh*16/9))] -translate-x-1/2 -translate-y-1/2">
-              <VideoScene set={video} control={control} onFail={onFail} />
-            </div>
-          ) : null}
+          {/* The picture: a 16:9 box every layer fills. It covers the frame, except where that would
+              crop the sign (a tall screen): there it stays wide enough to show the whole sign and its
+              top and bottom edges fade into the night. */}
+          <div className="absolute left-1/2 top-1/2 aspect-video w-[min(max(100cqw,calc(100cqh*16/9)),calc(100cqw*1.85))] -translate-x-1/2 -translate-y-1/2 portrait:[mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_82%,transparent)]">
+            {/* Still: first paint, the fallback, and under the video until it plays */}
+            <Image src={poster} alt={label} fill priority sizes="(orientation: portrait) 185vw, 100vw" />
+            {showVideo ? <VideoScene set={video} control={control} onFail={onFail} /> : null}
+          </div>
           {/* Top shade keeps the nav legible over bright lamps; fades as it becomes a box */}
           <div
             ref={shadeRef}
@@ -152,7 +157,7 @@ export function ScrollHero(props: Props) {
           />
         </div>
 
-        {/* HTML headline: rises in as you scroll (the sets already say it on the first fold) */}
+        {/* HTML headline: rises in as you scroll (the sign in the picture already says it) */}
         <h1
           ref={titleRef}
           className="pointer-events-none absolute inset-x-0 top-0 z-10 origin-top px-5 text-center font-head font-semibold tracking-[-0.045em] will-change-transform"

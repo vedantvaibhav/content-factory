@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
-
-const noop = () => () => {};
-const motionOk = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+import { useEffect, useRef } from "react";
+import { useMotionOk } from "@/lib/motion";
 
 /**
  * A quiet loop laid over a still (the still stays underneath as first paint and fallback). Fades in
@@ -12,7 +10,7 @@ const motionOk = () => !window.matchMedia("(prefers-reduced-motion: reduce)").ma
  */
 export function AmbientVideo({ src, className = "" }: { src: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const show = useSyncExternalStore(noop, motionOk, () => false);
+  const show = useMotionOk();
 
   useEffect(() => {
     const v = ref.current;
@@ -39,7 +37,7 @@ export function AmbientVideo({ src, className = "" }: { src: string; className?:
       playsInline
       preload="none"
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 size-full opacity-0 transition-opacity duration-700 ${className}`}
+      className={`pointer-events-none absolute inset-0 size-full opacity-0 transition-[opacity,transform] duration-700 ease-out ${className}`}
     />
   );
 }
