@@ -112,18 +112,16 @@ function cellsAt(pitchX: number, g: StoryGrid, vw: number, vh: number, hw: numbe
 }
 
 /**
- * The grid for a scene. "repeat" fills every cell at the pitch asked for;
- * "once" takes the largest pitch (down from the one asked for) at which
- * every item has a cell. Items past the cells are left out.
+ * The grid for a scene: the largest pitch (down from the one asked for) at
+ * which every item has a cell, each item once. Items past the cells are left
+ * out; cells past the items stay empty.
  */
 function layGrid(g: StoryGrid, count: number, vw: number, vh: number, hw: number, hh: number) {
   let pitch = isNarrow(vw) ? Math.min(g.pitch, MIN_PITCH) : g.pitch;
   let laid = cellsAt(pitch, g, vw, vh, hw, hh);
-  if (g.fill === 'once') {
-    while (laid.cells.length < count && pitch - PITCH >= MIN_PITCH) {
-      pitch -= PITCH;
-      laid = cellsAt(pitch, g, vw, vh, hw, hh);
-    }
+  while (laid.cells.length < count && pitch - PITCH >= MIN_PITCH) {
+    pitch -= PITCH;
+    laid = cellsAt(pitch, g, vw, vh, hw, hh);
   }
   return laid;
 }
@@ -134,8 +132,8 @@ function layGrid(g: StoryGrid, count: number, vw: number, vh: number, hw: number
  * the first paragraph up in the middle (it doesn't scroll in from below);
  * then the scroll brings each paragraph to
  * the centre (it rests there a moment), lights it while the others stay dim,
- * marks its key words in violet, and brings up what it talks about around
- * it: the sides filled with drafts, the good one turning up among the slop;
+ * underlines its key words, and brings up what it talks about around it: a
+ * few drafts either side, the good one turning up among the slop;
  * the studios' logos as stickers; the memory and the harness in dots drawn
  * out of the paper's own; the sides filled with the models.
  */

@@ -600,17 +600,13 @@
   opacity: 0.1;
 }
 
-/* The key words: one highlighter, in the beam's colours, swept along them line
-   after line as the paragraph comes to the middle. */
+/* The key words: one thick underline, a marker in the ink's grey laid along
+   the foot of the words, swept in line after line as the paragraph comes to
+   the middle. */
 .gh-story-key {
-  padding: 0 0.06em;
-  margin: 0 -0.02em;
-  border-radius: 0.12em;
   color: inherit;
-  background: linear-gradient(90deg, rgb(61 37 145 / 0.2), rgb(242 164 242 / 0.38) 55%, rgb(249 195 145 / 0.42))
-    no-repeat 0 0 / calc(var(--k, 0) * 100%) 100%;
-  -webkit-box-decoration-break: slice;
-  box-decoration-break: slice;
+  background: linear-gradient(rgb(11 11 12 / 0.2), rgb(11 11 12 / 0.2)) no-repeat 0 92% /
+    calc(var(--k, 0) * 100%) 0.38em;
 }
 
 /* A short key stays on one line ("a memory", never "a" then "memory"). */
@@ -1011,7 +1007,7 @@
     no-repeat 130% 0 / 300% 100%;
 }
 
-:is(.gh-contact[data-in='true'], .gh-cpage) .gh-foot-big::after {
+.gh-contact[data-in='true'] .gh-foot-big::after {
   animation: gh-sheen 2600ms cubic-bezier(0.45, 0, 0.2, 1) 700ms both;
 }
 
@@ -1070,55 +1066,96 @@
   }
 }
 
-/* ── Contact us, its own page, on the footer's black ─────────────────────── */
+/* ── Contact us, its own page, on the story's white ──────────────────────── */
 .gh-cpage {
-  margin-top: 0;
-  border-radius: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(40px, 6vw, 104px);
   min-height: 100svh;
-  padding-top: clamp(128px, 12vw, 168px);
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(120px, 11vw, 152px) var(--gh-pad) clamp(56px, 6vw, 88px);
+  color: var(--gh-paper-ink);
 }
 
-.gh-cpage-top {
-  align-items: stretch;
-  gap: clamp(40px, 6vw, 96px);
-  padding-bottom: clamp(64px, 7vw, 104px);
+/* The paper and its dots, under the whole page. */
+.gh-root:has(.gh-cpage) {
+  min-height: 100svh;
+  background:
+    var(--gh-dots) 50% 0 / 392px 392px fixed,
+    var(--gh-paper);
+}
+
+.gh-cpage-side {
+  max-width: 480px;
+}
+
+.gh-h.gh-cpage-title[class] {
+  margin: 0;
+  font-size: calc(clamp(52px, 6.4vw, 104px) * var(--gh-display-scale));
+  line-height: 1;
+  text-align: left;
+}
+
+.gh-cpage-intro {
+  margin: 22px 0 0;
+  color: #5d626a;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.gh-cpage-direct {
+  margin-top: clamp(36px, 4.4vw, 64px);
+  padding-top: 22px;
+  border-top: 1px dotted rgb(11 11 12 / 0.3);
 }
 
 .gh-cpage-label {
-  margin: 0 0 18px;
-  color: #6b7079;
+  margin: 0 0 14px;
+  color: #80858d;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.gh-h.gh-cpage-title[class] {
-  font-size: calc(clamp(48px, 6.4vw, 104px) * var(--gh-display-scale));
-}
-
-.gh-cpage-direct {
-  margin-top: clamp(40px, 5vw, 72px);
-  padding-top: 22px;
-  border-top: 1px dotted rgb(255 255 255 / 0.28);
-}
-
 .gh-cpage-direct .gh-contact-mail {
-  margin: 0 0 22px;
+  margin: 0 0 20px;
 }
 
+.gh-cpage .gh-copy {
+  color: #80858d;
+}
+
+.gh-cpage .gh-copy:hover {
+  color: var(--gh-paper-ink);
+  background: rgb(11 11 12 / 0.06);
+}
+
+.gh-cpage .gh-socials a {
+  color: var(--gh-paper-ink);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(11 11 12 / 0.16);
+}
+
+.gh-cpage .gh-socials a:hover {
+  color: #fff;
+  background: var(--gh-paper-ink);
+  box-shadow: none;
+}
+
+/* The form, the thing to do here: a white card on the paper, flat. */
 .gh-cpage-panel {
   flex: 0 1 560px;
-  padding: clamp(24px, 3vw, 40px);
+  padding: clamp(20px, 2.2vw, 30px);
   border-radius: 28px;
-  background: rgb(20 21 24 / 0.72);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: #fff;
 }
 
 .gh-cpage-form {
   display: grid;
-  gap: 22px;
+  gap: 18px;
 }
 
 .gh-cpage-pair {
@@ -1129,7 +1166,7 @@
 
 .gh-field {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -1139,38 +1176,45 @@
 .gh-field > span,
 .gh-field > legend {
   padding: 0;
-  color: #8f949c;
-  font-size: 14px;
+  color: #6b7079;
+  font-size: 13px;
 }
 
 .gh-field > legend {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
+/* Filled in the paper's grey; an ink ring when you're in one. */
 .gh-field input,
 .gh-field textarea {
   width: 100%;
   padding: 14px 16px;
   border: 0;
   border-radius: 14px;
-  color: #fff;
-  background: #0c0d0f;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  color: var(--gh-paper-ink);
+  background: #f1f2f4;
+  box-shadow: inset 0 0 0 1px transparent;
   font: inherit;
   font-size: 16px;
   outline: none;
   resize: none;
-  transition: box-shadow 200ms;
+  transition: background 200ms, box-shadow 200ms;
 }
 
 .gh-field input::placeholder,
 .gh-field textarea::placeholder {
-  color: #4f535a;
+  color: #a3a8ae;
+}
+
+.gh-field input:hover,
+.gh-field textarea:hover {
+  background: #eaebee;
 }
 
 .gh-field input:focus-visible,
 .gh-field textarea:focus-visible {
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55);
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--gh-paper-ink);
 }
 
 .gh-chips {
@@ -1183,9 +1227,9 @@
   padding: 9px 16px;
   border: 0;
   border-radius: 999px;
-  color: #b9bdc3;
+  color: #4a4f57;
   background: transparent;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(11 11 12 / 0.16);
   font: inherit;
   font-size: 14px;
   cursor: pointer;
@@ -1193,27 +1237,41 @@
 }
 
 .gh-chips button:hover {
-  color: #fff;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+  color: var(--gh-paper-ink);
+  box-shadow: inset 0 0 0 1px rgb(11 11 12 / 0.4);
 }
 
 .gh-chips button[aria-pressed='true'] {
-  color: #000;
-  background: #fff;
+  color: #fff;
+  background: var(--gh-paper-ink);
   box-shadow: none;
 }
 
 .gh-cpage-submit {
-  justify-self: start;
-  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 17px 24px;
   border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--gh-paper-ink);
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 500;
   cursor: pointer;
+  transition: transform 200ms var(--gh-ease);
+}
+
+.gh-cpage-submit:active {
+  transform: scale(0.99);
 }
 
 .gh-cpage :focus-visible:is(button, a) {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--gh-paper-ink);
   outline-offset: 3px;
 }
 
@@ -1229,7 +1287,7 @@
   margin-top: 22px;
   padding: 0;
   border: 0;
-  color: #8f949c;
+  color: #6b7079;
   background: none;
   font: inherit;
   font-size: 14px;
@@ -1239,22 +1297,17 @@
 }
 
 .gh-cpage-edit:hover {
-  color: #fff;
+  color: var(--gh-paper-ink);
 }
 
-/* In as the page opens: the words first, then the form, then the wordmark. */
+/* In as the page opens: the words first, then the form. */
 .gh-cpage-in {
   animation: gh-cpage-rise 1000ms var(--gh-ease) both;
 }
 
-.gh-cpage-title { animation-delay: 70ms; }
-.gh-cpage .gh-foot-about { animation-delay: 140ms; }
-.gh-cpage-panel { animation-delay: 200ms; }
-.gh-cpage-direct { animation-delay: 260ms; }
-
-.gh-cpage .gh-foot-big {
-  animation: gh-cpage-rise 1300ms var(--gh-ease) 300ms both;
-}
+.gh-cpage-intro.gh-cpage-in { animation-delay: 70ms; }
+.gh-cpage-panel { animation-delay: 140ms; }
+.gh-cpage-direct { animation-delay: 210ms; }
 
 @keyframes gh-cpage-rise {
   from {
@@ -1268,13 +1321,33 @@
 }
 
 @media (max-width: 767px) {
+  /* Title, line, form, then the address: the form before the way round it. */
+  .gh-cpage {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .gh-cpage-side {
+    display: contents;
+  }
+
+  .gh-cpage-panel {
+    order: 1;
+    margin-top: 36px;
+  }
+
+  .gh-cpage-direct {
+    order: 2;
+  }
+
   .gh-cpage-pair {
     grid-template-columns: 1fr;
   }
 
   .gh-cpage-panel {
     flex-basis: auto;
-    padding: 22px 18px;
+    padding: 18px 16px;
   }
 }
 
@@ -1390,4 +1463,38 @@
 .gh-cursor[data-on='true'] span {
   transform: scale(1);
   transition: transform 650ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Changing pages (PageMask.tsx): ten black columns from the bottom ─────── */
+.gh-tmask {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  pointer-events: auto;
+}
+
+.gh-tmask[data-state='idle'] {
+  display: none;
+}
+
+.gh-tmask i {
+  display: block;
+  flex: none;
+  width: 10%;
+  height: 100%;
+  background: #000;
+  transform: scale(1.05, 0);
+  transform-origin: 0 100%;
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .gh-tmask i {
+    width: 25%;
+  }
+
+  .gh-tmask i:nth-child(n + 5) {
+    display: none;
+  }
 }

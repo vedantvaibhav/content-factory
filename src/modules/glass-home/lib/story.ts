@@ -2,15 +2,15 @@ import type { DotScene } from './storyDots';
 
 /**
  * What comes up around each paragraph of the story:
- *   drafts:  both sides filled with drafts for one brief, all slop; a scroll
- *            on, the good one turns up among them as "taste" is circled.
+ *   drafts:  a few drafts for one brief each side, all slop; a scroll on,
+ *            the good one turns up among them as "taste" is marked.
  *   acquire: the studios' logos as letter stickers, cut to their shape; some
  *            flat, some with a corner peeling, never the same corner twice
  *            in a row. Stuck down, they don't move.
  *   memory:  dot art, the Warehouse: folders drawn in dots each side, named.
  *   models:  both sides filled with the models Sloosh runs, on tiles.
  *   harness: dot art, the models' clusters wired into the text.
- *   human:   nothing; the whole line is highlighted.
+ *   human:   nothing; the whole line is marked.
  *
  * Floating pieces: x and y place a piece from the middle of the screen, as a
  * share of half its width and height (-1 the left or top edge, 1 the right
@@ -49,13 +49,8 @@ export interface Sticker {
 export interface StoryGrid {
   /** Width over height of a cell. */
   aspect: number;
-  /** Cell pitch to try first, in px (a multiple of the paper's 28). */
+  /** Cell pitch to try first, in px (a multiple of the paper's 28); shrunk until every item fits. */
   pitch: number;
-  /**
-   * repeat: every cell filled, from a pool of items.
-   * once: each item once, the pitch shrunk until they all fit.
-   */
-  fill: 'repeat' | 'once';
 }
 
 /** A scene is laid on the grid, or is stickers (or nothing) placed by hand. */
@@ -92,8 +87,8 @@ const SLOP = [
   'luxury-2', 'template-2', 'glitter-2', 'banner-2', 'galaxy-3', 'luxury-3', 'template-3', 'glitter-3',
   'banner-3', 'bland-4', 'galaxy-4', 'luxury-4', 'template-4', 'glitter-4', 'banner-4',
 ].map((f) => `${DRAFTS}/slop-${f}.webp`);
-/** Cells enough for the widest screens; those past the room are left out. */
-const DRAFT_POOL = 120;
+/** The ones shown: one of each kind, three a side (the first is where the good one turns up). */
+const SHOWN = [0, 1, 3, 2, 5, 10];
 
 /**
  * The models Sloosh runs, as its models page lists them (sloosh.ai/models,
@@ -116,11 +111,11 @@ const MODEL_MARKS: [string | null, string][] = [
 
 /** By the story's paragraph ids (content.story.parts). */
 export const STORY_SCENES: Record<string, StoryScene> = {
-  // A thousand drafts, filling the page: all slop, until the one that's right turns up.
+  // A few drafts either side, large: all slop, until the one that's right turns up.
   drafts: {
-    grid: { aspect: 4 / 5, pitch: 112, fill: 'repeat' },
-    items: Array.from({ length: DRAFT_POOL }, (_, i) => ({
-      src: SLOP[(i * 7) % SLOP.length],
+    grid: { aspect: 4 / 5, pitch: 196 },
+    items: SHOWN.map((n, i) => ({
+      src: SLOP[n],
       reveal: i === 0 ? `${DRAFTS}/good.webp` : undefined,
     })),
   },
@@ -140,7 +135,7 @@ export const STORY_SCENES: Record<string, StoryScene> = {
   memory: { dots: 'memory', items: [] },
   // Every model Sloosh runs: their marks on tiles, filling the page.
   models: {
-    grid: { aspect: 1, pitch: 140, fill: 'once' },
+    grid: { aspect: 1, pitch: 140 },
     items: MODEL_MARKS.map(([file, name]) => ({ src: file ? `${MODELS}/${file}.svg` : undefined, label: name })),
   },
   harness: { dots: 'harness', items: [] },
