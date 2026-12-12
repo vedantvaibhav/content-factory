@@ -1,27 +1,25 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { LiveHero, type LiveControl, type LiveSet } from "./live-hero";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { VideoScene, type VideoControl, type VideoSet } from "./video-hero";
 
 type Props = {
   lead: string;
   rest: string;
   restAccent?: number;
-  /** The scene drawn live (WebGL2); the poster stands in without it. */
-  live?: { base: string; set: LiveSet };
+  /** The scene as video; the poster stands in without it and under reduced motion. */
+  video?: VideoSet;
   poster: string;
   label: string;
-  /** Small line over the sign in the picture. */
-  kicker?: string;
 };
 
 const noop = () => () => {};
 let detected: "live" | "still" | undefined;
-function detect(hasLive: boolean) {
+function detect(hasVideo: boolean) {
   if (detected) return detected;
   const motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  detected = motion && hasLive && document.createElement("canvas").getContext("webgl2") ? "live" : "still";
+  detected = motion && hasVideo ? "live" : "still";
   return detected;
 }
 
@@ -29,26 +27,27 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /**
- * Pinned landing section. First fold: the loop full screen, drawn live; every set has "Content so
- * good" written into it (a sign, a mural, a poster). Scrolling (1:1, no hijacking) raises the HTML
- * headline and the whole picture goes down into a box under it, while he puts the phone down and
- * looks up at you. Without WebGL2 (or if it fails) the still does the same, minus the look. Under
- * reduced motion it shows the end state over the still.
+ * Pinned landing section. First fold: the loop full screen, with "Content so good" on the sign in
+ * the picture. Scrolling (1:1, no hijacking) raises the HTML headline and the whole picture goes
+ * down into a box under it, while he puts the phone down and looks up at you, the move following
+ * the scroll. If the video fails the still does the same, minus the look. Under reduced motion it
+ * shows the end state over the still.
  */
 export function ScrollHero(props: Props) {
-  const { lead, rest, restAccent = 2, live, poster, label, kicker } = props;
+  const { lead, rest, restAccent = 2, video, poster, label } = props;
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const shadeRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const wordsRef = useRef<HTMLSpanElement[]>([]);
   const cueRef = useRef<HTMLDivElement>(null);
-  const control = useRef<LiveControl>({ look: 0 });
-  // live (WebGL2) or the still (no WebGL2, reduced motion, or the live one failed); "pending" on
-  // the server and the first paint
-  const capability = useSyncExternalStore(noop, () => detect(!!live), () => "pending" as const);
+  const control = useRef<VideoControl>({ look: 0 });
+  // the video, or the still (reduced motion, or the video failed); "pending" on the server and the
+  // first paint
+  const capability = useSyncExternalStore(noop, () => detect(!!video), () => "pending" as const);
   const [failed, setFailed] = useState(false);
-  const isLive = capability === "live" && !failed && !!live;
+  const onFail = useCallback(() => setFailed(true), []);
+  const isLive = capability === "live" && !failed && !!video;
 
   /* ---------- scroll ---------- */
   useEffect(() => {
@@ -80,11 +79,9 @@ export function ScrollHero(props: Props) {
       });
       if (cueRef.current) cueRef.current.style.opacity = String(clamp(1 - p * 8));
 
-      // he puts the phone down and looks up at you as soon as you start to scroll (back to the phone
-      // at the very top); the room stays, the whole picture goes down into the box
-      const c = control.current;
-      if (p > 0.02) c.look = 1;
-      else if (p < 0.008) c.look = 0;
+      // he puts the phone down and looks up at you over the first half of the scroll, in step with
+      // it (and back to his phone on the way up); the whole picture goes down into the box
+      control.current.look = ease(clamp(p / 0.5));
 
       // the picture: full screen -> a box right under the headline that always fits on screen
       const titleBottom = endY + title.offsetHeight * (1 - k);
@@ -139,10 +136,13 @@ export function ScrollHero(props: Props) {
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* The picture: starts full-bleed, shrinks into a box and drops */}
         <div ref={frameRef} className="absolute inset-0 origin-top overflow-hidden will-change-transform [container-type:size]">
-          {/* Still: first paint, the fallback, and under the live canvas until it's ready */}
-          <Image src={poster} alt={isLive ? "" : label} fill priority sizes="100vw" className="object-cover" />
+          {/* Still: first paint, the fallback, and under the video until it plays */}
+          <Image src={poster} alt={label} fill priority sizes="100vw" className="object-cover" />
+          {/* Picture space: a 16:9 box that covers the frame the way the still does */}
           {isLive ? (
-            <LiveHero base={live.base} set={live.set} control={control} label={label} onFail={() => setFailed(true)} />
+            <div className="absolute left-1/2 top-1/2 aspect-video w-[max(100cqw,calc(100cqh*16/9))] -translate-x-1/2 -translate-y-1/2">
+              <VideoScene set={video} control={control} onFail={onFail} />
+            </div>
           ) : null}
           {/* Top shade keeps the nav legible over bright lamps; fades as it becomes a box */}
           <div
@@ -150,19 +150,6 @@ export function ScrollHero(props: Props) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(11,11,13,0.6)_0%,rgba(11,11,13,0.25)_20%,transparent_40%)]"
           />
-          {/* Kicker over the sign. The sign is in the picture, so this sits in picture space: a 16:9
-              box that covers the frame the way the picture does (plus the live scene's 1.045 overscan),
-              with the line just above the lettering, under the lamps. Inside the frame, it rides
-              along as the picture shrinks into the box. */}
-          {kicker ? (
-            <div
-              className={`pointer-events-none absolute left-1/2 top-1/2 aspect-video w-[max(100cqw,calc(100cqh*16/9))] -translate-x-1/2 -translate-y-1/2 ${isLive ? "scale-[1.045]" : ""}`}
-            >
-              <p className="absolute left-[51.8%] top-[11.4%] -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[length:clamp(11px,calc(max(100cqh,100cqw*9/16)*0.0125),16px)] font-normal tracking-[0.02em] text-cf-cream-2 [text-shadow:0_1px_10px_rgba(0,0,0,0.7)]">
-                {kicker}
-              </p>
-            </div>
-          ) : null}
         </div>
 
         {/* HTML headline: rises in as you scroll (the sets already say it on the first fold) */}
