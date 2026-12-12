@@ -1147,15 +1147,15 @@
 
 /* The form, the thing to do here: a white card on the paper, flat. */
 .gh-cpage-panel {
-  flex: 0 1 600px;
-  padding: clamp(28px, 3.4vw, 48px);
+  flex: 0 1 560px;
+  padding: clamp(20px, 2.2vw, 30px);
   border-radius: 28px;
   background: #fff;
 }
 
 .gh-cpage-form {
   display: grid;
-  gap: 22px;
+  gap: 18px;
 }
 
 .gh-cpage-pair {
@@ -1347,7 +1347,7 @@
 
   .gh-cpage-panel {
     flex-basis: auto;
-    padding: 26px 20px;
+    padding: 18px 16px;
   }
 }
 

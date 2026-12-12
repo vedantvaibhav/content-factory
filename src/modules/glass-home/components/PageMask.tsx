@@ -13,16 +13,16 @@ import '../glass-home.css';
  * the ShopOS pages, and only on a change of page: a link to a place on the
  * same page scrolls as before, and the first load is the home's own loader.
  *
- * Timing as Herd Unherd's: 0.8 s a column, 50 ms apart, an exponential ease
- * out on the way up and in on the way down.
+ * Herd Unherd's eases, a little quicker: 0.55 s a column, 35 ms apart, an
+ * exponential ease out on the way up and in on the way down.
  */
 const COLUMNS = 10;
-const COLUMN_MS = 800;
-const STAGGER_MS = 50;
+const COLUMN_MS = 550;
+const STAGGER_MS = 35;
 const EASE_UP = 'cubic-bezier(0.16, 1, 0.3, 1)';
 const EASE_DOWN = 'cubic-bezier(0.7, 0, 0.84, 0)';
 /** Shortest time the screen stays black between pages, so the next has settled before it shows. */
-const HOLD_MS = 450;
+const HOLD_MS = 300;
 const DOWN = 'scale(1.05, 0)';
 const UP = 'scale(1.05, 1)';
 
