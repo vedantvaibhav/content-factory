@@ -133,6 +133,8 @@ function Manifesto() {
                     <h3 className="font-head text-xl font-semibold tracking-[-0.03em] sm:text-2xl">{b.title}</h3>
                     <p className="mt-2 max-w-md text-cf-cream-2">{b.body}</p>
                   </div>
+                  {/* Hairline edge, on top so it reads over the picture and the dark foot alike */}
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/[0.08] transition-[box-shadow] duration-500 group-hover:ring-white/[0.14]" />
                 </article>
               </Reveal>
             ))}
