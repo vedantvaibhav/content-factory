@@ -1145,32 +1145,28 @@
   box-shadow: none;
 }
 
-/* The form, the thing to do here: a white card lifted off the paper. */
+/* The form, the thing to do here: a white card on the paper, flat. */
 .gh-cpage-panel {
   flex: 0 1 600px;
   padding: clamp(28px, 3.4vw, 48px);
   border-radius: 28px;
   background: #fff;
-  box-shadow:
-    0 0 0 1px rgb(11 11 12 / 0.06),
-    0 30px 60px -30px rgb(11 11 12 / 0.22),
-    0 12px 24px -16px rgb(11 11 12 / 0.12);
 }
 
 .gh-cpage-form {
   display: grid;
-  gap: 28px;
+  gap: 22px;
 }
 
 .gh-cpage-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 28px;
+  gap: 16px;
 }
 
 .gh-field {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -1188,36 +1184,37 @@
   margin-bottom: 12px;
 }
 
-/* No fill: a line under each, darkening as you type in it. */
+/* Filled in the paper's grey; an ink ring when you're in one. */
 .gh-field input,
 .gh-field textarea {
   width: 100%;
-  padding: 8px 0 10px;
+  padding: 14px 16px;
   border: 0;
-  border-bottom: 1px solid rgb(11 11 12 / 0.16);
-  border-radius: 0;
+  border-radius: 14px;
   color: var(--gh-paper-ink);
-  background: transparent;
+  background: #f1f2f4;
+  box-shadow: inset 0 0 0 1px transparent;
   font: inherit;
-  font-size: 18px;
+  font-size: 16px;
   outline: none;
   resize: none;
-  transition: border-color 200ms;
+  transition: background 200ms, box-shadow 200ms;
 }
 
 .gh-field input::placeholder,
 .gh-field textarea::placeholder {
-  color: #b3b7bd;
+  color: #a3a8ae;
 }
 
 .gh-field input:hover,
 .gh-field textarea:hover {
-  border-color: rgb(11 11 12 / 0.32);
+  background: #eaebee;
 }
 
 .gh-field input:focus-visible,
 .gh-field textarea:focus-visible {
-  border-color: var(--gh-paper-ink);
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--gh-paper-ink);
 }
 
 .gh-chips {
@@ -1466,4 +1463,38 @@
 .gh-cursor[data-on='true'] span {
   transform: scale(1);
   transition: transform 650ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Changing pages (PageMask.tsx): ten black columns from the bottom ─────── */
+.gh-tmask {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  pointer-events: auto;
+}
+
+.gh-tmask[data-state='idle'] {
+  display: none;
+}
+
+.gh-tmask i {
+  display: block;
+  flex: none;
+  width: 10%;
+  height: 100%;
+  background: #000;
+  transform: scale(1.05, 0);
+  transform-origin: 0 100%;
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .gh-tmask i {
+    width: 25%;
+  }
+
+  .gh-tmask i:nth-child(n + 5) {
+    display: none;
+  }
 }
