@@ -12,6 +12,8 @@ type Props = {
   live?: { base: string; set: LiveSet };
   poster: string;
   label: string;
+  /** Small line over the sign in the picture. */
+  kicker?: string;
 };
 
 const noop = () => () => {};
@@ -34,7 +36,7 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 
  * reduced motion it shows the end state over the still.
  */
 export function ScrollHero(props: Props) {
-  const { lead, rest, restAccent = 2, live, poster, label } = props;
+  const { lead, rest, restAccent = 2, live, poster, label, kicker } = props;
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const shadeRef = useRef<HTMLDivElement>(null);
@@ -136,7 +138,7 @@ export function ScrollHero(props: Props) {
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* The picture: starts full-bleed, shrinks into a box and drops */}
-        <div ref={frameRef} className="absolute inset-0 origin-top overflow-hidden will-change-transform">
+        <div ref={frameRef} className="absolute inset-0 origin-top overflow-hidden will-change-transform [container-type:size]">
           {/* Still: first paint, the fallback, and under the live canvas until it's ready */}
           <Image src={poster} alt={isLive ? "" : label} fill priority sizes="100vw" className="object-cover" />
           {isLive ? (
@@ -148,6 +150,19 @@ export function ScrollHero(props: Props) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(11,11,13,0.6)_0%,rgba(11,11,13,0.25)_20%,transparent_40%)]"
           />
+          {/* Kicker over the sign. The sign is in the picture, so this sits in picture space: a 16:9
+              box that covers the frame the way the picture does (plus the live scene's 1.045 overscan),
+              with the line just above the lettering, under the lamps. Inside the frame, it rides
+              along as the picture shrinks into the box. */}
+          {kicker ? (
+            <div
+              className={`pointer-events-none absolute left-1/2 top-1/2 aspect-video w-[max(100cqw,calc(100cqh*16/9))] -translate-x-1/2 -translate-y-1/2 ${isLive ? "scale-[1.045]" : ""}`}
+            >
+              <p className="absolute left-[51.8%] top-[11.4%] -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[length:clamp(11px,calc(max(100cqh,100cqw*9/16)*0.0125),16px)] font-normal tracking-[0.02em] text-cf-cream-2 [text-shadow:0_1px_10px_rgba(0,0,0,0.7)]">
+                {kicker}
+              </p>
+            </div>
+          ) : null}
         </div>
 
         {/* HTML headline: rises in as you scroll (the sets already say it on the first fold) */}

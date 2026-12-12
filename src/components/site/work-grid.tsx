@@ -63,7 +63,7 @@ const FILTERS = ["All", "Content Factory", "CRO Factory"] as const;
 type Filter = (typeof FILTERS)[number];
 
 /** Plays only while on screen (and never under reduced motion). */
-function TileVideo({ src, poster }: { src: string; poster: string }) {
+function TileVideo({ src }: { src: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
@@ -83,7 +83,6 @@ function TileVideo({ src, poster }: { src: string; poster: string }) {
       ref={ref}
       className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       src={src}
-      poster={poster}
       muted
       loop
       playsInline
@@ -97,17 +96,15 @@ function Tile({ item }: { item: WorkItem }) {
   const cro = item.factory === "CRO Factory";
   return (
     <article className="group relative flex aspect-[9/16] flex-col justify-between overflow-hidden rounded-2xl bg-cf-night-2 p-3 sm:p-4">
-      {item.video ? (
-        <TileVideo src={item.video} poster={item.poster} />
-      ) : (
-        <Image
-          src={item.poster}
-          alt=""
-          fill
-          sizes="(min-width: 768px) 25vw, 50vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-        />
-      )}
+      {/* The poster always paints; a video tile plays over it once it has frames */}
+      <Image
+        src={item.poster}
+        alt=""
+        fill
+        sizes="(min-width: 768px) 25vw, 50vw"
+        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+      />
+      {item.video ? <TileVideo src={item.video} /> : null}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-cf-night via-cf-night/70 to-transparent" />
       {item.overlay ? <OverlayLayer o={item.overlay} /> : null}
 

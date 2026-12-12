@@ -11,6 +11,8 @@ const hero = {
   lead: "Content so good",
   rest: "it stops the scroll.",
   restAccent: 3, // "stops the scroll." in lime
+  // small line over the sign in the picture, just above its lettering
+  kicker: "Your feed. Filled every single day.",
   // drawn live in WebGL from public/hero-live (scripts/export_live.py: the "live" set); the poster is
   // the fallback without WebGL2 and under reduced motion
   live: { base: "/hero-live", set: liveManifest.sets[0] as LiveSet },
@@ -22,7 +24,7 @@ const hero = {
 const nav = [
   { href: "/#manifesto", label: "Why us" },
   { href: "/#work", label: "Work" },
-  { href: "/#testimonial", label: "Results" },
+  { href: "/#proof", label: "Proof" },
 ];
 
 /** Full-width bar that stays on screen as you scroll. */
@@ -68,6 +70,7 @@ export function HomeHero() {
       live={hero.live}
       poster={hero.poster}
       label={hero.label}
+      kicker={hero.kicker}
     />
   );
 }
@@ -77,10 +80,10 @@ export function StatsStrip() {
     <section aria-label="Content Factory in numbers" className="bg-cf-night text-cf-cream">
       <CountUpStats
         stats={[
-          { value: 1200, suffix: "+", label: "Videos shipped" },
-          { value: 480, suffix: "M", label: "Views generated" },
-          { value: 40, suffix: "+", label: "Channels running" },
-          { value: 6000, suffix: "+", label: "Founder hours saved" },
+          { value: 1200, suffix: "+", label: "Videos out the door" },
+          { value: 480, suffix: "M", label: "Views so far" },
+          { value: 40, suffix: "+", label: "Channels live" },
+          { value: 6000, suffix: "+", label: "Founder hours given back" },
         ]}
       />
     </section>
