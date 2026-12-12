@@ -382,17 +382,9 @@ export function Story({ reduceMotion }: { reduceMotion: boolean }) {
           {PARTS.map((part) => (
             <p key={part.id} className="gh-story-p">
               {part.before}
-              <span className="gh-story-key" data-mark={part.mark}>
+              <mark className="gh-story-key" data-short={part.key.length < 16}>
                 {part.key}
-                {part.mark === 'circle' ? (
-                  <svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true">
-                    <path
-                      pathLength={1}
-                      d="M168 15C138 3 62 2 24 16 -2 26 0 56 38 69 86 84 168 78 190 52 204 34 186 12 140 7"
-                    />
-                  </svg>
-                ) : null}
-              </span>
+              </mark>
               {part.after}
             </p>
           ))}
