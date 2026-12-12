@@ -1,17 +1,18 @@
 "use client";
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { clamp, useMotionOk } from "@/lib/motion";
+import { TALL, clamp, useMediaQuery, useMotionOk } from "@/lib/motion";
 import { VideoScene, type VideoControl, type VideoSet } from "./video-hero";
 
 type Props = {
   lead: string;
   rest: string;
   restAccent?: number;
-  /** The scene as video; the poster stands in without it and under reduced motion. */
-  video?: VideoSet;
-  poster: string;
+  /** The scene as video, 16:9 and (for a phone held upright) 9:16; the poster stands in without it
+   * and under reduced motion. */
+  video?: { wide: VideoSet; tall: VideoSet };
+  poster: { wide: string; tall: string };
   label: string;
 };
 
@@ -38,6 +39,7 @@ export function ScrollHero(props: Props) {
   const [failed, setFailed] = useState(false);
   const onFail = useCallback(() => setFailed(true), []);
   const showVideo = motionOk && !failed && !!video;
+  const tall = useMediaQuery(TALL);
 
   /* ---------- scroll ---------- */
   useEffect(() => {
@@ -63,7 +65,7 @@ export function ScrollHero(props: Props) {
       boxScale = Math.min((mobile ? 0.9 : 0.78) * Math.min(1, 1120 / (vw * 0.78)), fitH);
       // on a tall screen the picture is a band in the middle of the frame (see the box below): land
       // the band, not the frame's top, under the headline
-      const bandH = Math.min(vh, (Math.min(Math.max(vw, (vh * 16) / 9), vw * 1.85) * 9) / 16);
+      const bandH = window.matchMedia(TALL).matches ? vh : Math.min(vh, (Math.min(Math.max(vw, (vh * 16) / 9), vw * 1.85) * 9) / 16);
       lift = ((vh - bandH) / 2) * boxScale;
       pWas = -1;
     };
@@ -141,13 +143,13 @@ export function ScrollHero(props: Props) {
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* The picture: starts full-bleed, shrinks into a box and drops */}
         <div ref={frameRef} className="absolute inset-0 origin-top overflow-hidden will-change-transform [container-type:size]">
-          {/* The picture: a 16:9 box every layer fills. It covers the frame, except where that would
-              crop the sign (a tall screen): there it stays wide enough to show the whole sign and its
-              top and bottom edges fade into the night. */}
-          <div className="absolute left-1/2 top-1/2 aspect-video w-[min(max(100cqw,calc(100cqh*16/9)),calc(100cqw*1.85))] -translate-x-1/2 -translate-y-1/2 portrait:[mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_82%,transparent)]">
+          {/* The picture: a box every layer fills, covering the frame. On a phone held upright it is
+              the 9:16 cut. Between (a tablet upright) the 16:9 one stays wide enough to show the whole
+              sign, its top and bottom edges fading into the night. */}
+          <div className="absolute left-1/2 top-1/2 aspect-video w-[min(max(100cqw,calc(100cqh*16/9)),calc(100cqw*1.85))] -translate-x-1/2 -translate-y-1/2 portrait:[mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_82%,transparent)] tall:aspect-[9/16] tall:w-[max(100cqw,calc(100cqh*9/16))] tall:[mask-image:none]">
             {/* Still: first paint, the fallback, and under the video until it plays */}
-            <Image src={poster} alt={label} fill priority sizes="(orientation: portrait) 185vw, 100vw" />
-            {showVideo ? <VideoScene set={video} control={control} onFail={onFail} /> : null}
+            <Poster wide={poster.wide} tall={poster.tall} alt={label} />
+            {showVideo ? <VideoScene key={tall ? "tall" : "wide"} set={tall ? video.tall : video.wide} control={control} onFail={onFail} /> : null}
           </div>
           {/* Top shade keeps the nav legible over bright lamps; fades as it becomes a box */}
           <div
@@ -191,5 +193,19 @@ export function ScrollHero(props: Props) {
         </div>
       </div>
     </section>
+  );
+}
+
+/** The still, art-directed: the 9:16 cut on a phone held upright, the 16:9 one otherwise. */
+function Poster({ wide, tall, alt }: { wide: string; tall: string; alt: string }) {
+  const common = { alt, priority: true };
+  const { props: { srcSet: tallSet } } = getImageProps({ ...common, src: tall, width: 1080, height: 1920, sizes: "100vw" });
+  const { props: img } = getImageProps({ ...common, src: wide, width: 1920, height: 1080, sizes: "(orientation: portrait) 185vw, 100vw" });
+  return (
+    <picture>
+      <source media={TALL} srcSet={tallSet} sizes="100vw" />
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
+      <img {...img} className="absolute inset-0 size-full" />
+    </picture>
   );
 }

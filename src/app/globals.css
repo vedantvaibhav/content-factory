@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* A phone held upright: matches TALL in src/lib/motion.ts */
+@custom-variant tall (@media (max-aspect-ratio: 2/3));
+
 /* Content Factory brand tokens. The site is intentionally dark-only. */
 :root {
   --ink: #0b0b0a;

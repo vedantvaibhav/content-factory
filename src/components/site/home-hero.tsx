@@ -13,11 +13,10 @@ const hero = {
   // he scrolls his phone on a loop and looks up at you as you scroll (Seedance, from the hero still);
   // the sign blinks over it. The poster shows first, and alone under reduced motion.
   video: {
-    loop: "/hero-video/loop.mp4",
-    look: "/hero-video/look.mp4",
-    signOff: "/hero-video/sign-off.webp",
-  } satisfies VideoSet,
-  poster: "/hero-video/poster.jpg",
+    wide: { loop: "/hero-video/loop.mp4", look: "/hero-video/look.mp4", signOff: "/hero-video/sign-off.webp" },
+    tall: { loop: "/hero-video/loop-tall.mp4", look: "/hero-video/look-tall.mp4", signOff: "/hero-video/sign-off-tall.webp" },
+  } satisfies Record<"wide" | "tall", VideoSet>,
+  poster: { wide: "/hero-video/poster.jpg", tall: "/hero-video/poster-tall.jpg" },
   label:
     "A man sits on a stool outside a little gadget shop at night, scrolling his phone under a glowing \"Content so good\" sign.",
 };
