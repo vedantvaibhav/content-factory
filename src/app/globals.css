@@ -205,25 +205,61 @@ h3 {
   font-family: var(--font-head);
 }
 
-/* shopOS label (footer): a light sheen sweeps across every few seconds, and on hover */
-@keyframes cf-sheen {
+/* Content Factory home: doodles that fade in softly around him (components/attention/doodles.tsx) */
+/* Each scribble draws itself like a pen, one after another; dots and labels ink in once their line is down.
+   Glitter twinkles once drawn. Leaving, they just fade, and reset unseen. */
+.att-doodles .att-doodle {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.att-doodles .att-stroke {
+  stroke-width: calc(var(--w) * var(--k));
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0s linear 0.4s;
+}
+.att-doodles .att-ink {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.att-doodles[data-on="true"] .att-doodle {
+  opacity: 1;
+  transition: opacity 0.15s ease calc(0.04s + var(--i) * 22ms);
+}
+.att-doodles[data-on="true"] .att-stroke {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.55, 0, 0.3, 1) calc(0.04s + var(--i) * 22ms + var(--j) * 70ms);
+}
+.att-doodles[data-on="true"] .att-ink {
+  opacity: 1;
+  transition: opacity 0.2s ease calc(0.3s + var(--i) * 22ms);
+}
+.att-doodles .att-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.att-doodles[data-on="true"] .att-sparkle {
+  animation: att-twinkle 2.6s ease-in-out calc(0.6s + var(--i) * 0.12s) infinite;
+}
+@keyframes att-twinkle {
   0%,
-  72% {
-    transform: translateX(-140%) skewX(-16deg);
-  }
   100% {
-    transform: translateX(140%) skewX(-16deg);
+    transform: scale(1) rotate(0deg);
   }
-}
-.cf-sheen {
-  animation: cf-sheen 6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
-}
-.group:hover .cf-sheen {
-  animation-duration: 1.4s;
+  45% {
+    transform: scale(0.55) rotate(25deg);
+  }
+  60% {
+    transform: scale(1.18) rotate(0deg);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cf-sheen {
-    animation: none;
-    transform: translateX(-140%);
+  .att-doodles .att-doodle,
+  .att-doodles .att-stroke,
+  .att-doodles .att-ink {
+    transition: none !important;
+  }
+  .att-doodles .att-sparkle {
+    animation: none !important;
   }
 }

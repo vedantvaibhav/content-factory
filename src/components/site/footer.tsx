@@ -55,7 +55,7 @@ const socials = [
  * Lime footer that waits under the page (sticky to the bottom, beneath the page sheet) and is
  * uncovered at the end of the scroll; FootSnap settles that last stretch open or closed.
  */
-export function Footer() {
+export function Footer({ links: nav = links }: { links?: { label: string; href: string }[] } = {}) {
   return (
     <footer data-foot className="sticky bottom-0 z-0 bg-cf-lime text-black">
       <FootSnap />
@@ -64,7 +64,7 @@ export function Footer() {
         <div className="flex flex-col gap-10 md:flex-row-reverse md:items-start md:justify-between">
           <nav aria-label="Footer" className="md:text-right">
             <ul className="space-y-1.5">
-              {links.map((l) => (
+              {nav.map((l) => (
                 <li key={l.label}>
                   <Link href={l.href} className="font-head text-2xl font-semibold tracking-[-0.03em] decoration-2 underline-offset-4 hover:underline sm:text-3xl">
                     {l.label}
