@@ -608,15 +608,15 @@ export function AttentionPage() {
                   <Roll>Book a call</Roll>
                   <Chevron className="size-[18px]" />
                 </a>
-                {/* The way out of the globe, for anyone who doesn't think to scroll up: a quiet pill in the corner */}
+                {/* The way out of the globe, for anyone who doesn't think to scroll up: a see-through pill in the corner, as big as Book a call */}
                 <button
                   type="button"
                   onClick={backToStart}
-                  className="pointer-events-auto absolute bottom-[max(1.25rem,4svh)] right-4 inline-flex size-9 items-center justify-center gap-1 rounded-full bg-white/[0.07] text-[11px] sm:size-auto sm:py-1 sm:pl-2 sm:pr-2.5 font-medium text-cf-cream/70 transition-[opacity,color,background-color] duration-500 hover:bg-white/[0.14] hover:text-cf-cream group-data-[on=false]/end:pointer-events-none group-data-[on=true]/end:delay-[700ms] group-data-[on=false]/end:opacity-0 motion-reduce:transition-none sm:right-6"
+                  className="group pointer-events-auto absolute bottom-[max(1.25rem,4svh)] right-4 inline-flex size-[3.3rem] items-center justify-center gap-2 rounded-full bg-white/[0.08] font-semibold text-cf-cream/85 transition-[opacity,color,background-color] duration-500 hover:bg-white/[0.15] hover:text-cf-cream active:scale-[0.98] group-data-[on=false]/end:pointer-events-none group-data-[on=true]/end:delay-[700ms] group-data-[on=false]/end:opacity-0 motion-reduce:transition-none md:right-6 md:size-auto md:py-4 md:pl-6 md:pr-8"
                 >
-                  <Chevron className="size-4 -rotate-90 group-hover:translate-x-0 sm:size-3" />
-                  {/* On a phone the words would run under Book a call, so only the arrow shows */}
-                  <span className="max-sm:sr-only">Back to the start</span>
+                  <Chevron className="size-[18px] -rotate-90 group-hover:translate-x-0 group-hover:-translate-y-0.5" />
+                  {/* Below tablet width the words would run under Book a call, so only the arrow shows */}
+                  <span className="leading-[1.3em] max-md:sr-only">Back to the start</span>
                 </button>
               </section>
             </div>
