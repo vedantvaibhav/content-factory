@@ -25,7 +25,7 @@ export function Dock() {
   const under = useRef<HTMLDivElement>(null);
   const over = useRef<HTMLElement>(null);
   const lenis = useLenis();
-  const md = useMemo(agentMarkdown, []);
+  const md = useMemo(() => agentMarkdown(), []);
   useLiquid(glass);
   useLiquid(copy);
 
@@ -90,6 +90,8 @@ export function Dock() {
       saved = localStorage.getItem("shopos-sound");
     } catch {}
     if (saved === "off") {
+      // Read after the page is live, so the server and the browser first draw the same thing.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSound(false);
       setQuiet(true);
     }

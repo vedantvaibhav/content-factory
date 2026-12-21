@@ -42,6 +42,7 @@ const THING: Record<string, string> = {
   "An outcome": "outcome",
 };
 function Icon({ name }: { name: string }) {
+  // eslint-disable-next-line @next/next/no-img-element -- small cut-outs, sized by CSS
   return <img src={`/images/shopos-grid/objects/${THING[name] ?? "skills"}.webp`} alt="" width={216} height={216} loading="lazy" decoding="async" draggable={false} />;
 }
 

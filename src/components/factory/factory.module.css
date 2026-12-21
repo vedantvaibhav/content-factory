@@ -522,10 +522,11 @@
 .runPosts .slab[data-state] {
   animation: appear 0.5s linear;
 }
-/* Blanks go into the machine as ink proofs; posts come out printed. */
+/* Blanks go into the machine as ink proofs, faint, so the dark title in front of them still reads. */
 .runPosts .slab[data-state="blank"] .clip {
   --print: 0%;
   transition: none;
+  opacity: 0.3;
 }
 .runPosts .slab[data-state="post"] .clip {
   --print: 100%;
@@ -752,7 +753,7 @@
   position: absolute;
   inset: 0;
 }
-.campaign > .cover {
+.campaign > .clip :is(.cover, .proof) {
   object-position: 30% 50%;
 }
 .set {
@@ -835,8 +836,10 @@
   .campaigns .campaign {
     background: #fff;
   }
-  .campaign > .cover {
-    height: 55% !important;
+  .campaign > .clip {
+    height: 55%;
+  }
+  .campaign > .clip :is(.cover, .proof) {
     object-position: 24% 50%;
   }
   .set {
@@ -870,8 +873,8 @@
   .stage {
     height: 118vw;
   }
-  .campaign > .cover {
-    height: 56% !important;
+  .campaign > .clip {
+    height: 56%;
   }
   .set {
     gap: 10px;
