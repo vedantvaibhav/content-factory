@@ -89,7 +89,7 @@ export const patches: Patch[] = [
     id: "herdunherd",
     name: "Herd Unherd",
     src: `${PATCH}/herdunherd.webp`,
-    ratio: 868 / 855,
+    ratio: 868 / 868,
     tone: "#ff8176",
     at: [-548, -84, 158],
     phone: [-124, -142, 82],
@@ -100,7 +100,7 @@ export const patches: Patch[] = [
     id: "content-factory",
     name: "Content Factory",
     src: `${PATCH}/content-factory.webp`,
-    ratio: 1000 / 620,
+    ratio: 1000 / 656,
     tone: "#eaff9a",
     at: [-215, -262, 290],
     phone: [18, -272, 190],
@@ -112,7 +112,7 @@ export const patches: Patch[] = [
     id: "crafeed",
     name: "Crafeed",
     src: `${PATCH}/crafeed.webp`,
-    ratio: 838 / 855,
+    ratio: 838 / 854,
     tone: "#52a9fe",
     at: [566, 4, 178],
     phone: [126, 122, 94],
@@ -123,7 +123,7 @@ export const patches: Patch[] = [
     id: "4lunches",
     name: "4Lunches",
     src: `${PATCH}/4lunches.webp`,
-    ratio: 1000 / 290,
+    ratio: 1000 / 243,
     tone: "#ffb1c8",
     at: [-338, 236, 372],
     phone: [-82, 134, 196],
@@ -136,7 +136,7 @@ export const patches: Patch[] = [
     name: "KTLG",
     src: `${PATCH}/ktlg.webp`,
     light: `${PATCH}/ktlg-light.webp`,
-    ratio: 1000 / 373,
+    ratio: 1000 / 428,
     tone: "#7fe39b",
     at: [288, -240, 320],
     phone: [94, -150, 170],
@@ -148,7 +148,7 @@ export const patches: Patch[] = [
     id: "sloosh",
     name: "Sloosh",
     src: `${PATCH}/sloosh.webp`,
-    ratio: 910 / 424,
+    ratio: 910 / 380,
     tone: "#ffdc4f",
     at: [332, 224, 320],
     phone: [26, 242, 180],
@@ -177,7 +177,7 @@ export const clients: Client[] = [
   {
     name: "Hamleys",
     src: `${PATCH}/hamleys.webp`,
-    ratio: 900 / 542,
+    ratio: 900 / 534,
     at: [-560, -70, 230],
     phone: [-118, -158, 116],
     out: [-16, 6, -64, 4],
@@ -186,9 +186,9 @@ export const clients: Client[] = [
   {
     name: "Calvin Klein",
     src: `${PATCH}/calvin-klein.webp`,
-    ratio: 900 / 181,
-    at: [-225, -256, 350],
-    phone: [8, -272, 220],
+    ratio: 900 / 185,
+    at: [-250, -262, 400],
+    phone: [8, -272, 236],
     out: [-34, -22, -30, -56],
     turn: 3,
     dark: true,
@@ -196,7 +196,7 @@ export const clients: Client[] = [
   {
     name: "Lee Cooper",
     src: `${PATCH}/lee-cooper.webp`,
-    ratio: 900 / 603,
+    ratio: 900 / 599,
     at: [568, 10, 220],
     phone: [122, 138, 116],
     out: [42, -40, 64, -34],
@@ -205,7 +205,7 @@ export const clients: Client[] = [
   {
     name: "Wakefit",
     src: `${PATCH}/wakefit.webp`,
-    ratio: 900 / 333,
+    ratio: 900 / 327,
     at: [-334, 232, 300],
     phone: [-84, 152, 164],
     out: [-44, 12, -78, 6],
@@ -215,7 +215,7 @@ export const clients: Client[] = [
   {
     name: "Myntra",
     src: `${PATCH}/myntra.webp`,
-    ratio: 900 / 278,
+    ratio: 900 / 230,
     at: [286, -240, 310],
     phone: [92, -176, 166],
     out: [30, -10, 84, -22],
@@ -224,7 +224,7 @@ export const clients: Client[] = [
   {
     name: "Gap",
     src: `${PATCH}/gap.webp`,
-    ratio: 900 / 752,
+    ratio: 900 / 729,
     at: [318, 226, 170],
     phone: [26, 254, 104],
     out: [34, 16, 96, 8],
@@ -238,6 +238,9 @@ export interface Case {
   client: string;
   logo?: { src: string; ratio: number };
   result: string;
+  /** One plain line under the result, and the card's ground and its two lights. */
+  line: string;
+  tone: readonly [string, string, string];
   photo: string;
   href: string;
 }
@@ -255,6 +258,88 @@ export const content = {
       line: "Brands we’ve worked with",
     },
   },
+  /** The bar along the top. */
+  nav: {
+    links: [
+      { label: "Studios", href: "#top" },
+      { label: "Studies", href: "#work" },
+    ],
+    go: { label: "Get started", href: "#contact" },
+  },
+  /**
+   * Everyone we have made things for: ShopOS's own clients (their logos are in public/images/shopos-grid/brands)
+   * and Crafeed's, from its site. Names without a logo file are set in type.
+   */
+  brands: {
+    line: "60+ brands make with our studios.",
+    items: [
+      { name: "6thStreet", file: "6th-street" },
+      { name: "Aditya Birla Lifestyle Brands", file: "aditya-birla-lifestyle-brands" },
+      { name: "Cosmix" },
+      { name: "Agilitas", file: "agilitas" },
+      { name: "Ajio", file: "ajio" },
+      { name: "Perfora", file: "perfora" },
+      { name: "Amazon Basics", file: "amazon-basics" },
+      { name: "Apparel Group", file: "apparel-group" },
+      { name: "Dressfolk", file: "dressfolk" },
+      { name: "Armani Exchange", file: "armani-exchange" },
+      { name: "Babyshop", file: "babyshop" },
+      { name: "Phool", file: "phool" },
+      { name: "Blackberrys", file: "blackberrys" },
+      { name: "Calvin Klein", file: "calvin-klein" },
+      { name: "Odd Giraffe", file: "odd-giraffe" },
+      { name: "Campus Sutra", file: "campus-sutra" },
+      { name: "Celio", file: "celio" },
+      { name: "Sleepy Owl", file: "sleepy-owl" },
+      { name: "CRED", file: "cred" },
+      { name: "Derby Jeans", file: "derby-jeans" },
+      { name: "NeceSera", file: "necesera" },
+      { name: "French Connection", file: "french-connection" },
+      { name: "Gap", file: "gap" },
+      { name: "Country Bean", file: "country-bean" },
+      { name: "Gerber", file: "gerber" },
+      { name: "GIVA", file: "giva" },
+      { name: "Petsy", file: "petsy" },
+      { name: "Hamleys", file: "hamleys" },
+      { name: "John Player Special", file: "john-player-special" },
+      { name: "Juicy Chemistry", file: "juicy-chemistry" },
+      { name: "Landmark Group", file: "landmark-group" },
+      { name: "Lee Cooper", file: "lee-cooper" },
+      { name: "My Avni" },
+      { name: "Libas", file: "libas" },
+      { name: "Lifestyle", file: "lifestyle" },
+      { name: "Beco", file: "beco" },
+      { name: "Max", file: "max" },
+      { name: "Mothercare", file: "mothercare" },
+      { name: "Wellversed", file: "wellversed" },
+      { name: "Myntra", file: "myntra" },
+      { name: "Narayana Health", file: "narayana-health" },
+      { name: "Dekor", file: "dekor" },
+      { name: "Nautica", file: "nautica" },
+      { name: "Nothing", file: "nothing-phone" },
+      { name: "Gudhgrams", file: "gudhgrams" },
+      { name: "One8", file: "one8" },
+      { name: "R&B", file: "r-and-b" },
+      { name: "RangSutra" },
+      { name: "R for Rabbit", file: "r-for-rabbit" },
+      { name: "Raid London", file: "raid-london" },
+      { name: "Kalyan Silks" },
+      { name: "SHEIN", file: "shein" },
+      { name: "Sonic Lamb", file: "sonic-lamb" },
+      { name: "Superdry" },
+      { name: "Splash", file: "splash" },
+      { name: "Story TV", file: "story-tv" },
+      { name: "Cult.fit" },
+      { name: "The Bear House", file: "the-bear-house" },
+      { name: "Tommy Hilfiger", file: "tommy-hilfiger" },
+      { name: "Mensa Brands" },
+      { name: "Van Heusen", file: "van-heusen" },
+      { name: "Wakefit", file: "wakefit" },
+      { name: "Wild Oak" },
+      { name: "HolyDrip" },
+      { name: "Kookaburra" },
+    ] as { name: string; file?: string }[],
+  },
   /** The small way to write to us that stays in the corner once the page has been scrolled. */
   hi: "Get in touch",
   /**
@@ -263,16 +348,21 @@ export const content = {
    * Crafeed's, in its own words.
    */
   cases: {
-    title: "Case studies",
+    title: "The work, and what it moved.",
+    read: "Read the study",
     items: [
       {
         client: "Cosmix",
+        line: "Plant protein. Paid ads, with Crafeed.",
+        tone: ["#3a2416", "#ffd9a8", "#ff9a5c"],
         result: "7× growth in Shopify revenue",
         photo: "cosmix",
-        href: "/crafeed/work/paid-ads",
+        href: "/crafeed/work/cosmix",
       },
       {
         client: "Dressfolk",
+        line: "Handloom sarees. The festive campaign, with Crafeed.",
+        tone: ["#4a1c2c", "#ffc2cf", "#ffb070"],
         logo: { src: "dressfolk.png", ratio: 510 / 48 },
         result: "3× return on festive ads",
         photo: "dressfolk",
@@ -280,6 +370,8 @@ export const content = {
       },
       {
         client: "Odd Giraffe",
+        line: "Planners and photobooks. Growth, with Crafeed.",
+        tone: ["#28234f", "#cdbfff", "#8fa2ff"],
         logo: { src: "giraffe.png", ratio: 280 / 69 },
         result: "120% growth in revenue",
         photo: "oddgiraffe",
@@ -287,6 +379,8 @@ export const content = {
       },
       {
         client: "NeceSera",
+        line: "Loungewear. Performance creative, with Crafeed.",
+        tone: ["#16304e", "#bfe0ff", "#7f9cff"],
         logo: { src: "necesera.png", ratio: 390 / 89 },
         result: "2× revenue, at a lower cost per order",
         photo: "necesera",
@@ -294,6 +388,8 @@ export const content = {
       },
       {
         client: "Petsy",
+        line: "Pet supplies. New customers, with Crafeed.",
+        tone: ["#4a3212", "#ffe0a0", "#ffab66"],
         logo: { src: "petsy.png", ratio: 423 / 163 },
         result: "A lower cost for every new customer",
         photo: "petsy",
@@ -301,6 +397,8 @@ export const content = {
       },
       {
         client: "My Avni",
+        line: "Period care. Retention, with Crafeed.",
+        tone: ["#55262c", "#ffd0c2", "#ff9fb0"],
         result: "40% more customers coming back",
         photo: "myavni",
         href: "/crafeed/work/my-avni",
@@ -328,21 +426,46 @@ export const content = {
     ],
   },
   /**
-   * Memory (the Warehouse), after legora.com: six felt cushions for what we keep drop onto each
-   * other as the page scrolls, then a black cover with OS on it comes down over them. The film is
-   * made by scripts/memory-stack.py, and these names match what is sewn on the cushions.
+   * Memory, the brand's operating system, after legora.com's aOS stack and littleplains.com's Brand
+   * World Models: four layers that come down onto one another as the page scrolls, each with the
+   * parts it is made of, and ShopOS closing over all of them. It is drawn three ways (Memory.tsx).
    */
   memory: {
-    title: "And it gets better each time.",
-    film: `${IMG}/memory/stack`,
+    title: "A world model of your brand, that gets better each time.",
     layers: [
-      { name: "Your brand", text: "Your look, your products, and what you stand for." },
-      { name: "Brand language", text: "How you sound, in every line we write." },
-      { name: "Brand context", text: "Who buys, and why. Who else is on the shelf." },
-      { name: "Everything made", text: "Every campaign so far, and what worked." },
-      { name: "Benchmarks", text: "The best work so far, kept as the mark to beat." },
-      { name: "Evals", text: "Every new piece is checked against that before you see it." },
-      { name: "ShopOS", text: "It all runs as one system, so the next thing we make is better." },
+      {
+        name: "Your brand",
+        line: "Everything that makes you, you. Read once, kept for good.",
+        keys: [
+          { name: "Language", text: "How you sound, in every line we write." },
+          { name: "Context", text: "Who buys, and why. Who else is on the shelf." },
+          { name: "Sources", text: "Your site, catalogue, calls and campaigns, read as they arrive." },
+        ],
+      },
+      {
+        name: "Benchmarks, evals & RL",
+        line: "Taste, measured. Every piece is held to your best work.",
+        keys: [
+          { name: "Benchmarks", text: "The best work so far, kept as the mark to beat." },
+          { name: "Evals", text: "Every new piece is checked against that before you see it." },
+          { name: "RL", text: "What wins, and what you approve, trains the next round." },
+        ],
+      },
+      {
+        name: "Memory, skills & routines",
+        line: "What it learns, it keeps. What it can do, it sharpens.",
+        keys: [
+          { name: "Memory", text: "Every brief, note, yes and no, remembered with its reason." },
+          { name: "Skills", text: "Crafts it has learned: shoots, edits, copy, launches." },
+          { name: "Workflows", text: "How a campaign moves, from brief to live, step by step." },
+          { name: "Routines", text: "The work that runs on its own: weekly drops, reports, refreshes." },
+        ],
+      },
+      {
+        name: "ShopOS",
+        line: "It all runs as one system, so the next thing we make is better.",
+        keys: [],
+      },
     ],
   },
   /**
@@ -371,6 +494,13 @@ export const content = {
       href: "https://www.linkedin.com/company/shopos-ai/",
       text: "for what we’re making",
     },
+    /** Along the foot of the last screen: where else to find us, and the way to work with us. */
+    social: [
+      { label: "Instagram", href: "https://www.instagram.com/shop.os.ai/" },
+      { label: "X", href: "https://x.com/shoposai" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/shopos-ai/" },
+    ],
+    careers: { label: "Careers", href: "https://www.linkedin.com/company/shopos-ai/jobs/", note: "We’re hiring" },
     /** The other page, beside our name. */
     pages: [{ label: "About", href: `${HOME}/about` }],
     place: "ShopOS AI Labs, 2026",
@@ -387,6 +517,25 @@ export const content = {
       line: "Ideas, Art & Technology.",
     },
   },
+  /** The last word, then the foot. */
+  closing: {
+    line: "Let’s make something magical.",
+    sub: "Bring the brand. We bring the studios, the taste and the OS that remembers it.",
+    go: { label: "Get started", href: "mailto:hi@shopos.ai" },
+    links: [
+      { label: "Studios", href: "#top" },
+      { label: "Pitch to us", href: "mailto:hi@shopos.ai?subject=Pitch%20to%20ShopOS" },
+      { label: "Get in touch", href: "mailto:hi@shopos.ai" },
+      { label: "Case Studies", href: "#work" },
+      { label: "Careers", href: "https://www.linkedin.com/company/shopos-ai/jobs/" },
+    ],
+    social: [
+      { label: "Instagram", href: "https://www.instagram.com/shop.os.ai/" },
+      { label: "X", href: "https://x.com/shoposai" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/shopos-ai/" },
+    ],
+    end: "© 2026 ShopOS AI Labs",
+  },
   /** The About page: who we are, in the words of the first ShopOS site, then each studio. */
   about: {
     meta: "About · ShopOS",
@@ -399,3 +548,13 @@ export const content = {
     ],
   },
 };
+
+/**
+ * Every brand's flat logo, as [file, width over height], in three arcs that fan out over the orb on
+ * the hero's second screen: the best known nearest it.
+ */
+export const arcs: readonly (readonly (readonly [string, number])[])[] = [
+  [["tommy-hilfiger", 18.0], ["myntra", 3.069], ["calvin-klein", 6.354], ["gap", 1.345], ["hamleys", 1.864], ["celio", 4.625], ["wakefit", 3.148]],
+  [["ajio", 3.446], ["shein", 4.764], ["max", 3.933], ["lifestyle", 7.04], ["van-heusen", 5.365], ["armani-exchange", 2.169], ["nautica", 7.013], ["mothercare", 6.562], ["babyshop", 4.616], ["giva", 3.446], ["cred", 0.842]],
+  [["landmark-group", 4.535], ["agilitas", 2.681], ["amazon-basics", 1.531], ["nothing-phone", 7.544], ["french-connection", 5.394], ["libas", 1.341], ["splash", 2.559], ["r-and-b", 2.454], ["raid-london", 4.713], ["the-bear-house", 3.594], ["derby-jeans", 2.69], ["sleepy-owl", 2.745], ["perfora", 3.206], ["beco", 4.667], ["odd-giraffe", 4.058]],
+];

@@ -1,23 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { type FormEvent, Fragment, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { type FormEvent, Fragment, useRef, useState } from "react";
 
 import { content } from "../content";
 import { Letters } from "./Letters";
-import { useSeen } from "./useSeen";
-import { Wordmark } from "./Wordmark";
+import { useLiquid } from "./liquid";
+import { Silk } from "./Silk";
 
 const t = content.contact;
-
-/** The reader's own time as "14:05", kept to the minute; blank until the page is live. */
-const clock = () =>
-  new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-const everyMinute = (tell: () => void) => {
-  const id = setInterval(tell, 15_000);
-  return () => clearInterval(id);
-};
-const never = () => () => {};
 
 /**
  * A sentence to finish rather than a form to fill in. Nothing is sent from here: it opens the
@@ -25,6 +15,8 @@ const never = () => () => {};
  */
 function Ask() {
   const a = t.ask;
+  const glass = useRef<HTMLButtonElement>(null);
+  useLiquid(glass);
   const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const said = new FormData(e.currentTarget).getAll("said").map((v) => String(v).trim());
@@ -56,7 +48,7 @@ function Ask() {
           </Fragment>
         ))}
       </p>
-      <button type="submit">
+      <button ref={glass} type="submit" className="sg-lq">
         {a.send}
         <svg viewBox="0 0 16 16" aria-hidden>
           <path d="M3 8h10M9 4l4 4-4 4" />
@@ -76,21 +68,6 @@ export function Contact() {
   const [copied, setCopied] = useState(false);
 
   // The film is only fetched when the last screen is near, and never for someone who asked for calm.
-  const [scene, near] = useSeen<HTMLDivElement>("100% 0px");
-  const film = useRef<HTMLVideoElement>(null);
-  // The clock only runs once the last screen is near.
-  const time = useSyncExternalStore(
-    near ? everyMinute : never,
-    clock,
-    () => "",
-  );
-  useEffect(() => {
-    const v = film.current;
-    if (!near || !v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    v.src = t.scene.film;
-    v.play().catch(() => {});
-  }, [near]);
-
   const copy = () => {
     navigator.clipboard?.writeText(t.mail).then(() => {
       setCopied(true);
@@ -100,6 +77,7 @@ export function Contact() {
   return (
     <footer className="sgc" id="contact">
       <div className="sgc-in">
+        <Silk className="sgc-silk" />
         <h2 className="sgc-line">
           <span className="sg-sr">{t.line}</span>
           <Letters text={t.line} />
@@ -129,30 +107,6 @@ export function Contact() {
             {t.link.label}
           </a>
           <span>{t.link.text}</span>
-        </p>
-        <div className="sgc-about">
-          <Wordmark />
-          <nav className="sgc-pages" aria-label="More pages">
-            {t.pages.map((p) => (
-              <Link key={p.href} href={p.href}>
-                {p.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </div>
-      <div className="sgc-scene" ref={scene}>
-        <video ref={film} poster={t.scene.still} muted loop playsInline preload="none" aria-hidden tabIndex={-1} />
-        <p className="sgc-place">
-          <span>{t.city}</span>
-          <span>{t.place}</span>
-          <span>
-            {t.time} <time suppressHydrationWarning>{time}</time>
-          </span>
-        </p>
-        <p className="sgc-end">
-          <span className="sg-sr">{t.scene.line}</span>
-          <Letters text={t.scene.line} />
         </p>
       </div>
     </footer>

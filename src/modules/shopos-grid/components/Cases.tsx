@@ -60,7 +60,7 @@ export function Cases() {
   }, []);
   return (
     <section className="sgk" id="work">
-      <h2 className="sgk-title">{t.title}</h2>
+      <h2 className="sg-sr">Case studies</h2>
       <div className="sgk-row">
         <ul className="sgk-run" ref={run} style={{ "--many": t.items.length } as CSSProperties}>
           {t.items.map((c) => (

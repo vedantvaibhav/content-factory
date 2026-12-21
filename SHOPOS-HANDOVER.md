@@ -1,5 +1,7 @@
 # Moving the ShopOS website into another repo
 
+> **Out of date.** The site was redesigned on 21 December 2026. Use [`SITES-GUIDE.md`](SITES-GUIDE.md) instead. The list below misses `public/sounds/` and tells you to delete `brands/`, which the site now needs.
+
 For the agent doing the move. This repo holds several sites. You want **one** of them: the ShopOS website, live at https://content-factory-liard.vercel.app/shopos-website. Copy the parts listed here into the main ShopOS repo, wire them up, and open a pull request there. Change nothing in this repo.
 
 The list is tested: these files alone, in an empty Next.js app, build and match the real site element for element on desktop and phone.

@@ -11,6 +11,8 @@ import {
 } from "react";
 
 import { content, patches } from "../content";
+import { Glass } from "./Glass";
+import { Rays } from "./Rays";
 import { useProgress } from "./useProgress";
 
 /** How far the page scrolls, in screens, for each step. */
@@ -48,7 +50,7 @@ const POPS: Record<number, Pop[]> = {
     at,
     phone,
     turn,
-    w: 150,
+    w: 190,
     card: true,
   })),
   // Two felt objects for each role, turning in from either side, never in the same spots twice running.
@@ -224,6 +226,7 @@ export function Manifesto() {
         {t.lines.map((l) => l.replace("{role}", t.roles.map((r) => r.word).join(", ")).replaceAll("*", "")).join(" ")}
       </p>
       <div className="sgx-pin" data-late={turning ? "" : undefined} aria-hidden>
+        <Rays className="sgx-light" />
         <span className="sgx-grey" />
         {Object.entries(POPS).map(([k, pops]) =>
           pops.map((p, i) => (
@@ -250,6 +253,7 @@ export function Manifesto() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- small art round the text */}
               <img src={p.src} alt="" loading="lazy" decoding="async" />
+              {!p.card && <Glass />}
             </span>
           )),
         )}

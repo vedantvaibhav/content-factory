@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Foot } from "@/components/factory/foot";
 import { TalkButton } from "@/components/factory/button";
 import { Clip } from "@/components/factory/clip";
@@ -15,7 +14,7 @@ import { TALL, WIDE } from "@/components/factory/line";
 import { LineBack, LineFront, LineMachine } from "@/components/factory/line-art";
 import { byId, campaigns, RATIO, signals } from "@/components/factory/pieces";
 import { Rail } from "@/components/factory/rail";
-import { Stacks } from "@/components/factory/stacks";
+import { Smooth } from "@/components/factory/smooth";
 import { Stage } from "@/components/factory/stage";
 import { Stats } from "@/components/factory/stats";
 
@@ -25,14 +24,13 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-const FORMATS = ["Reels", "Posts", "Carousels", "Ads", "Product films", "Thumbnails", "UGC"];
-
 export default function Page() {
   return (
     <div id="top" className={s.page}>
       <a href="#what" className={s.skip}>
         Skip to the content
       </a>
+      <Smooth />
       <Header />
       <main>
         <Hero
@@ -60,7 +58,7 @@ export default function Page() {
               label: `${c.brand}, ${c.kind}`,
               node: (
                 <div className={s.campaign}>
-                  <Image src={c.lead} alt={c.alt} fill sizes="100vw" className={s.cover} />
+                  <Clip piece={{ src: c.lead, alt: c.alt }} sizes="100vw" />
                   <div className={s.set}>
                     {c.set.map((id) => (
                       <div key={id} className={s.setPost} data-wide={byId[id].ratio === "16:9" || undefined} style={{ aspectRatio: RATIO[byId[id].ratio] }}>
@@ -110,37 +108,11 @@ export default function Page() {
           />
         </section>
 
-        <section className={`${s.split} ${s.drive}`} aria-labelledby="drive-title">
-          <div>
-            <Headline
-              id="drive-title"
-              parts={[{ dot: "lime" }, { tag: "We make more", tone: "lime" }, { br: true }, { tag: "of what works", tone: "ink" }, { br: true }, { tag: "We stop the rest", tone: "pale" }]}
-            />
-            <div className={s.splitCopy}>
-              <p>
-                <strong>When a post takes off,</strong> we make more like it. When one falls flat, it stops there.
-              </p>
-              <p>So the next batch starts from what worked.</p>
-            </div>
-          </div>
-          <Stacks />
-        </section>
-
         <section className={s.numbers} aria-labelledby="numbers-title">
           <Headline id="numbers-title" className={`${s.h1} ${s.centred}`} parts={[{ tag: "What has come", tone: "lime" }, { br: true }, "off", { tag: "the line", tone: "pale" }]} />
           <div className={s.card}>
-            <p className={s.cardLead}>A completely <span className={s.keep}>AI-native</span> studio for helping brands dial up content.</p>
-            <div>
-              <Stats />
-              <ul className={s.chips} aria-label="What we make">
-                {FORMATS.map((x) => (
-                  <li key={x} className={s.chip}>
-                    {x}
-                  </li>
-                ))}
-              </ul>
-              <TalkButton />
-            </div>
+            <Stats />
+            <TalkButton />
           </div>
         </section>
 
