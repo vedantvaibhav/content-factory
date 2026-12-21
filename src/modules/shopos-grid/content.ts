@@ -357,7 +357,7 @@ export const content = {
         tone: ["#3a2416", "#ffd9a8", "#ff9a5c"],
         result: "7× growth in Shopify revenue",
         photo: "cosmix",
-        href: "/crafeed/work/paid-ads",
+        href: "/crafeed/work/cosmix",
       },
       {
         client: "Dressfolk",

@@ -26,7 +26,7 @@ Open http://localhost:3000.
 - `/design-system`: the design rules, tokens, type, motion and components (start here before changing anything)
 - `/storyboard`, `/fonts`, `/brand`: internal review pages from the design process
 - `/crafeed`: the revamped crafeed.com, with all of Crafeed's content. `/crafeed/design-system` holds its design rules, tokens, type, motion and components; `/crafeed/brand` is the asset library; `docs/crafeed/inventory.md` lists what was captured
-- `/shopos-website`: the ShopOS site. Taking it to another repo: [`SHOPOS-HANDOVER.md`](SHOPOS-HANDOVER.md). Its look: [`DESIGN.md`](src/modules/shopos-grid/DESIGN.md)
+- `/shopos-website` (the ShopOS site) and `/v2` (Content Factory V2): how both are built, their look, and how to move them to another repo: [`SITES-GUIDE.md`](SITES-GUIDE.md)
 
 ## Structure
 

@@ -1,5 +1,7 @@
 # ShopOS design guide
 
+> **Describes the version before 21 December 2026.** The studio lines and results still hold. The fonts, art, colours and motion do not: use [`SITES-GUIDE.md`](../../../SITES-GUIDE.md).
+
 Everything needed to make slides, pages, posts and pictures that look and sound like ShopOS. It describes the live site, https://content-factory-liard.vercel.app/shopos-website, as of December 2026. The code is in `src/modules/shopos-grid/`: `content.ts` holds the words and `grid.css` the values.
 
 **Giving this to an AI tool?** Attach the whole file and say: *"Follow this design guide exactly. Use only the colours, fonts, sizes, radii and layouts listed in it. Do not invent a new colour, font, shadow or gradient."*
