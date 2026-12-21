@@ -10,8 +10,10 @@ import {
   useState,
 } from "react";
 
-import { clients, content, patches, studios } from "../content";
+import { clients, content, arcs, patches, studios } from "../content";
+import { Glass } from "./Glass";
 import { Letters } from "./Letters";
+import { Orb } from "./Orb";
 import { Sunshine } from "./Sunshine";
 import { Wordmark } from "./Wordmark";
 
@@ -147,7 +149,8 @@ export function Hero() {
   // The opening runs on its own clock; reduced motion goes straight to the end.
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
+    // "instant": the site sets smooth scrolling on the page, which would otherwise play the whole way up.
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const now = setTimeout(() => setStep("done"), 0);
       return () => clearTimeout(now);
@@ -359,13 +362,7 @@ export function Hero() {
       data-late={late ? "" : undefined}
       onClick={() => (live ? setPinned(null) : setStep("done"))}
     >
-      <div
-        className="sgb-wash"
-        data-on={live && open ? "" : undefined}
-        style={{ backgroundColor: patches.find((p) => p.id === last)?.tone }}
-        aria-hidden
-      />
-      <Sunshine late={late} />
+      <Sunshine late={late} tone={live && open ? (patches.find((p) => p.id === open)?.tone ?? null) : null} />
 
       {!live && (
         <p className="sgb-word" aria-hidden>
@@ -379,7 +376,7 @@ export function Hero() {
       )}
 
       <div className="sgb-top">
-        <span className="sgb-icon" role="img" aria-label="ShopOS" />
+        <Orb className="sgb-icon sgb-orb" label="ShopOS" />
         <div className="sgb-lines">
           <h1 className="sgb-title">
             <span className="sg-sr">{t.title}</span>
@@ -403,6 +400,7 @@ export function Hero() {
             "aria-label": p.name,
             tabIndex: live && !late ? undefined : -1,
             style: {
+              "--tone": p.tone,
               "--x": p.at[0],
               "--y": p.at[1],
               "--w": p.at[2],
@@ -458,6 +456,7 @@ export function Hero() {
                   // eslint-disable-next-line @next/next/no-img-element -- the same cut-out, lit
                   <img className="sgp-light" src={p.light} alt="" />
                 )}
+                <Glass />
               </span>
             </span>
           );
@@ -511,14 +510,42 @@ export function Hero() {
                   // eslint-disable-next-line @next/next/no-img-element -- the same cut-out, turned light
                   <img className="sgp-light" data-turned="" src={c.src} alt="" />
                 )}
+                <Glass />
               </span>
             </span>
           </span>
         ))}
+        {arcs.map((arc, r) =>
+          arc.map(([file, ratio], i) => {
+            // Evenly along a half ellipse over the orb, from just under its left to just under its right.
+            const turn = Math.PI * (1.04 - (i / (arc.length - 1)) * 1.08);
+            return (
+              // eslint-disable-next-line @next/next/no-img-element -- small flat logos, sized by CSS
+              <img
+                key={file}
+                className="sgarc"
+                src={`/images/shopos-grid/brands/${file}.png`}
+                alt=""
+                draggable={false}
+                data-phone={i % 2 === 1 || Math.sin(turn) < 0.5 ? "off" : undefined}
+                style={
+                  {
+                    "--arcx": Math.cos(turn).toFixed(4),
+                    "--arcy": Math.sin(turn).toFixed(4),
+                    "--ring": r,
+                    "--i": i,
+                    "--wide": Math.min(Math.sqrt(ratio), 2.1).toFixed(3),
+                    "--ratio": ratio,
+                  } as CSSProperties
+                }
+              />
+            );
+          }),
+        )}
       </div>
 
       <p className="sgb-foot" aria-live="polite">
-        <Swap text={studio ? studio.line : late ? t.then.line : t.line} />
+        <Swap text={studio ? studio.line : late ? "" : t.line} />
       </p>
 
       <span ref={badge} className="sgb-badge" aria-hidden>
