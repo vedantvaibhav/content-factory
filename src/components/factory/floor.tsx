@@ -118,6 +118,9 @@ export function Floor({ back, front }: { back: ReactNode; front: ReactNode }) {
         reach = Math.max(reach, (ramp(out, 0, 0.2) * REST + push * 115) * (1 - ramp(out, 0.6, 0.95)));
         place(el, size, out > 0 ? lerp(x, PUSHER.x + 35 - w / 2, ramp(out, 0, 0.2)) : x, DEEP + push * 135 + fall * (BIN.y + BIN.d / 2 - DEEP - 135), BELT.z + h - fall * (BELT.z + h - 10));
         el.style.zIndex = out > 0.2 ? "1" : "0";
+        // Pushed off the line, it goes back to ink on its way into the bin.
+        const state = out > 0.3 ? "stopped" : "post";
+        if (el.dataset.state !== state) el.dataset.state = state;
         if (out >= 1) el.style.visibility = "hidden";
       });
       again.current.forEach((el, n) => {

@@ -100,6 +100,67 @@
   opacity: 1;
 }
 
+/* Print. Every picture starts as its ink proof; printing runs a head down it and leaves the colour. */
+@property --print {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+.clip {
+  --print: 0%;
+}
+.clip[data-printed] {
+  --print: 100%;
+  transition: --print 1.3s var(--ease);
+}
+.proof {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(var(--print) 0 0 0);
+}
+.head {
+  position: absolute;
+  inset: var(--print) 0 auto;
+  height: 3px;
+  margin-top: -2px;
+  background: var(--lime);
+  box-shadow: 0 0 14px 3px rgb(231 255 7 / 0.75);
+  opacity: 0;
+}
+.clip[data-printed] .head {
+  animation: head 1.3s var(--ease);
+}
+@keyframes head {
+  0%,
+  80% {
+    opacity: 1;
+  }
+}
+/* A soft vignette and a little film grain over every picture, proof or print. */
+.clip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    url(/v2/grain.png) 0 0 / 160px,
+    radial-gradient(130% 95% at 50% 42%, transparent 52%, rgb(11 31 18 / 0.34) 100%);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .clip {
+    --print: 100%;
+  }
+  .clip[data-printed] {
+    transition: none;
+  }
+  .head {
+    display: none;
+  }
+}
+
 /* Header */
 .header {
   position: fixed;
@@ -461,8 +522,27 @@
 .runPosts .slab[data-state] {
   animation: appear 0.5s linear;
 }
+/* Blanks go into the machine as ink proofs; posts come out printed. */
 .runPosts .slab[data-state="blank"] .clip {
-  visibility: hidden;
+  --print: 0%;
+  transition: none;
+}
+.runPosts .slab[data-state="post"] .clip {
+  --print: 100%;
+  transition: none;
+}
+.runPosts .head,
+.floor .head {
+  display: none;
+}
+/* On the floor every post is live, until it is pushed off the line and goes back to ink. */
+.floor .slab .clip {
+  --print: 100%;
+  transition: none;
+}
+.floor .slab[data-state="stopped"] .clip {
+  --print: 0%;
+  transition: --print 0.6s var(--ease);
 }
 .poster {
   position: absolute;
@@ -1116,54 +1196,6 @@
   }
 }
 
-/* Driving it up */
-.drive {
-  padding-bottom: calc(var(--space-m) + 40px);
-}
-.stacks {
-  position: relative;
-  width: 100%;
-  max-width: 760px;
-  margin-left: auto;
-}
-.stacksFrame {
-  position: absolute;
-  inset: 12% 0 8%;
-  border: 2px solid var(--ink);
-  border-radius: var(--r);
-  background: var(--pale);
-}
-.stacksInner {
-  position: absolute;
-  inset: 0;
-}
-.stacksInner svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-@media (max-width: 1023px) {
-  .stacksInner {
-    left: 14%;
-    right: -14%;
-  }
-}
-.stackTop,
-.stopped {
-  position: absolute;
-  top: 0;
-  left: 0;
-  overflow: hidden;
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  background: #fff;
-  transform-origin: 0 0;
-}
-.stopped {
-  filter: grayscale(1);
-}
 
 /* The numbers */
 .numbers {
@@ -1172,21 +1204,22 @@
 .centred {
   text-align: center;
 }
+/* The counter on the factory wall: ink board, lime numbers. */
 .card {
   display: grid;
+  justify-items: start;
   gap: 48px;
   margin-top: 56px;
   padding: 36px 28px 40px;
-  border: 2px solid var(--ink);
   border-radius: var(--r);
-  background: #fff;
+  background: var(--ink);
+  color: #fff;
 }
-.cardLead {
-  max-width: 13em;
-  font-size: 28px;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.3;
+.card .stat dt {
+  color: var(--pale-2);
+}
+.card .stat dd {
+  color: var(--lime);
 }
 .stats {
   display: grid;
@@ -1221,33 +1254,20 @@
   position: absolute;
   inset: 0 auto 0 0;
 }
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 40px 0 36px;
-}
-.chips .chip {
-  padding: 5px 16px;
-  font-size: 16px;
-}
 @media (min-width: 1024px) {
   .card {
-    grid-template-columns: 4fr 5fr;
     margin-top: 88px;
     padding: 72px 56px;
   }
-  .cardLead {
-    font-size: 40px;
-  }
-  .stats {
+  .card .stats {
+    width: 100%;
+    grid-template-columns: repeat(4, 1fr);
     gap: 40px 32px;
   }
 }
 @media (min-width: 1280px) {
   .card {
-    grid-template-columns: 1fr 1fr;
-    padding: 104px 112px;
+    padding: 88px 96px;
   }
 }
 
