@@ -17,12 +17,12 @@ export interface Drawing extends Partial<Spot> {
 }
 
 const print = (name: string, alt: string, ground: string): Picture => ({ src: `${IMG}/tiles/${name}.webp`, alt, ground });
-const write: Onwards = { label: "Explore a collaboration", href: `${contact.href}?about=agency` };
+const write: Onwards = { label: "Work with us on a brief", href: `${contact.href}?about=agency` };
 const founders = "build-with-us";
 
 /** The agency, with the lab behind it, and the specialists that can be tied to it. */
 export const behind = {
-  links: [write, { label: "Build a company with us", href: `#${founders}` }] as readonly Onwards[],
+  links: [write, { label: "Join ShopOS", href: `#${founders}` }] as readonly Onwards[],
   agency: { title: "Your agency", text: "Your clients, your ideas and your people.", picture: print("frame", "Two hands framing a shot", COLOURS.YELLOW) },
   lab: "The AI lab behind it.",
   specialists: (
@@ -31,7 +31,7 @@ export const behind = {
       ["crafeed", "Ads, made and run for you", [13, 1, 3, 2], [4, 10, 4, 3]],
       ["katalog", "Stores and product pages", [13, 8, 3, 2], [0, 13, 4, 3]],
       ["voice-agents", "Calls that listen to customers", [6, 11, 4, 2], [4, 14, 4, 3]],
-      ["sloosh", "Every image and video model", [0, 7, 3, 2], [0, 17, 4, 3]],
+      ["sloosh", "The best image and video models", [0, 7, 3, 2], [0, 17, 4, 3]],
     ] as const
   ).map(([id, text, at, phone]) => ({ company: companies.find((one) => one.id === id)!, text, at, phone })),
   ties: [
@@ -53,8 +53,8 @@ export const together = {
   text: "We shape the collaboration around the problem, *not a ready-made package.*",
   tone: "pink" as Tone,
   formats: {
-    title: "Explore new formats.",
-    text: "Try something neither of us has made before.",
+    title: "Pitch something bigger.",
+    text: "Films, 3D, calls to customers, a store: things you may not make in-house.",
     film: film("companies/armchair", "Someone in a red armchair flying through one world after another"),
   },
   brief: {
@@ -63,8 +63,8 @@ export const together = {
     /** An example. A company's id: that part is theirs. */
     sheet: { title: "The brief", you: "You", rows: [["The client"], ["The idea"], ["The film", "creative-studio"], ["The ads", "crafeed"], ["The store", "katalog"]] as readonly (readonly [string, string?])[] },
   },
-  workflow: { title: "Rethink how it’s made.", text: "Find out together where AI could make a workflow better." },
-  connect: { title: "Join up the thinking.", text: "Find ways to connect what you know with what you make." },
+  workflow: { title: "Make one job faster.", text: "Pick one slow job. We’ll look at it together." },
+  connect: { title: "Keep what you learn.", text: "So the next brief starts with what the last one taught you." },
   /** In pencil: one picture that becomes five, and thinking and doing. */
   notes: [
     { name: "five", at: [1, 7, 5, 4], phone: [0, 17, 5, 4] },
@@ -75,10 +75,10 @@ export const together = {
 /** What stays theirs and what comes from us: a sheet torn in two. */
 export const identity = {
   title: "Your agency. Your identity.",
-  text: "Collaboration doesn’t have to mean acquisition. *You stay independent*, and we add what’s missing.",
+  text: "This isn’t an acquisition. *You still own your agency*, and we add what’s missing.",
   tone: "green" as Tone,
   yours: { title: "Stays yours", list: ["Your name", "Your clients", "Your people"] },
-  ours: { title: "Comes from us", list: ["Our technology", "Our specialists", "Shared intelligence"] },
+  ours: { title: "Comes from us", list: ["Our technology", "Our specialists", "New ways to work"] },
 };
 
 export const enquiry = {
@@ -89,16 +89,16 @@ export const enquiry = {
   link: write,
 };
 
-const talk: Onwards = { label: "Start a founder conversation", href: `${contact.href}?about=agency` };
+const talk: Onwards = { label: "Start a founder conversation", href: `${contact.href}?about=founder` };
 /** For founders. */
 export const build = {
   id: founders,
-  title: "Good businesses deserve *bigger possibilities.*",
+  title: "Built a good business? *Let’s make it bigger.*",
   tone: "orange" as Tone,
-  text: "Built a marketing business, and already see what AI could make possible for it? We’d like to talk.",
+  text: "We acquire marketing companies. Yours keeps its name, its leaders and the responsibility for its own results. The lab comes with it.",
   link: talk,
   /** The same fish, in a larger tank each time. */
-  fish: { src: `${IMG}/tiles/goldfish.webp`, alt: "A goldfish in a small tank, and in larger and larger ones" },
+  fish: { src: `${IMG}/tiles/goldfish.webp`, alt: "The same goldfish on coloured squares, each square bigger than the last" },
   tanks: [
     { ground: COLOURS.ORANGE, at: [1, 4, 1, 1], phone: [0, 4, 1, 1] },
     { ground: COLOURS.BLUE, at: [3, 3, 2, 2], phone: [1, 3, 2, 2] },
@@ -106,7 +106,7 @@ export const build = {
     { ground: COLOURS.GREEN, at: [10, 0, 5, 5], phone: [3, 0, 5, 5] },
   ] as readonly (Spot & { ground: string })[],
   keep: {
-    title: "Centralise intelligence. *Decentralise enterprise.*",
+    title: "We share the lab. *You run your company.*",
     text: "Our companies keep their leaders, their identity and the responsibility for their own results. The lab expands what they can do.",
     tone: "pink" as Tone,
   },

@@ -12,7 +12,7 @@ import css from "./squares.module.css";
 const LAST = memory.steps.length - 1;
 /** Each step has this many screens of scroll: the view stands still for the first part of them, and flies on in the rest. */
 const SCREENS = 0.85;
-const STILL = 0.45;
+const STILL = 0.55;
 /** The last step stays on screen this much longer, for looking at. */
 const REST = 0.45;
 
@@ -209,7 +209,7 @@ const Running = () => (
       </Piece>
     ))}
     {versions.map((one, i) => (
-      <Piece key={one.letter} x={i ? 2.14 : -2.14} y={2.1} className={css.version}>
+      <Piece key={one.letter} x={i ? 2.14 : -2.14} y={2.1} className={`${css.version} ${"best" in one ? css.better : ""}`}>
         <Print of={one} />
         <b>{one.letter}</b>
         <p>{one.line}</p>
@@ -261,7 +261,7 @@ const Decisions = () => [
 const CARDS = [Brain, Brand, Brief, Running, Evals, Decisions];
 
 /**
- * Brand Memory: a picture of the brain with everything it knows hung round it as cards, over the page's own grid, and a
+ * The OS: a picture of the brain with everything it knows hung round it as cards, over the page's own grid, and a
  * camera that the scroll flies through it. It starts at the brain, straight on; goes to one card after another, each a
  * little aslant and always on the right, with its words on the left and the names of all five under them; and in the end pulls back, straight on again, while the cards come down into rows. What it is not looking at is out of
  * focus, and in flight the cards are seen through a lens that parts their colours. The paper stays as it is.
@@ -493,7 +493,7 @@ export function Memory({ moving }: { moving: boolean }) {
   };
 
   return (
-    <section ref={root} id={memory.id} tabIndex={-1} className={css.memory} aria-label="Brand Memory" style={{ "--steps": LAST * SCREENS + 1 + REST } as CSSProperties}>
+    <section ref={root} id={memory.id} tabIndex={-1} className={css.memory} aria-label="The OS" data-threads="#2a4bff" style={{ "--steps": LAST * SCREENS + 1 + REST } as CSSProperties}>
       <div className={css.memoryPin} data-memory="pin">
         <canvas className={css.ground} aria-hidden />
         <div className={css.lens} data-memory="lens" aria-hidden>
@@ -542,7 +542,7 @@ export function Memory({ moving }: { moving: boolean }) {
         <svg className={css.spoken} aria-hidden>
           <filter id="squares-lens" x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB">
             {/* On the colour of the paper, so that what parts from it is the difference; then only where a card is */}
-            <feFlood floodColor="#f7f6f3" result="paper" />
+            <feFlood floodColor="#ffffff" result="paper" />
             <feComposite in="SourceGraphic" in2="paper" operator="over" result="laid" />
             <feColorMatrix in="laid" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
             <feOffset data-way="red" result="red" />

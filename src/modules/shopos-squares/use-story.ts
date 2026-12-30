@@ -13,8 +13,8 @@ export function useStory(root: RefObject<HTMLElement | null>, moving: boolean) {
     const page = root.current;
     if (!page || !moving) return;
     const all = (name: string) => [...page.querySelectorAll<HTMLElement>(`[data-part="${name}"]`)];
-    const [[screen], [burst], [vignette], [ending], [behind], [photo], [empty], [film]] = [
-      "screen", "burst", "vignette", "ending", "behind", "photo", "empty", "ending-film",
+    const [[screen], [burst], [ending], [behind], [photo], [empty], [film]] = [
+      "screen", "burst", "ending", "behind", "photo", "empty", "ending-film",
     ].map(all);
     let raf = 0;
     let last = performance.now();
@@ -24,7 +24,7 @@ export function useStory(root: RefObject<HTMLElement | null>, moving: boolean) {
     /** Once the paper fills the screen it is the page's own, and scrolls with it (.root[data-opened]). */
     const open = (y: number, height: number) => {
       if (page.dataset.opened === "yes") return;
-      const running = [...burst.getAnimations({ subtree: true }), ...vignette.getAnimations()] as CSSAnimation[];
+      const running = burst.getAnimations({ subtree: true }) as CSSAnimation[];
       const opening = running.filter((a) => a.effect!.getTiming().fill === "forwards");
       if (y > height || opening.every((a) => a.playState === "finished")) {
         page.dataset.opened = "yes";

@@ -22,7 +22,7 @@
   --rows: var(--high);
   /* Clear of the handle of what is picked out over it */
   padding-top: calc(0.24 * var(--square));
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
   text-wrap: pretty;
 }
 .kinds {
@@ -38,7 +38,7 @@
 .kinds button {
   position: relative;
   height: 44px;
-  color: #76736c;
+  color: #6a675f;
   font: 400 clamp(16px, 0.27 * var(--square), 24px) / 1 var(--text);
   letter-spacing: -0.01em;
   white-space: nowrap;

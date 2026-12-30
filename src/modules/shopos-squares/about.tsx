@@ -6,7 +6,7 @@ import css from "./squares.module.css";
 
 /** What we believe, and the people who do. The rest is a page of its own. */
 export const About = () => (
-  <section id="about" tabIndex={-1} className={css.experiments} aria-label="About ShopOS">
+  <section id="about" data-threads="#0fae62" tabIndex={-1} className={css.experiments} aria-label="About ShopOS">
     <h2 className={`${css.workIntro} ${css.room}`} data-two="">
       <Marked text={about.title} tone="pink" />
     </h2>

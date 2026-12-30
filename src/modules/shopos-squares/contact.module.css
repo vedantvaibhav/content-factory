@@ -20,7 +20,7 @@
 .greeting div {
   --rows: 4;
   padding-top: calc(0.2 * var(--square));
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
   text-wrap: pretty;
 }
 .greeting a {
@@ -306,7 +306,6 @@
   display: block;
   width: 100%;
   min-height: calc(3 * var(--pitch));
-  max-height: calc(8 * var(--pitch));
   background: repeating-linear-gradient(
       var(--tint, transparent) 0 calc(var(--pitch) - var(--low) - 1px),
       var(--under) calc(var(--pitch) - var(--low) - 1px)
@@ -408,4 +407,9 @@
     width: 100%;
     height: calc(1.2 * var(--square));
   }
+}
+.full {
+  max-width: calc(8 * var(--square));
+  font-size: max(15px, 0.86em);
+  color: #6a675f;
 }

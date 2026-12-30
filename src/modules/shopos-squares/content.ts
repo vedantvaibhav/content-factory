@@ -105,14 +105,13 @@ export const notes: Record<"hero" | "work" | "films" | "experiments", readonly N
     { name: "loop", at: [12.2, 16.2, 3.6, 1.9] },
   ],
   work: [
-    { name: "takes", at: [12.9, 7.4, 2.4, 3.2], phone: [5.2, 12, 2.7, 3.6] },
     { name: "five", at: [0.1, 14.3, 4, 3.2] },
     { name: "seven", at: [9.6, 21.4, 4.3, 4.3] },
   ],
   films: [
     { name: "real", at: [9.8, 2.9, 6, 2] },
     { name: "shorter", at: [7.4, 9.2, 3, 2.9], phone: [5.2, 12.3, 2.7, 2.61], stuck: true },
-    { name: "cold", at: [12.2, 9.3, 3.2, 4], phone: [5.2, 7.8, 2.8, 3.5] },
+    { name: "cold", at: [12.2, 9.3, 3.2, 4], phone: [4.9, 7.8, 2.8, 3.5] },
   ],
   // On black, in white
   experiments: [
@@ -132,7 +131,8 @@ const logo = (file: string, name: string, width: number, height: number, wide: n
 export const logos = {
   vanHeusen: logo("van-heusen.webp", "Van Heusen Innerwear", 515, 96, 3.1),
   shein: logo("shein.webp", "SHEIN", 424, 89, 2.1),
-  celio: logo("celio.webp", "Celio", 444, 96, 2.1),
+  /** Dark, but for its red star: its pictures are pale at the top. */
+  celio: logo("celio-dark.webp", "Celio", 444, 96, 2.1),
   derby: logo("derby.webp", "Derby", 312, 116, 1.9),
   cosmix: logo("cosmix.webp", "Cosmix", 480, 105, 1.45, "right"),
   fizzyGoblet: logo("fizzy-goblet.webp", "Fizzy Goblet", 720, 126, 2.8),
@@ -152,7 +152,7 @@ export interface Card {
   picture: Picture;
 }
 
-export const meta = { title: "ShopOS · The business of marketing. Accelerated." };
+export const meta = { title: "ShopOS · Marketing companies with one AI lab behind them" };
 
 /** The burst the page opens with, its colours before the black, and the name on the paper that opens out of it. */
 export const opening = {
@@ -171,8 +171,12 @@ export const opening = {
     ],
   ] as readonly (readonly { word: string; paper: string; turn: number; light?: boolean }[])[],
   /** It walks, but only its board shows until the page is scrolled (tools/name/billboard.py). */
-  billboard: { src: `${IMG}/wall/billboard.webp`, width: 708, height: 906, alt: "A billboard that says: We roll up creativity." },
-  text: "We’re a roll-up of specialist marketing studios, *accelerated by AI and connected by Brand Memory™.*",
+  billboard: { src: `${IMG}/wall/billboard.webp`, width: 1000, height: 1202, alt: "A billboard that says: We roll up creativity." },
+  text: "We make campaigns, content, ads and online stores for brands. *Specialist companies, with one AI lab behind them.*",
+  links: [
+    { label: "See our work", href: "/shopos-squares/work" },
+    { label: "I’m a brand", href: "/shopos-squares/work-with-us/brands" },
+  ],
   arrive: ["#ff5a00", "#ff86bb", "#2a4bff", "#ffffff", "#0fae62"],
 } as const;
 
@@ -195,6 +199,8 @@ export const prints = {
 
 /** The landing page, and the letter to us: a page of its own (contact.tsx, with its words in contact-content.ts). */
 export const home = "/shopos-squares";
+/** A page made on its own, outside of this app (tools/os): a plain link goes there. */
+export const os = `${home}/os`;
 export const contact = {
   title: "Get in touch",
   /** With ?about= and one of the stamps' names that one is picked. */
@@ -203,6 +209,7 @@ export const contact = {
   stamps: [
     { id: "brand", label: "I’m a brand", print: print("shopping"), ground: ORANGE },
     { id: "agency", label: "I run an agency", print: print("megaphone"), ground: PINK },
+    { id: "founder", label: "I might join ShopOS", print: print("goldfish"), ground: BLUE },
     { id: "other", label: "Something else", print: print("dice"), ground: GREEN },
   ],
 } as const;
@@ -216,13 +223,13 @@ export const things = "voice bag films store swatches posts box interviews sales
 export const hero = {
   /** One line; on a phone each part has one of its own. */
   lines: [["The business", "of marketing.", "Accelerated."]],
-  text: "We’re a *roll-up of specialist marketing companies*, bringing creative, content, performance and commerce together.",
+  text: "Bring us one job, or all of it. *Our companies cover creative, content, performance and commerce*, and they share one AI lab.",
 } as const;
 
 /** Beside the last folder: what the lab and the studios do for each other. */
 export const effect = {
   title: "The acceleration effect.",
-  text: "The lab makes the studios better. *The studios make the lab smarter.*",
+  text: "The lab makes the companies better. *The companies make the lab smarter.*",
 };
 /** Between the first two folders: what all of it adds up to. */
 export const fresh = {
@@ -243,7 +250,7 @@ export const rollUp = {
 /** A studio's folder, and the three things that come together beside it (folders.tsx): a film, a note and a picture. */
 export interface Studio {
   id: string;
-  /** Its page is there, but nothing leads to it: links to each studio's own website are still to come. */
+  /** Its page (company-pages.ts). */
   slug: string;
   title: string;
   /** Its logo, or only its mark, with the name written beside it. None: the name alone. */
@@ -278,7 +285,7 @@ export const companies: readonly Studio[] = [
     film: film("studios/creative-studio", "A red paper flamingo walking through a crowd of camera-headed men in grey coats", "57% 50%"),
     note: "One idea people remember, wherever they see it.",
     services: "Brand strategy, films, social content",
-    picture: still("folders/megaphone", "A megaphone folded from red paper"),
+    picture: still("folders/idea", "A light bulb hatching out of an egg"),
   },
   {
     id: "crafeed",
@@ -289,10 +296,10 @@ export const companies: readonly Studio[] = [
     does: "Makes your ads, runs them, and moves money to the ones that sell.",
     tab: "Paid media",
     colour: "#4da3ff",
-    film: film("studios/crafeed", "A tablet on a desk showing what each ad costs and brings back"),
+    film: film("studios/crafeed", "A tablet on a desk plays a short film about which ads pay for themselves"),
     note: "You see what every ad costs, and what it brings back.",
     services: "Media buying, creative testing, reporting",
-    picture: still("folders/dressfolk", "A blue silk saree over a stack of folded ones"),
+    picture: still("folders/grow", "Three pots in a row: the one being watered has a huge sunflower in it"),
   },
   {
     id: "katalog",
@@ -306,7 +313,7 @@ export const companies: readonly Studio[] = [
     film: film("studios/katalog", "Six products turning on a pale ground: a bag, a watch, headphones, perfume, a lipstick and a serum"),
     note: "Better pictures, better pages, an easier checkout.",
     services: "Websites, catalogues, conversion",
-    picture: still("folders/shein", "A SHEIN campaign: a woman in a black blazer, hands offering her yellow phones", "50% 82%"),
+    picture: still("folders/store", "A paper shopping bag that is also a tiny shop, with an awning and an open door", "42% 60%"),
   },
   {
     id: "voice-agents",
@@ -320,7 +327,7 @@ export const companies: readonly Studio[] = [
     film: film("studios/4lunches", "Hands arranging strips of paper into a sound wave on blue", undefined, 1.7),
     note: "Real conversations, turned into answers you can use.",
     services: "Customer calls, consumer research",
-    picture: still("books/talk-mic", "An ice cream that is also a microphone"),
+    picture: still("folders/talk", "A lunchbox with a telephone in the sandwich", "50% 70%"),
   },
   {
     id: "sloosh",
@@ -328,13 +335,13 @@ export const companies: readonly Studio[] = [
     title: "Sloosh",
     logo: `${IMG}/logos/sloosh.webp`,
     kind: "Creative generation",
-    does: "Every image and video model in one place, so each job gets the best one.",
+    does: "The best image and video models in one place, so each job gets the right one.",
     tab: "AI models",
     colour: "#ffcf24",
     film: film("studios/sloosh-reel", "Four films in a row: a paper whale, a tangerine rolling through Lisbon, a brass band in a rice field and a small car among sunflowers"),
     note: "One place for everything you make with AI.",
     services: "Films, ads, product shots, catalogues",
-    picture: still("folders/tangerine", "A hand picking up a tangerine from a cobbled street"),
+    picture: still("folders/tap", "A kitchen tap pouring paint in every colour into one glass", "55% 60%"),
   },
 ];
 
@@ -353,20 +360,24 @@ const story = (name: string) => `${home}/work/${name}`;
 /** What each case study says first, wherever it is shown. What is picked out in a title stays on one line. */
 export const told = {
   "van-heusen": {
-    title: "50,000 ads. *Three\u00a0days\u00a0of\u00a0shooting.*",
-    text: "How AI turned a single festive campaign into personalised advertising for 10,000 retailers across India.",
+    title: "Every shop got ads *in\u00a0its\u00a0own\u00a0name.*",
+    text: "We filmed for three days, one for each festival. AI then made a personal set for each of 10,000 shops.",
   },
   shein: {
-    title: "25,000 images a month. *Zero\u00a0studio\u00a0shoots.*",
-    text: "AI-powered catalogue production for over 5,000 products every month, cutting time to market.",
+    title: "New pictures for SHEIN, *without\u00a0a\u00a0new\u00a0shoot.*",
+    text: "It starts with one plain photo of each product. We turn that into five new pictures, for more than 5,000 products a month.",
   },
   derby: {
-    title: "40% less to make. *114%\u00a0more\u00a0ROAS.*",
-    text: "Reengineering fashion content production with AI to reduce costs and dramatically improve advertising performance.",
+    title: "Ads that cost less to make *and\u00a0sell\u00a0more.*",
+    text: "Making Derby’s pictures and films now costs 40% less. Each rupee spent on ads brings in more than twice the sales it did before.",
   },
   cosmix: {
-    title: "Same brand. *7×\u00a0the\u00a0business.*",
-    text: "How Crafeed scaled Shopify revenue sevenfold through performance marketing.",
+    title: "Cosmix’s Shopify sales *grew\u00a07×.*",
+    text: "Crafeed, one of our companies, changed who saw the ads first, and what those ads said.",
+  },
+  celio: {
+    title: "One team makes *Celio\u00a0look\u00a0like\u00a0Celio.*",
+    text: "The shop, Amazon, Instagram, the films and the Diwali greetings now look like one brand.",
   },
 } as const;
 
@@ -389,11 +400,9 @@ export const work = {
           tall: true,
         }),
         {
-          ...campaign("party", "Guests at a grand house on a festive night", [6, 2, 9, 5], [0, 1, 8, 5], {
-            title: "Van Heusen",
-            length: "0:56",
-            spoken: "56 seconds",
-          }),
+          ...still("cases/van-heusen", "Underwear made of film, pegged on a line against a blue sky over flowers"),
+          at: [6, 2, 9, 5],
+          phone: [0, 1, 8, 5],
           read: true,
           logo: logos.vanHeusen,
         },
@@ -455,7 +464,7 @@ export const films: { title: string; projects: readonly Project[] } = {
           at: [6, 6, 7, 1],
           phone: [0, 16, 8, 2],
           tags: ["3D films", "AI video", "Stills"],
-          text: "We made the launch of Coke Zero Zero for social. One film passed *7.2 million views*.",
+          text: "We made *films and pictures* for the launch of Coke Zero Zero on social.",
           tone: "yellow",
         },
       ],
@@ -464,27 +473,27 @@ export const films: { title: string; projects: readonly Project[] } = {
 };
 
 /**
- * Brand Memory, flown through by the scroll (memory.tsx): the brain, the five things it does, and all of it at once. The
+ * The OS, flown through by the scroll (memory.tsx): the brain, the five things it does, and all of it at once. The
  * brand it learns about is made up, and so is everything on its papers.
  */
 export const memory = {
   id: "your-brand",
   /** The five in between have a name, and stand in a row that shows how far along it is. On a wide page a title takes one line, or two. */
   steps: [
-    { title: "Intelligence that *never starts from zero.*", text: "What if everything your brand knew made everything it did next a little smarter? That’s Brand Memory™." },
+    { title: "Intelligence that *never starts from zero.*", text: "What if everything your brand knew made its next idea a little smarter? That’s what the OS in ShopOS is for. The brand you’ll see here is made up." },
     { name: "Brand", title: "It understands who you are.", lines: 2, text: "Your fonts, your colours, and *what you’d never say*." },
     { name: "Brief", title: "It reads your brief.", text: "Against everything it already knows about you." },
-    { name: "Creatives", title: "It sees what’s growing.", lines: 2, text: "What works, what doesn’t, and *A/B tests* on all of it." },
-    { name: "Evals", title: "We run evals.", text: "Every piece is scored against your own rules." },
+    { name: "Creatives", title: "It sees what’s growing.", lines: 2, text: "What works, what doesn’t, and *which version people prefer*." },
+    { name: "Checks", title: "It checks the work.", text: "Every piece is held against your own rules." },
     { name: "Memory", title: "It keeps every decision.", lines: 2, text: "What you said yes to, what you turned down, and why." },
     { title: "The next idea knows more.", text: "Your whole brand in one place, and what every campaign taught you." },
   ] as readonly { name?: string; title: string; lines?: number; text: string }[],
   /** Under the first of them, and the last. */
-  more: { label: "Meet Brand Memory", href: `${home}/brand-memory` },
+  more: { label: "See the OS", href: os },
   brain: { print: `${IMG}/cluster/brain.webp`, ground: BLUE },
   /** The file it keeps on a brand, and two pictures in that brand's style. */
   brand: {
-    file: "brand.md",
+    file: "Your brand",
     type: "Outfit",
     colours: [ORANGE, PINK, GREEN, BLUE, "#000000"],
     rows: [
@@ -556,11 +565,11 @@ export const sides: readonly { id: "brands" | "agencies"; label: string; href: s
     label: "For brands",
     href: forSide("brands"),
     title: "Your marketing could be doing more.",
-    text: "Your brand doesn’t have to live five different lives across five different partners. We bring the specialists together, and *they share what they learn*.",
+    text: "Your brand doesn’t have to live five different lives across five different partners. We bring the specialists together, and *they all work from what your brand already knows*.",
     tone: "green",
     choice: [
       { label: "Send us your brief", text: "Tell us what you’re working on.", href: `${contact.href}?about=brand`, colour: "#7cbcff" },
-      { label: "I’m an agency", text: "Bring more possibilities to your clients.", href: forSide("agencies"), colour: YELLOW },
+      { label: "I’m an agency", text: "Work with us, or join us.", href: forSide("agencies"), colour: YELLOW },
     ],
   },
   {
@@ -571,8 +580,8 @@ export const sides: readonly { id: "brands" | "agencies"; label: string; href: s
     text: "You’ve got the client relationships, the ideas and the people who make them happen. What if you had *more ways to make those ideas real*?",
     tone: "orange",
     choice: [
-      { label: "Send us a note", text: "Tell us about your agency.", href: `${contact.href}?about=agency`, colour: YELLOW },
-      { label: "I’m a brand", text: "Bring your marketing together.", href: forSide("brands"), colour: "#7cbcff" },
+      { label: "Work with us", text: "Tell us about your client’s brief.", href: `${contact.href}?about=agency`, colour: YELLOW },
+      { label: "Join us", text: "Start a founder conversation.", href: `${contact.href}?about=founder`, colour: "#7cbcff" },
     ],
   },
 ];
@@ -593,7 +602,7 @@ export const closing = {
   title: "What could we make possible together?",
   choice: [
     { label: "I’m a brand", text: "Bring your marketing together.", href: sides[0].href, colour: "#7cbcff" },
-    { label: "I’m an agency", text: "Bring more possibilities to your clients.", href: sides[1].href, colour: YELLOW },
+    { label: "I’m an agency", text: "Work with us, or join us.", href: sides[1].href, colour: YELLOW },
   ] as readonly Choice[],
   says: ["An AI lab dedicated to marketing.", "Built to accelerate the business of marketing."],
 };
@@ -623,7 +632,7 @@ export const ending = {
   empty: { wide: `${IMG}/end/wide-empty.webp`, tall: `${IMG}/end/tall-empty.webp` },
   /** The same, moving: made in Sloosh from those two pictures, and ending on what it starts with. */
   film: { wide: `${IMG}/end/wide.mp4`, tall: `${IMG}/end/tall.mp4` },
-  copyright: "© 2026 ShopOS AI Labs",
+  copyright: "© 2026 ShopOS",
 };
 
 /** In the order of the content master, for as much of it as the page has; the postcard comes last. */
@@ -631,11 +640,12 @@ export const menu = {
   links: [
     { label: "Home", href: home },
     { label: "Companies", href: `${home}#companies` },
-    { label: "Brand Memory", href: `${home}/brand-memory` },
+    { label: "The OS", href: os },
     { label: "Work", href: work.all.href },
     { label: "Experiments", href: experiments.link.href },
     { label: "About", href: `${home}/about` },
     ...sides.map(({ label, href }) => ({ label, href })),
+    { label: "Join ShopOS", href: `${sides[1].href}#build-with-us` },
     { label: contact.title, href: contact.href },
   ],
   social: [

@@ -6,7 +6,11 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["172.20.10.*"],
   // ShopOS AI Labs is a plain, ready-made page in public/shopos-ai-labs (see its README).
   async rewrites() {
-    return [{ source: "/shopos-ai-labs", destination: "/shopos-ai-labs/index.html" }];
+    return [
+      { source: "/shopos-ai-labs", destination: "/shopos-ai-labs/index.html" },
+      // The OS page is one too (tools/os).
+      { source: "/shopos-squares/os", destination: "/shopos-os/index.html" },
+    ];
   },
   // The page for brands and the one for agencies were one page with a switch (?for=agencies).
   async redirects() {
@@ -14,6 +18,11 @@ const nextConfig: NextConfig = {
     return [
       { source: from, has: [{ type: "query", key: "for", value: "agencies" }], destination: `${from}/agencies`, permanent: false },
       { source: from, destination: `${from}/brands`, permanent: false },
+      // The short names people try
+      { source: "/shopos-squares/for-brands", destination: `${from}/brands`, permanent: false },
+      { source: "/shopos-squares/for-agencies", destination: `${from}/agencies`, permanent: false },
+      // What the OS page was before
+      { source: "/shopos-squares/brand-memory", destination: "/shopos-squares/os", permanent: false },
     ];
   },
   async headers() {

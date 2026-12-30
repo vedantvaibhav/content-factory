@@ -7,7 +7,7 @@ import { Torn } from "./torn";
 
 /** What every page ends on, on black: the question, a block for each of the two we write to, and the foot. `over`: it comes up over a photograph, and not under paper. Without any `choice` it is the foot alone. */
 export const Closing = ({ choice = closing.choice, over, inert }: { choice?: readonly Choice[]; over?: boolean; inert?: boolean }) => (
-  <footer className={`${css.black} ${css.last}`} data-over={over ? "" : undefined} data-short={choice.length ? undefined : ""} inert={inert}>
+  <footer className={`${css.black} ${css.last}`} data-over={over ? "" : undefined} data-short={choice.length ? undefined : ""} data-threads="#7cbcff" inert={inert}>
     <Torn up={over} black={over} />
     {choice.length > 0 && (
       <>

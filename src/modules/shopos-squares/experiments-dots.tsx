@@ -227,7 +227,7 @@ export function Dots({ moving }: { moving: boolean }) {
         />
       </div>
       <p className={`${css.spot} ${css.room} ${own.count}`} style={placed({ at: [10, 5, 6, 1], phone: [0, 14, 8, 1] })}>
-        <b>{count.toLocaleString("en")}</b> dots. {says}
+        {says} That’s <b>{count.toLocaleString("en")}</b> dots.
       </p>
       <div className={`${css.spot} ${own.prints}`} style={placed({ at: [10, 6, 6, 1], phone: [0, 15, 8, 2] })} role="group" aria-label="What is printed">
         {dots.prints.map((print, i) => (

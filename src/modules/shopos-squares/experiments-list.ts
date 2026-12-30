@@ -20,7 +20,7 @@ export interface Ask {
 
 export const opening = {
   title: "Things we’re *playing with.*",
-  text: "Welcome to Content Factory, a place for questions that are too interesting to leave alone. All the brands on this page are made up.",
+  text: "Welcome to Content Factory, a place for questions that are too interesting to leave alone. The brands in our experiments are made up. Katalog is real, and it’s one of our companies.",
 };
 
 export const dots = {
@@ -165,11 +165,10 @@ export const dresser = {
 } as const;
 
 export const open = {
-  title: "Still just questions.",
-  text: "Nothing to show for these two yet.",
+  title: "Still just a question.",
+  text: "We haven’t tried this one yet. Would you watch it?",
   asks: [
     { text: "Can a brand’s year become something people actually want to watch?", print: "tv", alt: "An old television", ground: COLOURS.BLUE },
-    { text: "What if research felt like a conversation?", print: "mic", alt: "A microphone", ground: COLOURS.PINK },
   ],
 } as const;
 

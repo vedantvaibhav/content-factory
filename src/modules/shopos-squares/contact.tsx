@@ -39,7 +39,7 @@ const written = ({ name, company, note, email }: Said, topic: Topic) =>
     letter.dear,
     `${letter.name.before} ${name}, ${letter.company.before} ${company}. ${letter.kinds.before} ${letter.kinds[topic]}.`,
     note && `${letter.note.before} ${note}`,
-    `${letter.email.before} ${email}`,
+    `${letter.email.before} ${email}.`,
   ]
     .filter(Boolean)
     .join("\n\n")
@@ -47,20 +47,25 @@ const written = ({ name, company, note, email }: Said, topic: Topic) =>
     .replace(/\r?\n/g, "\r\n");
 
 const still = () => () => {};
-/** Who the link here says it is from (?about=agency, or ?for=agencies). */
+/** Who the link here says it is from (?about=agency, or ?for=agencies). From the OS page it is ?about=os: a brand, with that already written. */
 const asked = () => {
   const said = new URLSearchParams(window.location.search);
   return said.get("about") ?? { brands: "brand", agencies: "agency" }[said.get("for") ?? ""] ?? null;
 };
 
+/** What a mail link still carries in every mail app. */
+const ROOM = 1500;
+
 /**
  * Get in touch, a page of its own: a letter that is all there but for the blanks, under a stamp for who it is from.
- * Nothing is sent from here: it opens the visitor's own mail with the letter in it, and the stamp is cancelled.
+ * Nothing is sent from here: it opens the visitor's own mail with the letter in it, or copies it.
  */
 export function Contact() {
   const form = useRef<HTMLFormElement>(null);
+  const [refused, setRefused] = useState(false);
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [full, setFull] = useState(false);
   const [errors, setErrors] = useState<Wrongs>({});
   const about = useSyncExternalStore(still, asked, () => null);
   const [picked, setPicked] = useState<{ about: string | null; topic: Topic }>();
@@ -69,6 +74,12 @@ export function Contact() {
   const topic = picked?.about === about ? picked.topic : wanted;
   const stamp = contact.stamps.find(({ id }) => id === topic)!;
 
+  /** As high as what is written, so that none of it goes under the words it starts after. */
+  const grow = ({ currentTarget: el }: FormEvent<HTMLTextAreaElement>) => {
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+    setFull(el.value.length >= ROOM);
+  };
   const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const said = read(e.currentTarget);
@@ -84,12 +95,23 @@ export function Contact() {
   const change = (e: FormEvent<HTMLFormElement>) => {
     setSent(false);
     setCopied(false);
+    setRefused(false);
     const now = wrongIn(read(e.currentTarget));
     setErrors((then) => Object.fromEntries(Object.entries(then).filter(([name]) => now[name as Blank])));
   };
   const copy = async () => {
-    await navigator.clipboard.writeText(written(read(form.current!), topic));
-    setCopied(true);
+    setRefused(false);
+    const said = read(form.current!);
+    const found = wrongIn(said);
+    setErrors(found);
+    const first = needed.find((name) => found[name]);
+    if (first) return form.current!.querySelector<HTMLInputElement>(`[name="${first}"]`)!.focus();
+    try {
+      await navigator.clipboard.writeText(written(said, topic));
+      setCopied(true);
+    } catch {
+      setRefused(true);
+    }
   };
 
   const blank = (name: (typeof needed)[number], input: InputHTMLAttributes<HTMLInputElement>, more?: string) => (
@@ -110,7 +132,7 @@ export function Contact() {
   );
 
   return (
-    <Shell choice={[]}>
+    <Shell choice={[]} tone={stamp.ground}>
       {() => (
         <div className={`${css.sheet} ${own.desk} ${hand.variable}`}>
           <div className={own.greeting}>
@@ -135,13 +157,6 @@ export function Contact() {
                 {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
                 <img src={stamp.print} alt="" />
               </span>
-              {sent && (
-                <svg className={own.postmark} viewBox="0 0 150 80" fill="none" stroke="currentColor" strokeWidth="2.4">
-                  <circle cx="40" cy="40" r="34" />
-                  <circle cx="40" cy="40" r="25" />
-                  <path d="M24 40h32M78 22q9-7 18 0t18 0 18 0 14 0M78 34q9-7 18 0t18 0 18 0 14 0M78 46q9-7 18 0t18 0 18 0 14 0M78 58q9-7 18 0t18 0 18 0 14 0" />
-                </svg>
-              )}
             </span>
             <h2>{letter.dear}</h2>
             <div className={own.body}>
@@ -161,8 +176,9 @@ export function Contact() {
               </div>
               <label className={`${own.said} ${own.note}`}>
                 <span>{letter.note.before}</span>
-                <textarea name="note" rows={3} placeholder={letter.note.hint} />
+                <textarea key={about} name="note" defaultValue={about === "os" ? letter.note.os : undefined} rows={3} maxLength={ROOM} onInput={grow} placeholder={topic === "founder" ? letter.note.founder : letter.note.hint} />
               </label>
+              {full && <p className={own.full} role="status">{letter.full}</p>}
               {blank("email", { type: "email", autoComplete: "email" })}
             </div>
             <div className={own.posting}>
@@ -171,8 +187,8 @@ export function Contact() {
                 <Onward />
               </button>
               <div>
-                <p role="status">{copied ? letter.copied : sent ? letter.sent : letter.how}</p>
-                {sent && !copied && (
+                <p role="status">{copied ? letter.copied : refused ? letter.refused : sent ? letter.sent : letter.how}</p>
+                {!copied && (
                   <button type="button" onClick={copy}>
                     {letter.copy}
                   </button>

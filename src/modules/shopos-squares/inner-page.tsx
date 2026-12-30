@@ -9,7 +9,7 @@ import { Board, Large, Links, Part } from "./part";
 import { Shell } from "./shell";
 import css from "./squares.module.css";
 import { Break } from "./torn";
-import { work } from "./content";
+import { sides, work } from "./content";
 
 /** The parts of a page, in stretches: a new one where the paper is torn. */
 const torn = (parts: Sheet["parts"]) =>
@@ -22,9 +22,12 @@ const torn = (parts: Sheet["parts"]) =>
     [[]],
   );
 
-/** A page of its own, in the landing's language: About, Brand Memory and every case study are one of these (pages.ts, cases.ts). */
+/** The threads down the edges, in the colour of the highlighter. */
+const EDGE: Record<string, string> = { orange: "#ff5a00", pink: "#ff86bb", yellow: "#ffcf24", green: "#0fae62", blue: "#7cbcff" };
+
+/** A page of its own, in the landing's language: About and every case study are one of these (pages.ts, cases.ts). */
 export const InnerPage = ({ sheet: { title, text, tone, client, board, notes, links, parts, next } }: { sheet: Sheet }) => (
-  <Shell>
+  <Shell choice={client ? sides[0].choice : undefined} tone={tone && EDGE[tone]}>
     {(page) => {
       const pictures = board && <Board board={board} {...page} />;
       const show = (part: PartContent) => <Part key={part.title} part={part} {...page} />;

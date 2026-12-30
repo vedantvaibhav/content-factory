@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 
 // First: what this page has of its own goes over it
 import css from "./squares.module.css";
-import { work as allWork, home, IMG } from "./content";
+import { work as allWork, IMG, os } from "./content";
 import { everyCompany, type Company, type Found } from "./company-pages";
 import own from "./company-page.module.css";
 import { Marked, type Tone } from "./marked";
@@ -49,7 +49,7 @@ const Block = ({ company, text }: { company: Company; text: string }) => (
 
 /** All about one of the companies: who it is, what it does, what it made, and what it does with the others. */
 export const CompanyPage = ({ page: { company, title, text, tone, opening, does, work, effect, others } }: { page: Found }) => (
-  <Shell>
+  <Shell tone={company.colour}>
     {({ moving, onPlay }) => (
       <div className={own.company}>
         <header className={`${css.sheet} ${own.stretch}`} style={tall(opening.high, opening.tall)} data-middle={opening.middle ? "" : undefined}>
@@ -122,8 +122,8 @@ export const CompanyPage = ({ page: { company, title, text, tone, opening, does,
             <svg className={own.thread} viewBox="0 0 16 6" aria-hidden>
               <path d="M4 1.6C5.2 1.2 4.8 3 6 2.9M10 3.6C11.2 3.9 10.8 2 12 2.1" />
             </svg>
-            <Link className={`${own.block} ${own.lab}`} href={`${home}/brand-memory`}>
-              <b>The lab</b>
+            <Link className={`${own.block} ${own.lab}`} href={os}>
+              <b>The OS</b>
               {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
               <img src={`${IMG}/tiles/${effect.print}.webp`} alt="" loading="lazy" decoding="async" />
               <span>

@@ -1,10 +1,10 @@
 /* The paper everything is on, and behind it, where it is torn away, the wall in black */
 .root,
 .torn {
-  --ground: #f7f6f3;
-  --rule: rgb(0 0 0 / 0.075);
-  --corner: rgb(0 0 0 / 0.34);
-  --grain: url("/images/shopos-squares/paper.webp");
+  --ground: #fff;
+  --rule: rgb(0 0 0 / 0.055);
+  --corner: rgb(0 0 0 / 0.26);
+  --grain: linear-gradient(#fff, #fff);
   /* On every corner a dot, with the lines stopping just short of it */
   --dot: 1.75px;
 }
@@ -51,11 +51,13 @@ html:has(.root) {
   --lead: calc(var(--square) / 2);
   --high: 2;
   --copy: clamp(16px, 0.64 * var(--lead), 20px);
+  /* A line of small text: half a square, but where the squares are large and the text is not */
+  --line: var(--lead);
   /* Every headline that opens a part of the page, and every title of one thing in it */
   --big: calc(0.76 * var(--square));
   --title: calc(0.58 * var(--square));
   /* The screen stays white this long before the first colour, a speck in the middle, begins to grow */
-  --start: 0.8s;
+  --start: 0.2s;
   /* Lands a little too large, and settles */
   --land: linear(
     0,
@@ -126,43 +128,32 @@ html:has(.root) {
     --cell: round(down, max(min(10vw, 17svh), 88px), 2px);
   }
 }
-/* Darkness from the sides, over everything on the page. It comes as the paper opens. */
-.vignette {
+/* Loose threads down both edges (threads.tsx). They come once the opening is over, and measure the grid by the box they
+   are in. */
+.threads {
   position: fixed;
-  inset: 0 0 auto;
+  top: 0;
+  left: 0;
   z-index: 12;
+  width: var(--cell);
   height: 100lvh;
-  background:
-    linear-gradient(
-      90deg,
-      rgb(24 20 14 / 0.3),
-      rgb(24 20 14 / 0.12) 7%,
-      rgb(24 20 14 / 0.035) 15%,
-      transparent 24% 76%,
-      rgb(24 20 14 / 0.035) 85%,
-      rgb(24 20 14 / 0.12) 93%,
-      rgb(24 20 14 / 0.3)
-    ),
-    radial-gradient(
-      closest-side,
-      transparent 72%,
-      rgb(24 20 14 / 0.05) 92%,
-      rgb(24 20 14 / 0.16) 118%,
-      rgb(24 20 14 / 0.34) 145%
-    );
-  opacity: 0;
   pointer-events: none;
-  animation: darken 1.5s cubic-bezier(0.87, 0, 0.13, 1)
-    calc(var(--start) + 3.65s) forwards;
+  opacity: 0;
+  transition: opacity 0.6s;
 }
-.root[data-opened="yes"] .vignette {
+.threads canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100lvh;
+}
+.threads canvas + canvas {
+  right: 0;
+  left: auto;
+}
+.root[data-opened="yes"] .threads {
   opacity: 1;
-  animation: none;
-}
-@keyframes darken {
-  to {
-    opacity: 1;
-  }
 }
 
 /* One screen tall, whatever a phone's address bar is doing: what the story measures itself by. */
@@ -241,9 +232,9 @@ html:has(.root) {
   background-size: var(--ruled);
   clip-path: inset(calc(50% - var(--plate) / 2) calc(50% - var(--plate) / 2));
   animation:
-    uncover 1.7s cubic-bezier(0.8, 0, 0.1, 1) calc(var(--start) + 0.95s)
+    uncover 1.4s cubic-bezier(0.8, 0, 0.1, 1) calc(var(--start) + 0.7s)
       backwards,
-    open 1.5s cubic-bezier(0.87, 0, 0.13, 1) calc(var(--start) + 3.65s) forwards;
+    open 1.2s cubic-bezier(0.87, 0, 0.13, 1) calc(var(--start) + 1.9s) forwards;
 }
 @keyframes uncover {
   from {
@@ -303,7 +294,7 @@ html:has(.root) {
     0 calc(0.01 * var(--e)) calc(0.015 * var(--e)) rgb(40 34 24 / 0.24)
   );
   animation: stuck 0.42s cubic-bezier(0.2, 1.2, 0.35, 1)
-    calc(var(--start) + 2.1s + var(--n) * 0.12s) backwards;
+    calc(var(--start) + 1.5s + var(--n) * 0.12s) backwards;
 }
 .cut[data-light] {
   color: #fff;
@@ -346,7 +337,7 @@ html:has(.root) {
   display: block;
   width: 100%;
   height: auto;
-  animation: rise 0.9s cubic-bezier(0.2, 1.1, 0.3, 1) calc(var(--start) + 4.5s)
+  animation: rise 0.9s cubic-bezier(0.2, 1.1, 0.3, 1) calc(var(--start) + 2.4s)
     backwards;
 }
 @keyframes rise {
@@ -471,10 +462,21 @@ html:has(.root) {
   align-items: center;
   padding: 0 calc(0.4 * var(--square));
   left: calc(50% - round(down, 50vw - 24px, var(--square)));
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
   text-wrap: pretty;
   animation: settle 0.8s cubic-bezier(0.16, 1, 0.3, 1)
-    calc(var(--start) + 4.55s) backwards;
+    calc(var(--start) + 2.2s) backwards;
+}
+/* Two ways on, under the sentence */
+.first {
+  position: absolute;
+  top: calc(round(down, 100svh, var(--square)) - var(--square));
+  left: calc(50% - round(down, 50vw - 24px, var(--square)));
+  display: flex;
+  /* The scene lets the pointer through */
+  pointer-events: auto;
+  animation: settle 0.8s cubic-bezier(0.16, 1, 0.3, 1)
+    calc(var(--start) + 2.3s) backwards;
 }
 @keyframes settle {
   from {
@@ -537,7 +539,7 @@ html:has(.root) {
 }
 .scene .sector[data-turn="first"] {
   animation: scribbled 0.5s ease-out
-    calc(var(--start) + 4.9s + var(--n) * 0.12s) backwards;
+    calc(var(--start) + 2.8s + var(--n) * 0.12s) backwards;
 }
 .tile img {
   display: block;
@@ -558,7 +560,7 @@ html:has(.root) {
   width: calc(var(--size) * var(--square));
   pointer-events: none;
   animation: scribbled 0.5s ease-out
-    calc(var(--start) + 4.9s + var(--n) * 0.09s) backwards;
+    calc(var(--start) + 2.8s + var(--n) * 0.09s) backwards;
 }
 /* A drawing's three frames, side by side, of which one shows: they take turns, and its lines move as in a drawn film */
 .drawn {
@@ -611,7 +613,7 @@ html:has(.root) {
 }
 .scene .tile[data-turn="first"] {
   animation: arrive 0.45s cubic-bezier(0.2, 0.8, 0.3, 1)
-    calc(var(--start) + 4.2s + var(--n) * 0.13s) backwards;
+    calc(var(--start) + 2.1s + var(--n) * 0.13s) backwards;
 }
 /* From here it is the page's own paper, and only what lies on it is left of the opening */
 .root[data-opened="yes"] {
@@ -636,7 +638,7 @@ html:has(.root) {
 
 /* Back from another page: all of it is there already (use-return.ts) */
 .root[data-returned="yes"]
-  :is(.vignette, .cut, .billboard img, .aside, .scribble, .tile[data-turn="first"], .sector[data-turn="first"]) {
+  :is(.cut, .billboard img, .aside, .first, .scribble, .tile[data-turn="first"], .sector[data-turn="first"]) {
   animation: none;
 }
 
@@ -752,7 +754,7 @@ html:has(.root) {
 .lead {
   --cols: 9;
   --rows: var(--high);
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
   text-wrap: pretty;
 }
 .hero .headline,
@@ -795,7 +797,7 @@ html:has(.root) {
 .effect p {
   height: calc((var(--high) + 1) * var(--square));
   padding: 0 calc(0.16 * var(--square));
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
   text-wrap: pretty;
 }
 /* Between two folders there is no room for a large one */
@@ -805,33 +807,50 @@ html:has(.root) {
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-/* The folders, and the dotted line that joins them: on a layer of its own, or each dot would have them drawn again */
+/* The folders, and the lines of the grid that join them (thread.tsx), exactly over the paper's own */
 .linked {
   position: relative;
 }
 .thread {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 0.5px;
+  left: 0.5px;
   width: 100%;
   height: calc(22 * var(--square));
   overflow: visible;
-  fill: #ff5a00;
-  will-change: transform;
+  fill: #6a675f;
   pointer-events: none;
   transition: opacity 0.25s ease;
 }
 .thread path {
   fill: none;
-  stroke: #b9b5aa;
-  stroke-width: 0.075;
-  stroke-linecap: round;
+  stroke: rgb(0 0 0 / 0.26);
+  stroke-width: 0.02;
+}
+.thread path + path {
+  stroke: #ff5a00;
+  stroke-width: 0.026;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.thread[data-running="yes"] path + path {
+  opacity: 0.9;
+  transition-duration: 0.12s;
 }
 .thread circle {
-  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    scale 0.7s var(--land),
+    fill 0.7s ease;
 }
-.thread[data-on="yes"] circle {
-  opacity: 1;
+.thread[data-live] circle:not([data-lit="yes"], [data-lit="now"]) {
+  scale: 0;
+}
+.thread circle[data-lit="now"] {
+  fill: #ff5a00;
+  scale: 1.8;
+  transition-duration: 0.25s;
 }
 .hero .sheet:has([data-busy="yes"]) :is(.thread, .fresh, .effect) {
   opacity: 0.06;
@@ -1035,6 +1054,26 @@ html:has(.root) {
   font: 500 clamp(11px, 0.2 * var(--square), 17px) / 1.15 var(--text);
   white-space: nowrap;
 }
+/* One of the things in it shows on the front, until the folder opens */
+.peek {
+  position: absolute;
+  top: calc(1.12 * var(--square));
+  left: calc(0.36 * var(--square));
+  width: calc(2.55 * var(--square));
+  height: calc(1.95 * var(--square));
+  border-radius: calc(0.12 * var(--square));
+  object-fit: cover;
+  transition: opacity 0.2s;
+}
+.folder[data-open="yes"] .peek {
+  opacity: 0;
+}
+.enter {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: var(--round);
+}
 .does {
   margin-top: 0.5em;
   font: 600 clamp(15px, 0.26 * var(--square), 23px) / 1.17 var(--text);
@@ -1139,8 +1178,7 @@ html:has(.root) {
   top: 0;
   height: 100svh;
   overflow: clip;
-  background: var(--ground) url("/images/shopos-squares/paper.webp") 0 0 /
-    var(--cell) var(--cell);
+  background: var(--ground);
 }
 /* The cards are seen through it, and only they. It goes past the screen: what it moves in from its edge is not clean */
 .lens {
@@ -1196,7 +1234,7 @@ html:has(.root) {
 .names button {
   position: relative;
   height: 44px;
-  color: #76736c;
+  color: #6a675f;
   font: 400 var(--copy) / 1 var(--text);
   cursor: pointer;
   transition: color 0.25s;
@@ -1245,7 +1283,7 @@ html:has(.root) {
   white-space: nowrap;
 }
 .words p {
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
   text-wrap: balance;
 }
 /* The first has a button under it, before the brain */
@@ -1482,6 +1520,10 @@ html:has(.root) {
 .version p {
   position: absolute;
   left: calc(0.24 * var(--q));
+}
+/* White on the blue: black is too hard to read there */
+.better :is(b, p) {
+  color: #fff;
 }
 .version b {
   top: calc(0.2 * var(--q));
@@ -1844,8 +1886,15 @@ html:has(.root) {
   z-index: -1;
   background: var(--ground);
 }
+.foot p {
+  min-width: 0;
+}
 .foot p span {
   display: block;
+  white-space: normal;
+}
+.foot a {
+  padding-block: 8px;
 }
 .foot nav {
   display: flex;
@@ -1856,6 +1905,7 @@ html:has(.root) {
   display: flex;
   flex-wrap: wrap;
   flex-basis: 100%;
+  align-items: center;
   gap: 0.2em 1.4em;
   color: rgb(255 255 255 / 0.6);
   font-size: 0.9em;
@@ -1876,6 +1926,7 @@ html:has(.root) {
 /* The logo that leads home, on every page but the landing */
 .homeward {
   position: absolute;
+  z-index: 2;
   top: 41px;
   left: calc(0.16 * var(--square));
 }
@@ -2027,14 +2078,14 @@ html:has(.root) {
   /* Right at its picture, and no more room than its lines fill */
   --rows: var(--high);
   padding: 0 calc(0.2 * var(--square)) 0 calc(0.16 * var(--square));
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
   text-wrap: pretty;
 }
 /* With a headline they take the squares they are given */
 .about[data-titled] {
   --rows: var(--wr);
 }
-.about h4 {
+.about :is(h3, h4) {
   font-size: calc(1.2 * var(--copy));
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -2139,7 +2190,7 @@ html:has(.root) {
   --cols: 10;
   --rows: var(--high);
   margin: 0 auto;
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
   text-align: center;
   text-wrap: balance;
 }
@@ -2267,7 +2318,7 @@ html:has(.root) {
   padding: calc(2 * var(--square)) 0 calc(2 * var(--square));
 }
 .part {
-  padding-top: calc(3 * var(--square));
+  padding-top: calc(2 * var(--square));
   scroll-margin-top: calc(-1 * var(--square));
 }
 /* As far from a torn edge as everything else */
@@ -2346,7 +2397,7 @@ h1.heading {
 .part[data-middle] .large {
   --cols: 10;
   --fit: 5.4;
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
   letter-spacing: 0;
   margin: 0 auto;
   translate: 0 0;
@@ -2522,7 +2573,7 @@ h1.heading {
   --cols: 4;
   --rows: calc(1 + var(--say));
   display: block;
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
 }
 .told h3 {
   display: flex;
@@ -2658,10 +2709,10 @@ h1.heading {
 @media (prefers-reduced-motion: reduce) {
   .arriving,
   .scene,
-  .vignette,
   .cut,
   .billboard img,
   .aside,
+  .first,
   .scribble,
   .tile,
   .sector {
@@ -2683,6 +2734,7 @@ h1.heading {
   .cut,
   .billboard img,
   .aside,
+  .first,
   .scribble,
   .tile,
   .sector {
@@ -2691,8 +2743,9 @@ h1.heading {
   .scene {
     clip-path: none;
   }
-  .vignette {
+  .threads {
     opacity: 1;
+    transition: none;
   }
   .ending {
     height: 100svh;
@@ -2724,22 +2777,58 @@ h1.heading {
   top: 28px;
   right: 28px;
   z-index: 101;
-  display: grid;
-  place-items: center;
-  width: 52px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
   height: 52px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.78);
+  padding: 0 20px 0 22px;
+  border-radius: 26px;
+  background: rgb(255 255 255 / 0.86);
   box-shadow:
     0 0 0 1px rgb(24 20 14 / 0.07),
     0 6px 18px rgb(24 20 14 / 0.1);
   color: var(--ink);
+  font: 500 17px / 1 var(--text);
   backdrop-filter: blur(14px) saturate(1.5);
   cursor: pointer;
   transition:
     scale 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     background-color 0.25s,
     color 0.25s;
+}
+.button b {
+  font-weight: inherit;
+}
+/* The logo comes back on the way up, over whatever is there */
+.back {
+  position: fixed;
+  top: 28px;
+  left: 28px;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 22px;
+  border-radius: 26px;
+  background: rgb(255 255 255 / 0.86);
+  box-shadow:
+    0 0 0 1px rgb(24 20 14 / 0.07),
+    0 6px 18px rgb(24 20 14 / 0.1);
+  backdrop-filter: blur(14px) saturate(1.5);
+  transition:
+    translate 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.35s;
+}
+.back img {
+  display: block;
+  width: auto;
+  height: 24px;
+}
+.back[data-on="no"]:not(:focus-visible) {
+  visibility: hidden;
+  translate: 0 -100px;
 }
 .button > span {
   position: relative;
@@ -2825,7 +2914,7 @@ h1.heading {
 }
 .menuList nav a {
   padding: 0.1em 0;
-  color: #76736c;
+  color: #6a675f;
   font: 400 clamp(32px, min(3.1vw, 5.9svh), 56px) / 1.12 var(--serif);
   font-variation-settings: "opsz" 20;
   letter-spacing: -0.025em;
@@ -2838,7 +2927,7 @@ h1.heading {
   flex-wrap: wrap;
   gap: 0.4em 1.4em;
   margin-top: 34px;
-  color: #76736c;
+  color: #6a675f;
   font: 400 16px / 1.4 var(--text);
 }
 @media (hover: hover) {
@@ -2852,7 +2941,7 @@ h1.heading {
   .root {
     --lead: calc(var(--square) / 3);
     --high: 1;
-    --copy: calc(0.76 * var(--lead));
+    --copy: calc(0.86 * var(--lead));
   }
 }
 /* The words of an offer take a line more here */
@@ -3088,7 +3177,13 @@ h1.heading {
     height: calc(68 * var(--square));
   }
   .thread path {
-    stroke-width: 0.11;
+    stroke-width: 0.03;
+  }
+  .thread path + path {
+    stroke-width: 0.04;
+  }
+  .thread circle {
+    r: 0.07;
   }
   .rollUp {
     --by: 1.2;
@@ -3206,8 +3301,33 @@ h1.heading {
   .button {
     top: 14px;
     right: 14px;
-    width: 46px;
     height: 46px;
+    padding: 0 16px 0 18px;
+    font-size: 16px;
+  }
+  /* Nothing is read under it on the way down */
+  .root[data-menu="shut"] .button[data-way="down"]:not(:focus-visible) {
+    translate: 0 -90px;
+  }
+  .back {
+    top: 14px;
+    left: 14px;
+    height: 46px;
+    padding: 0 16px;
+  }
+  .back img {
+    height: 20px;
+  }
+  /* The folders stay open here, so nothing round them may go pale */
+  .hero .sheet:has([data-busy="yes"])
+    :is(.thread, .fresh, .effect, .rollUp, .notes) {
+    opacity: 1;
+  }
+  .peek {
+    display: none;
+  }
+  .first {
+    left: calc(50% - 4 * var(--square));
   }
   .homeward {
     top: 24px;
@@ -3255,6 +3375,9 @@ h1.heading {
   .note small {
     display: none;
   }
+  .aside {
+    top: calc(round(down, 100svh, var(--square)) - 4.5 * var(--square));
+  }
   /* The longest goes onto two lines */
   .kind {
     white-space: normal;
@@ -3293,7 +3416,7 @@ h1.heading {
 }
 
 /* A shorter phone: a smaller billboard, clear of what is under the name */
-@media (max-width: 768px) and (min-aspect-ratio: 51/100) {
+@media (max-width: 768px) and (min-aspect-ratio: 46/100) {
   .billboard {
     --wide: calc(3.2 * var(--square));
     top: calc(
@@ -3301,22 +3424,33 @@ h1.heading {
     );
   }
   .aside {
-    top: calc(round(down, 100svh, var(--square)) - 3 * var(--square));
+    top: calc(round(down, 100svh, var(--square)) - 3.5 * var(--square));
   }
 }
 /* The smallest: only the sentence, a line longer there */
-@media (max-width: 350px) and (min-aspect-ratio: 51/100) {
+@media (max-width: 350px) and (min-aspect-ratio: 46/100) {
   .billboard {
     display: none;
   }
   .aside {
-    top: calc(round(down, 100svh, var(--square)) - 4 * var(--square));
+    top: calc(round(down, 100svh, var(--square)) - 4.5 * var(--square));
   }
 }
 /* A small upright tablet has no room for it at all, nor for the pencil at the top and beside the name */
 @media (max-width: 768px) and (min-aspect-ratio: 3/5) {
   .billboard,
-  .scribble:nth-child(1) {
+  .scribble:nth-child(1),
+  .tiles .tile[data-spot="2"] {
     display: none;
+  }
+}
+@media (min-width: 560px) and (max-width: 768px) {
+  .root {
+    --line: 1.45;
+  }
+}
+@media (max-width: 768px) {
+  .foot small > :first-child {
+    flex-basis: 100%;
   }
 }

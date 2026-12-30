@@ -6,7 +6,6 @@ import { flushSync } from "react-dom";
 // First: what this page has of its own goes over it
 import css from "./squares.module.css";
 import { allWork, type Count, type Kind, type Work } from "./all-work";
-import { Bar } from "./bar";
 import { work as shared, type Play } from "./content";
 import { Marked } from "./marked";
 import { Notes } from "./notes";
@@ -51,7 +50,7 @@ function Hung({ work, gap, shown, under, moving, onPlay }: { work: Work; gap: nu
       ))}
       {count && <Counted count={count} />}
       {words.map((said) => (
-        <Said key={said.text} words={said} />
+        <Said key={said.text} words={said} as="h3" />
       ))}
       {notes && <Notes notes={notes} moving={moving} />}
     </article>
@@ -135,13 +134,8 @@ function Wall({ moving, onPlay }: Page) {
         <Torn up />
       </section>
       <div className={own.wall} hidden={!last.some((work) => fits(work))}>{last.map((work) => hang(work))}</div>
-
-      <section className={`${css.sheet} ${own.ask}`}>
-        <h2 className={css.room}>{allWork.ask.title}</h2>
-        <Bar link={allWork.ask.link} />
-      </section>
     </div>
   );
 }
 
-export const WorkPage = () => <Shell>{(page) => <Wall {...page} />}</Shell>;
+export const WorkPage = () => <Shell tone="#ff86bb">{(page) => <Wall {...page} />}</Shell>;

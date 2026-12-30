@@ -52,7 +52,7 @@ const LIGHT_PINK = "#ffb3d1";
 const ALL: Record<string, CompanyPage> = {
   "creative-studio": {
     title: "Ideas worth making.",
-    text: "Creative minds with *more ways to make imagination real*.",
+    text: "It finds the idea, then makes *the campaign, the films and the design*.",
     tone: "pink",
     opening: {
       high: 11,
@@ -75,7 +75,7 @@ const ALL: Record<string, CompanyPage> = {
       services: [
         {
           title: "The idea",
-          text: "It reads what your whole category posts. Then it makes the one thing nobody else is making.",
+          text: "We look at what your whole category posts, then make the one thing nobody else is making.",
           pieces: [lie(print("eye", "An eye, wide open", PINK), [1, 0, 6, 4], [0, 0, 6, 5])],
           words: { at: [1, 4, 6, 3], phone: [0, 5, 7, 3] },
         },
@@ -166,18 +166,18 @@ const ALL: Record<string, CompanyPage> = {
       tall: 36,
       pieces: [
         lie(still("cases/cosmix", "A green Cosmix pouch of plant protein between a wooden scoop and a glass of chocolate shake", "50% 86%"), [0, 0, 8, 7], [0, 0, 8, 7], { logo: logos.cosmix, read: true, href: `${home}/work/cosmix` }),
-        lie(still("cases/perfora", "An ad for the Perfora flosser: You’re right. Flossing is not necessary.", "50% 22%"), [1, 8, 4, 7], [0, 13, 4, 7]),
+        lie(still("cases/perfora", "An ad for the Perfora flosser: You’re right. Flossing is not necessary.", "50% 100%"), [1, 8, 4, 7], [0, 13, 4, 7]),
         lie(still("cases/sleepy-owl", "A purple box with a Sleepy Owl instant coffee kit"), [6, 9, 4, 4], [3, 22, 5, 5]),
         lie(still("cases/dekor", "Metal flowers on the wall over a grey sofa", "50% 60%"), [11, 8, 5, 5], [0, 29, 6, 6]),
       ],
       figures: [
-        { big: "7×", text: "sales on Shopify, within months", colour: GREEN, at: [8, 0, 4, 3], phone: [0, 7, 4, 4] },
+        { big: "7×", text: "the Shopify sales it had before", colour: GREEN, at: [8, 0, 4, 3], phone: [0, 7, 4, 4] },
         { big: "−43%", text: "cost of each new customer", colour: ORANGE, at: [12, 3, 4, 3], phone: [4, 8, 4, 4] },
       ],
       words: [
-        { text: "Perfora got *37% more back* from its ads.", tone: "pink", at: [1, 15, 4, 1], phone: [0, 20, 6, 1] },
-        { text: "Sleepy Owl’s orders got *41% bigger*.", tone: "yellow", at: [6, 13, 4, 1], phone: [3, 27, 5, 1] },
-        { text: "Dekor does *twice the business* it did.", tone: "blue", at: [11, 13, 5, 1], phone: [0, 35, 6, 1] },
+        { text: "Each rupee Perfora spent on ads brought back *37% more*.", tone: "pink", at: [1, 15, 4, 1], phone: [0, 20, 6, 1] },
+        { text: "Sleepy Owl’s average order got *41% bigger*.", tone: "yellow", at: [6, 13, 4, 1], phone: [3, 27, 5, 1] },
+        { text: "Dekor got *26% more orders*.", tone: "blue", at: [11, 13, 5, 1], phone: [0, 35, 6, 1] },
       ],
       notes: [{ name: "more", at: [8.6, 3.3, 3, 1.5], phone: [0.4, 11.2, 3, 1.5] }],
     },
@@ -193,7 +193,7 @@ const ALL: Record<string, CompanyPage> = {
   },
   katalog: {
     title: "Make the journey count.",
-    text: "Better experiences *between discovery and purchase*.",
+    text: "It builds your store and product pages, and *makes them easier to buy from*.",
     tone: "green",
     opening: {
       middle: true,
@@ -312,7 +312,7 @@ const ALL: Record<string, CompanyPage> = {
   },
   sloosh: {
     title: "One place for everything you make with AI.",
-    text: "Every image and video model, so *each job gets the best one*.",
+    text: "The best image and video models in one place, so *each job gets the right one*.",
     tone: "orange",
     opening: {
       high: 11,

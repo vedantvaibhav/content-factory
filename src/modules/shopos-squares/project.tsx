@@ -4,7 +4,7 @@ import { Piece, placed } from "./piece";
 import css from "./squares.module.css";
 
 /** What came of it, beside or under its picture. */
-export const Said = ({ words: { at, phone, tags, title, text, tone, right } }: { words: Words }) => (
+export const Said = ({ words: { at, phone, tags, title, text, tone, right }, as: Title = "h4" }: { words: Words; as?: "h3" | "h4" }) => (
   <div className={`${css.spot} ${css.about} ${css.room}`} style={placed({ at, phone })} data-right={right ? "" : undefined} data-titled={title ? "" : undefined}>
     {tags && (
       <ul>
@@ -14,9 +14,9 @@ export const Said = ({ words: { at, phone, tags, title, text, tone, right } }: {
       </ul>
     )}
     {title && (
-      <h4>
+      <Title>
         <Marked text={title} tone={tone} />
-      </h4>
+      </Title>
     )}
     <p>
       <Marked text={text} tone={tone} />

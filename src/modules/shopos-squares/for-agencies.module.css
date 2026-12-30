@@ -122,7 +122,7 @@
   letter-spacing: -0.02em;
 }
 .told p {
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
 }
 .brief {
   display: flex;
@@ -258,7 +258,7 @@
 .ask p {
   --rows: 1;
   margin-bottom: var(--square);
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
   text-wrap: balance;
 }
 

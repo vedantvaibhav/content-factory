@@ -23,12 +23,13 @@ import { usePops } from "./pops";
 import { Project } from "./project";
 import css from "./squares.module.css";
 import { useSquish } from "./squish";
+import { Threads } from "./threads";
 import { Break, Torn } from "./torn";
 import { useReturn } from "./use-return";
 import { useSeen } from "./use-seen";
 import { useStory } from "./use-story";
 
-/** All that is picked out, but for what Brand Memory says on its way: it lights that itself. */
+/** All that is picked out, but for what the OS says on its way: it lights that itself. */
 const PICKED = 'mark:not([data-memory="words"]:not([data-first]) *)';
 
 export function Home() {
@@ -45,18 +46,15 @@ export function Home() {
   useLayoutEffect(() => () => setMenuOpen(false), []);
 
   return (
-    <div ref={root} className={css.root} data-moving={moving ? "yes" : "no"} data-menu={menuOpen ? "open" : "shut"}>
+    <div ref={root} className={css.root} data-moving={moving ? "yes" : "no"} suppressHydrationWarning data-menu={menuOpen ? "open" : "shut"}>
       <Menu open={menuOpen} onOpenChange={setMenuOpen} />
       <main inert={menuOpen}>
-        <div className={css.screen} data-part="screen" aria-hidden />
+        <div className={css.screen} data-part="screen" data-threads="all" aria-hidden />
 
         <Opening moving={moving} />
         <Hero moving={moving} />
         <Break />
-        <Memory moving={moving} />
-        <Break other />
-
-        <section id="work" className={css.work} aria-label="Our work">
+        <section id="work" className={css.work} data-threads="#ff86bb" aria-label="Our work">
           <h2 className={`${css.workIntro} ${css.room}`} data-two="">
             <Marked text={work.intro} />
           </h2>
@@ -75,8 +73,11 @@ export function Home() {
           </div>
         </section>
 
+        <Break other />
+        <Memory moving={moving} />
+
         {/* Here the paper is off the wall altogether: only round what Content Factory tries out */}
-        <div className={`${css.black} ${css.bare}`}>
+        <div className={`${css.black} ${css.bare}`} data-threads="#ffcf24">
           <Torn />
           <Experiments moving={moving && !play} />
           <Torn up />
@@ -85,7 +86,7 @@ export function Home() {
         <Ending moving={moving} />
         <Closing over />
       </main>
-      <div className={css.vignette} data-part="vignette" aria-hidden />
+      <Threads tone="#ff5a00" moving={moving} />
       <Arrow />
       {play && <Player play={play} onClose={() => setPlay(undefined)} />}
     </div>

@@ -65,6 +65,8 @@ interface TilesProps {
  */
 export function Tiles({ spots, prints, grounds, companies, moving }: TilesProps) {
   const root = useRef<HTMLDivElement>(null);
+  /** Whether the next picture is there: until then nothing changes, or its square would lie there empty. */
+  const ready = useRef(false);
   const [out, turn] = useReducer(deal(prints.length, grounds, spots, companies.length), {
     dealt: spots.length,
     named: spots.filter(({ beside }) => beside).length,
@@ -88,7 +90,7 @@ export function Tiles({ spots, prints, grounds, companies, moving }: TilesProps)
       const here = spots.map((_, i) => i).filter((i) => !small || spots[i].phone);
       timer = window.setTimeout(next, small ? 3000 : 2600);
       // Nothing changes any more once the visitor is on the way to the next part
-      if (!seen || box.getBoundingClientRect().top < -0.1 * window.innerHeight || document.hidden || page.dataset.opened !== "yes" || page.dataset.menu === "open") return;
+      if (!ready.current || !seen || box.getBoundingClientRect().top < -0.1 * window.innerHeight || document.hidden || page.dataset.opened !== "yes" || page.dataset.menu === "open") return;
       // Not in a row, but every other one, so it moves about the screen.
       const pick = here[(beat * (here.length > 4 ? 5 : 1)) % here.length];
       beat++;
@@ -106,7 +108,17 @@ export function Tiles({ spots, prints, grounds, companies, moving }: TilesProps)
   // The next two are fetched before their turn.
   const { dealt } = out;
   useEffect(() => {
-    if (moving) for (const ahead of [0, 1]) new Image().src = prints[(dealt + ahead) % prints.length];
+    if (!moving) return;
+    let here = true;
+    ready.current = false;
+    for (const ahead of [1, 0]) {
+      const picture = new Image();
+      picture.src = prints[(dealt + ahead) % prints.length];
+      if (!ahead) picture.decode().then(() => here && (ready.current = true), () => {});
+    }
+    return () => {
+      here = false;
+    };
   }, [moving, prints, dealt]);
 
   return (

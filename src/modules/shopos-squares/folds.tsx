@@ -24,7 +24,7 @@ function RollUp({ moving }: { moving: boolean }) {
   );
 }
 
-/** What we do, on a line of its own, more of it on the next, and under it the studios that do it, joined by a dotted line, with how the roll-up works between them. */
+/** What we do, on a line of its own, more of it on the next, and under it the studios that do it, joined by the grid itself, with how the roll-up works between them. */
 export function Hero({ moving }: { moving: boolean }) {
   return (
     <section className={css.hero} data-part="hero" data-scene="">

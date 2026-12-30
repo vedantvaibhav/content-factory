@@ -1,4 +1,4 @@
-import { contact, experiments, home, sides, still, type Card, type Note, type Onwards, type Piece, type Play, type Words } from "./content";
+import { experiments, home, sides, still, work, type Card, type Note, type Onwards, type Piece, type Play, type Words } from "./content";
 import type { Tone } from "./marked";
 
 /** A number as large as its block, and what it counts. */
@@ -72,12 +72,12 @@ export const aboutPage: Sheet = {
     {
       torn: true,
       title: "A slightly different kind of company.",
-      text: "We acquire and accelerate independent marketing companies, and *they stay independent.* We build the AI, and the Brand Memory™ that helps what we learn add up.",
+      text: "We acquire and accelerate independent marketing companies, and *they keep their name and their leaders.* We build the AI, and the OS that helps what we learn add up.",
       tone: "green",
       steps: [
         { name: "Acquire", text: "Good companies, run by people who already see what AI could do for them." },
         { name: "Accelerate", text: "They keep their name, their people and their ambition. We bring the lab." },
-        { name: "Scale", text: "What one of them learns, the others can use on the next brief." },
+        { name: "Scale", text: "A better way of working gets shared. What a brand tells us is used only where the brand has agreed." },
       ],
       links: [{ label: "See all the companies", href: `${home}#companies` }],
     },
@@ -86,11 +86,9 @@ export const aboutPage: Sheet = {
       text: "We work with the best models there are, and build our own parts where that helps. *The point is to make marketing more capable.*",
       tone: "blue",
       steps: [
-        { name: "Discover", text: "Try models, tools and methods on real marketing problems." },
-        { name: "Develop", text: "Build it ourselves when something useful is missing." },
-        { name: "Integrate", text: "Connect it to the way a team works and to what the brand knows." },
-        { name: "Deploy", text: "Put it to work with the people who do the marketing." },
-        { name: "Evaluate", text: "Learn from what happened, and make the next version better." },
+        { name: "Try", text: "Test models, tools and methods on real marketing problems." },
+        { name: "Build", text: "Make it ourselves when something useful is missing." },
+        { name: "Learn", text: "Put it to work, see what happened, and make the next version better." },
       ],
       links: [experiments.link],
     },
@@ -113,9 +111,22 @@ export const aboutPage: Sheet = {
         ],
       },
       links: [
-        { label: "Work with us", href: contact.href },
-        { label: "Build a company with us", href: `${sides[1].href}#build-with-us` },
+        { label: "Join ShopOS", href: `${sides[1].href}#build-with-us` },
       ],
     },
   ],
+};
+
+/** Where an address leads nowhere. */
+export const missingPage: Sheet = {
+  title: "We lost *this page.*",
+  text: "It may have moved, or it was never here. Everything else is where it should be.",
+  tone: "pink",
+  board: {
+    high: 6,
+    tall: 8,
+    pieces: [{ src: "/images/shopos-squares/tiles/surprised.webp", alt: "A very surprised face", ground: "#ffcf24", at: [5, 0, 6, 6], phone: [0, 0, 8, 8] }],
+  },
+  links: [{ label: "Go to the first page", href: home }, work.all],
+  parts: [],
 };

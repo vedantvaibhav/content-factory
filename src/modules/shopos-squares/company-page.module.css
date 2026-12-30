@@ -52,7 +52,7 @@
 .lead,
 .under,
 .service p {
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
   text-wrap: pretty;
 }
 .stretch[data-middle] {

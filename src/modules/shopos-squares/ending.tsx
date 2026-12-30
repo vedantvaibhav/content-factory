@@ -50,7 +50,7 @@ export function Ending({ moving }: { moving: boolean }) {
     };
   }, [moving]);
   return (
-    <section className={css.ending} data-part="ending" aria-label="Ideas, art and technology">
+    <section className={css.ending} data-part="ending" data-threads="none" aria-label="Ideas, art and technology">
       <div className={css.behind} data-part="behind">
         <div className={css.view} data-part="photo">
           <Photo of={ending.photo} alt={ending.photo.alt} />

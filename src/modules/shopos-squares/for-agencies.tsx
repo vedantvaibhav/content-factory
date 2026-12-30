@@ -44,7 +44,7 @@ const Drawings = ({ drawings }: { drawings: readonly Drawing[] }) =>
 
 export function ForAgencies() {
   const { choice } = sides.find(({ id }) => id === "agencies")!;
-  return <Shell choice={choice}>{({ moving }) => <Sections moving={moving} />}</Shell>;
+  return <Shell choice={choice} tone="#7cbcff">{({ moving }) => <Sections moving={moving} />}</Shell>;
 }
 
 function Sections({ moving }: { moving: boolean }) {

@@ -26,7 +26,7 @@
 }
 .text {
   --rows: var(--h);
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
 }
 .text > span {
   text-wrap: pretty;
@@ -39,7 +39,7 @@
 }
 .count,
 .caption {
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
 }
 .count {
   display: flex;
@@ -623,17 +623,13 @@
   margin-top: calc(2 * var(--square));
 }
 .open {
-  height: calc(8 * var(--square));
+  height: calc(5 * var(--square));
 }
 .open li {
   position: absolute;
   top: var(--square);
-  left: var(--square);
+  left: calc(3 * var(--square));
   display: flex;
-}
-.open li:last-child {
-  top: calc(5 * var(--square));
-  left: calc(5 * var(--square));
 }
 .open h3 {
   --cols: 7;
@@ -766,10 +762,9 @@
     margin-top: calc(2 * var(--square));
   }
   .open {
-    height: calc(9 * var(--square));
+    height: calc(5 * var(--square));
   }
-  .open li,
-  .open li:last-child {
+  .open li {
     left: 0;
   }
   .open h3 {

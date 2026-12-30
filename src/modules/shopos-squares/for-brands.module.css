@@ -23,7 +23,7 @@
   --cols: 10;
   --rows: var(--high);
   margin: 0 auto;
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
   text-align: center;
   text-wrap: balance;
 }
@@ -159,7 +159,7 @@
   --rows: calc(2 + var(--high));
   z-index: 1;
   padding: 0 calc(0.24 * var(--square));
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
   text-wrap: balance;
 }
 .words[data-right] {
@@ -344,7 +344,7 @@
 }
 .beginning .step {
   --rows: calc(1 + var(--high));
-  font: 400 var(--copy) / var(--lead) var(--text);
+  font: 400 var(--copy) / var(--line) var(--text);
 }
 .step h3 {
   font: 500 calc(0.36 * var(--square)) / var(--square) var(--text);

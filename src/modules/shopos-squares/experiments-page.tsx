@@ -45,7 +45,7 @@ const Print = ({ src, alt, ground }: { src: string; alt: string; ground: string 
 
 /** What Content Factory is trying out: every one a question, with something to see or to do. */
 export const ExperimentsPage = () => (
-  <Shell>
+  <Shell choice={[]} tone="#ffcf24">
     {({ moving }) => (
       <>
         <section className={css.inner}>

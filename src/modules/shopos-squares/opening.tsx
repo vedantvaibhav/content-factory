@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 
+import { Bar } from "./bar";
 import { companies, opening, prints } from "./content";
 import { Marked } from "./marked";
 import { NotePicture } from "./notes";
@@ -13,7 +14,7 @@ const SPOTS: readonly Spot[] = [
   { at: [[5, -4], [7, -5]], phone: [[1, -6], [0, -6]] },
   { at: [[-9, -1], [-9, 0]], phone: [[-4, -4], [-3, -4]], beside: "right" },
   { at: [[7, -1], [7, -2]], beside: "left" },
-  { at: [[0, 3], [-1, 3], [1, 3]] },
+  { at: [[0, 3], [1, 3]] },
 ];
 
 /** All that have a logo by now. */
@@ -78,6 +79,11 @@ export function Opening({ moving }: { moving: boolean }) {
               <Marked text={opening.text} />
             </span>
           </p>
+          <div className={css.first}>
+            {opening.links.map((link) => (
+              <Bar key={link.href} link={link} wide={4} phone={4} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

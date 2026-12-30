@@ -15,7 +15,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/shopos-squares/work-with-us/[side]">): Promise<Metadata> {
   const { side } = await params;
   const found = sides.find(({ id }) => id === side);
-  return found ? { title: { absolute: `${found.label} · ShopOS` }, description: found.text.replaceAll("*", "") } : {};
+  if (!found) notFound();
+  return found.id === "brands"
+    ? { title: { absolute: "For brands: one team for all your marketing · ShopOS" }, description: found.text.replaceAll("*", "") }
+    : { title: { absolute: "For agencies: work with our AI lab, or join us · ShopOS" }, description: "Bring our AI lab and specialists into your next brief and keep your agency, or join ShopOS." };
 }
 
 export default async function Page({ params }: PageProps<"/shopos-squares/work-with-us/[side]">) {

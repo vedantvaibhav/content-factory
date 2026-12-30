@@ -12,43 +12,38 @@ const ALL = {
     tone: "pink",
     board: {
       high: 8,
-      tall: 12,
+      tall: 13,
       pieces: [
-        { ...shot("van-heusen", "Underwear made of film, pegged on a line against a blue sky over flowers", [1, 1, 9, 6], [0, 1, 8, 5]), logo: logos.vanHeusen },
+        { ...shot("van-heusen", "Underwear made of film, pegged on a line against a blue sky over flowers", [6, 1, 9, 6], [0, 8, 8, 5]), logo: logos.vanHeusen },
         {
           ...film("plays/pujo-loop", "A family at Durga Puja, among lights and flowers"),
           src: "/images/shopos-squares/plays/pujo.webp",
-          at: [11, 0, 4, 7],
-          phone: [4, 6, 4, 5],
+          at: [1, 0, 4, 7],
+          phone: [2, 0, 4, 7],
           play: { src: "/images/shopos-squares/plays/pujo.mp4", title: "Van Heusen, Durga Puja", length: "1:14", spoken: "1 minute 14 seconds", tall: true },
         },
       ],
     },
     parts: [
-      { middle: true, title: "It isn’t an ad. *It’s a recommendation.*", text: "That’s what a festive greeting is when it comes from a shop you know. These shopkeepers know their customers by name. So the shop goes first, and the brand second.", tone: "yellow" },
+      { middle: true, title: "It should feel like *a recommendation.*", text: "A festive greeting does, when it comes from a shop you know. These shopkeepers know their customers by name. So the shop goes first, and the brand second.", tone: "yellow" },
       {
         torn: true,
         title: "What we made.",
-        text: "Five things for every shop: a film, a WhatsApp status, a digital ad, a phone call and a poster for the counter. For Onam in Malayalam, Durga Puja in Bengali and Diwali in Hindi.",
+        text: "Every shop got a film, a WhatsApp status, a digital ad, a poster for the counter, and a call to tell the owner it was all ready. Onam was in Malayalam, Durga Puja in Bengali and Diwali in Hindi.",
         board: {
-          high: 6,
-          tall: 5,
+          high: 8,
+          tall: 14,
           pieces: [
-            {
-              ...film("plays/party-loop", "Guests at a grand house on a festive night"),
-              src: "/images/shopos-squares/plays/party.webp",
-              at: [3, 0, 10, 6],
-              phone: [0, 0, 8, 5],
-              play: { src: "/images/shopos-squares/plays/party.mp4", title: "Van Heusen", length: "0:56", spoken: "56 seconds" },
-            },
+            shot("van-heusen-home", "Two young people on a plane, on their way home", [1, 0, 4, 7], [0, 0, 4, 7]),
+            shot("van-heusen-hug", "Two women hugging at night, one in a red and gold sari", [6, 1, 4, 7], [4, 0, 4, 7]),
+            shot("van-heusen-blessing", "A young man smiling as an older woman touches his head", [11, 0, 4, 7], [2, 7, 4, 7]),
           ],
         },
-        notes: [{ name: "takes", at: [13.3, 5, 2.4, 3.2] }],
       },
       { title: "What AI made possible.", text: "We filmed each festival once. After that only the shop’s name, its town and the owner’s name change. *Every name sits where the actor naturally pauses,* so it never sounds stuck on.", tone: "green" },
       {
         title: "What happened.",
-        text: "We planned for 2.9 to 7.9 million views across the three festivals. That’s an estimate, not a count.",
+        text: "We don’t have a final count yet. The plan was for the ads to be seen 2.9 to 7.9 million times, online and in shops, across the three festivals.",
         figures: [
           { big: "10,000", text: "shops, each with ads in its own name", colour: ORANGE },
           { big: "50,000", text: "different pieces, five for every shop", colour: PINK },
@@ -66,7 +61,7 @@ const ALL = {
       high: 8,
       tall: 7,
       pieces: [
-        { ...shot("shein-mannequin", "Cream trousers on a mannequin in a plain studio", [1, 1, 4, 5], [0, 1, 4, 5]), logo: { ...logos.shein, ink: true } },
+        { ...shot("shein-mannequin", "Cream trousers on a mannequin in a plain studio", [1, 1, 4, 5], [0, 1, 4, 5]), logo: { ...logos.shein, ink: true, corner: "foot" } },
         shot("shein-walk", "A woman walking past a stone wall in the same trousers", [6, 1, 4, 5], [4, 1, 4, 5]),
         shot("shein-terrace", "The same woman and trousers on a sunny terrace", [11, 2, 4, 5]),
       ],
@@ -76,7 +71,7 @@ const ALL = {
       {
         torn: true,
         title: "What we made.",
-        text: "One plain studio photo goes in. Five new pictures come out, for every product, and no two products share a shot. The clothes stay exactly as they are.",
+        text: "One plain studio photo goes in. Five new pictures come out, and no two products share a shot. You’ll see two of the five here. The clothes stay exactly as they are.",
         board: {
           high: 13,
           tall: 14,
@@ -90,11 +85,11 @@ const ALL = {
           ],
         },
       },
-      { title: "What AI made possible.", text: "All of it without one more day in a studio. And it keeps getting better at it: a picture good enough to use now takes *88% fewer tries than a year ago.*", tone: "pink" },
+      { title: "What AI made possible.", text: "All of it without one more day in a studio. A year ago it took about 17 tries to get one picture good enough to use. *Now it takes about two.*", tone: "pink" },
       {
         title: "What happened.",
         figures: [
-          { big: "5,000+", text: "products photographed every month", colour: YELLOW },
+          { big: "5,000+", text: "products get new pictures every month", colour: YELLOW },
           { big: "5", text: "new pictures for each one", colour: GREEN },
           { big: "50%", text: "less time before new clothes go on sale", colour: PINK },
         ],
@@ -104,8 +99,7 @@ const ALL = {
   },
   celio: {
     client: "Celio",
-    title: "The shop, the posts, Diwali. *All one team.*",
-    text: "Celio is a French menswear brand that’s big in India. Its shoots went to several vendors, took weeks and cost a lot.",
+    ...told.celio,
     tone: "yellow",
     board: {
       high: 8,
@@ -116,26 +110,30 @@ const ALL = {
       ],
     },
     parts: [
-      { middle: true, title: "It had to feel French. *And at home in India.*", text: "The same shirt had to work in Celio’s own shop, on Amazon, on Instagram and in a Diwali greeting.", tone: "pink" },
+      { middle: true, title: "It had to feel French. *And at home in India.*", text: "Celio is a French menswear brand that’s big in India. Its shoots went to several vendors, took weeks and cost a lot.", tone: "pink" },
       {
         torn: true,
         title: "What we made.",
-        text: "Pictures for the shop, for Amazon and Flipkart and for social. 3D films. And festive greetings that people could make their own.",
+        text: "Pictures for the shop, for Amazon and Flipkart and for social. We also made 3D films, and festive greetings that people could make their own.",
         board: {
-          high: 12,
-          tall: 15,
+          high: 5,
+          tall: 10,
           pieces: [
-            shot("celio-shirt", "A plain photo of a white T-shirt", [1, 0, 3, 4], [0, 0, 4, 5]),
-            shot("celio-run", "A man running in the same T-shirt", [5, 1, 3, 4], [4, 0, 4, 5]),
-            shot("celio-snow", "A man in a dark blue padded jacket in the mountains", [9, 0, 3, 4], [0, 5, 4, 5]),
-            shot("celio-pier", "A man in a striped shirt on a pier", [13, 1, 3, 4], [4, 5, 4, 5]),
-            shot("celio-scooter", "A man in a white T-shirt leaning on a scooter by the sea", [3, 7, 3, 4], [0, 10, 4, 5]),
-            shot("celio-car", "A man leaning out of an old green car", [7, 8, 3, 4], [4, 10, 4, 5]),
-            shot("celio-town", "A man in cream in an old town square", [11, 7, 3, 4]),
+            shot("celio-snow", "A man in a dark blue padded jacket in the mountains", [0, 0, 3, 4], [0, 0, 4, 5]),
+            shot("celio-pier", "A man in a striped shirt on a pier", [4, 1, 3, 4], [4, 0, 4, 5]),
+            shot("celio-car", "A man leaning out of an old green car", [8, 0, 3, 4], [0, 5, 4, 5]),
+            shot("celio-town", "A man in cream in an old town square", [12, 1, 3, 4], [4, 5, 4, 5]),
           ],
         },
       },
-      { title: "What AI made possible.", text: "One way of making everything, with the same light and framing each time. *A plain photo of a T-shirt is enough to start.*", tone: "green" },
+      { title: "What AI made possible.", text: "One way of making everything, with the same light and framing each time. *A plain photo of a T-shirt is enough to start.*", tone: "green", board: {
+          high: 5,
+          tall: 5,
+          pieces: [
+            shot("celio-shirt", "A white T-shirt with a drawing of a racing car, on a plain grey background", [3, 0, 4, 5], [0, 0, 4, 5]),
+            shot("celio-run", "A man striding along in the same T-shirt", [9, 0, 4, 5], [4, 0, 4, 5]),
+          ],
+        } },
       { title: "What happened.", text: "Pictures get made sooner, the shop looks like one shop, and the feed looks like one brand. We don’t have numbers to share yet." },
       { middle: true, title: "What we learnt: *make it well once, use it anywhere.*", tone: "blue" },
     ],
@@ -173,9 +171,9 @@ const ALL = {
       { title: "What AI made possible.", text: "Booking and shooting used to be two of the six steps, and the two Derby couldn’t control. *Now there are four.* From the brief to live went from 14 days to 10.", tone: "pink" },
       {
         title: "What happened.",
-        text: "When people ask AI where to buy jeans, Derby came up more than any of the nine brands we compared it with, in July 2026.",
+        text: "AI search tools also showed Derby more often than any of the nine brands we compared it with, in July 2026.",
         figures: [
-          { big: "+114%", text: "back for every rupee spent on ads", colour: BLUE },
+          { big: "+114%", text: "more sales from every rupee spent on ads", colour: BLUE },
           { big: "−53%", text: "cost of each sale", colour: YELLOW },
           { big: "−40%", text: "spent on making it all", colour: ORANGE },
         ],
@@ -197,24 +195,24 @@ const ALL = {
     },
     parts: [
       { middle: true, title: "Let people meet you first. *Then make them an offer.*", text: "When we looked, there was a gap between hearing about Cosmix and trusting it. That’s what we worked on.", tone: "pink" },
-      { torn: true, title: "What we made.", text: "First, films and posts by real customers that explain the product to as many new people as possible. Then an offer, *only for the ones who came to look.*", tone: "blue" },
+      { torn: true, title: "What we made.", text: "First, simple films and posts that explain the product to as many new people as possible. Then an offer, *only for the ones who came to look.*", tone: "blue", board: { high: 6, tall: 4, pieces: [shot("cosmix-range", "Four flavours of Cosmix plant protein, with shakes and a whisk", [2, 0, 12, 6], [0, 0, 8, 4])] } },
       {
         title: "What happened.",
-        text: "All of it within months.",
+        text: "The growth in sales came within months.",
         figures: [
-          { big: "7×", text: "sales on Shopify", colour: GREEN },
+          { big: "7×", text: "the Shopify sales it had before", colour: GREEN },
           { big: "−43%", text: "cost of each new customer", colour: ORANGE },
         ],
       },
-      { middle: true, title: "What we learnt: *trust first, and the sale costs less.*", tone: "green" },
+      { middle: true, title: "What we learnt: *earn trust before you make an offer.*", tone: "green" },
       {
         torn: true,
         title: "More from Crafeed.",
         text: "Crafeed has worked with over 120 brands. Here’s what happened for three more of them.",
         cards: [
-          { title: "37% more back for Perfora.", text: "From its ads. The new flosser was shown first to people who already had the toothbrush.", picture: still("cases/perfora", "An ad for the Perfora flosser: You’re right. Flossing is not necessary.", "50% 22%") },
-          { title: "41% bigger orders for Sleepy Owl.", text: "And 23% more of them, with a kit that’s easy to give.", picture: still("cases/sleepy-owl", "A purple box with a Sleepy Owl instant coffee kit") },
-          { title: "Twice the business for Dekor.", text: "In wall décor, with 26% more orders.", picture: still("cases/dekor", "Metal flowers on the wall over a grey sofa") },
+          { title: "Each rupee Perfora spent on ads brought back 37% more.", text: "The new flosser was shown first to people who already had the toothbrush.", picture: still("cases/perfora", "An ad for the Perfora flosser: You’re right. Flossing is not necessary.", "50% 100%") },
+          { title: "Sleepy Owl’s average order got 41% bigger.", text: "It got 23% more orders too, with a kit that’s easy to give.", picture: still("cases/sleepy-owl", "A purple box with a Sleepy Owl instant coffee kit") },
+          { title: "Dekor got 26% more orders.", text: "They sell wall décor, and their campaigns are now twice the size.", picture: still("cases/dekor", "Metal flowers on the wall over a grey sofa") },
         ],
       },
     ],

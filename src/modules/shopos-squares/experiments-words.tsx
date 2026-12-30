@@ -42,7 +42,7 @@ export function Words({ moving }: { moving: boolean }) {
         ))}
       </p>
       <p className={`${css.spot} ${css.room} ${own.count}`} style={placed({ at: [0, 7, 7, 1], phone: [0, 9, 8, 1] })} role="status">
-        <b>{left.length}</b> {left.length === 1 ? "word." : "words."} {verdict}
+        {verdict} That’s <b>{left.length}</b> {left.length === 1 ? "word." : "words."}
       </p>
       <div className={`${css.spot} ${own.pushes}`} style={placed({ at: [0, 8, 8, 1], phone: [0, 10, 8, 1] })}>
         <Push onClick={() => setCut(new Set(ALL.map((_, i) => i).filter((i) => !(words.ours as readonly number[]).includes(i))))}>{words.show}</Push>
